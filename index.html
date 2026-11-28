@@ -438,6 +438,35 @@ section{scroll-margin-top:72px}
 .tl{background:linear-gradient(90deg,var(--accent),#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dom{font-weight:700;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;z-index:80}
+
+.pn-login{max-width:420px;margin:40px auto 0}
+.pn-login input[type=password]{font-size:1.1rem;padding:14px 16px}
+.pn-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pn-tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px}
+.pn-tile b{font-size:1.8rem;line-height:1.1}
+.pn-tile span{color:var(--muted);font-size:.85rem}
+.pn-tile.warn b{color:#ff6b5e}
+.pn-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pn-chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 .88rem var(--f-body,inherit);cursor:pointer}
+.pn-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pn-lead{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pn-lead.late{border-color:#ff6b5e}
+.pn-lead > summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pn-lead > summary::-webkit-details-marker{display:none}
+.pn-lead > summary .t{flex:1;min-width:180px;display:grid;gap:2px}
+.pn-lead > summary small{color:var(--muted);font-size:.84rem}
+.pn-pill{border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pn-pill.Cliente{background:rgba(52,211,153,.16);color:#34d399}
+.pn-pill.Perdido,.pn-pill.En{background:rgba(148,163,184,.18);color:var(--muted)}
+.pn-pill.Mes{background:rgba(34,211,238,.16);color:#22d3ee}
+.pn-pill.late{background:rgba(255,107,94,.16);color:#ff6b5e}
+.pn-body{padding:16px 18px 18px;display:grid;gap:14px;border-top:1px solid var(--line)}
+.pn-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pn-msgq{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.92rem;white-space:pre-wrap}
+.pn-more > summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.92rem}
+.pn-more[open] > summary{margin-bottom:12px}
+.pn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:700px){.admin .tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;scrollbar-width:none;padding-bottom:2px}.admin .tabs::-webkit-scrollbar{display:none}.admin .tab{flex:none}}
 </style>
 <div id="app"></div>
 <script id="p-data" type="application/json">{"settings":{"sheetUrl":"https://script.google.com/macros/s/AKfycbza5uArHCmq9YKlQsPwIeP3hAcaxIMrMEvBzgnDZjywYtH6d1Ymsl20GAmTCM6HHxfaIQ/exec","brand":"Javier Moreno","owner":"Javier","city":"","phone":"664 057 782","whatsapp":"664 057 782","email":"javierdesarrollomoga@gmail.com","domain":"códigoweb.com","publicUrl":"https://xn--cdigoweb-v3a.com/","demoUrl":"","headline":"Tu negocio, organizado y siempre abierto","headline_en":"Your business, organised and always open","sub":"Reservas online, web profesional y gestión en una sola app, para cualquier negocio que trabaje con citas, reservas o equipos: tus clientes reservan solos a cualquier hora y tú controlas agenda, caja, empleados y fidelización desde el móvil.","sub_en":"Online bookings, a professional website and management in one app, for any business that runs on appointments, bookings or staff: clients book on their own any time, and you manage your diary, takings, team and loyalty from your phone.","available":"Plazas de socio fundador abiertas","available_en":"Founding member spots open","spotsTotal":12,"spotsTaken":3,"sectors":["Peluquerías y estética","Clínicas y fisioterapia","Gimnasios y academias","Talleres","Alquiler de vehículos","Restaurantes","Alojamientos turísticos","Tiendas y comercios","Empresas con empleados","Profesionales y consultas"],"sectors_en":["Salons and beauty","Clinics and physio","Gyms and schools","Garages","Vehicle rental","Restaurants","Holiday lets","Shops and retail","Businesses with staff","Professionals and consultancies"],"plansH":"","plansH_en":"","plansL":"","plansL_en":"","extrasNote":"El primer mes es gratis; la puesta en marcha es un pago único al contratar. Dominio, servicios externos y cambios a medida se presupuestan aparte.","extrasNote_en":"The first month is free; setup is a one-off payment when you sign up. Domain, third-party services and custom changes are quoted separately.","setupPrice":"99 €","setupPrice_en":"€99","included":["Alojamiento de tu app en servidores seguros","Mantenimiento y actualizaciones","Nuevas funciones según se lanzan","Corrección de errores","Seguridad y copias de seguridad","Tu panel de control para gestionarlo todo","Soporte técnico si algo no funciona"],"included_en":["Hosting on secure servers","Maintenance and updates","New features as they are released","Bug fixes","Security and backups","Your own admin panel to manage everything","Technical support if something stops working"],"notIncluded":["Cambios de diseño o funciones a medida","Dominio y servicios de terceros","Cargar o cambiar tus datos por ti (lo haces tú desde tu panel)"],"notIncluded_en":["Custom design changes or bespoke features","Domain and third-party services","Entering or changing your data for you (you do it from your panel)"],"sections":{"strip":true,"offers":true,"pains":false,"features":true,"sectors":false,"launch":true,"plans":true,"cuota":true,"cases":true,"steps":true,"faq":true,"contact":true,"rotator":true,"progress":true},"tagline":"Reservas · Gestión · Web","tagline_en":"Bookings · Management · Web","logoUrl":"","vatNote":"IVA no incluido","vatNote_en":"VAT not included","extrasOpt":[],"extrasOpt_en":[],"extrasOptH":"Extras opcionales, a medida de tu negocio:","extrasOptH_en":"Optional extras, tailored to your business:"},"plans":[{"id":"pl1","name":"Web","name_en":"Website","price":"35 €/mes","price_en":"€35/month","note":"+ 99 € de puesta en marcha al contratar · sin permanencia","note_en":"+ €99 one-off setup when you sign up · no lock-in","highlight":false,"visible":true,"features":["Web profesional con tu logo y colores","Adaptada al móvil","Cambios de textos y fotos desde tu panel","Alojamiento, seguridad y soporte"],"features_en":["Professional website with your logo and colours","Mobile-friendly","Change text and photos from your panel","Hosting, security and support"],"details":["Diseño profesional con tu logo y tus colores","Adaptada a móvil, tablet y ordenador","Botones de WhatsApp y llamada","Horarios, ubicación y servicios","Cambias textos, fotos y precios desde tu panel","Alojamiento y certificado de seguridad (https)","Copias de seguridad","Actualizaciones y corrección de errores","Soporte técnico si algo deja de funcionar"],"details_en":["Professional design with your logo and colours","Works on phone, tablet and computer","WhatsApp and call buttons","Opening hours, location and services","Change text, photos and prices from your panel","Hosting and security certificate (https)","Backups","Updates and bug fixes","Technical support if something stops working"]},{"id":"pl2","name":"Reservas","name_en":"Bookings","price":"55 €/mes","price_en":"€55/month","note":"+ 99 € de puesta en marcha al contratar · sin permanencia","note_en":"+ €99 one-off setup when you sign up · no lock-in","highlight":true,"visible":true,"features":["Todo lo del plan Web","Reservas online 24 h, sin llamadas","Agenda inteligente con avisos y recordatorios","Panel de Caja: ingresos, gastos y beneficio"],"features_en":["Everything in Website","24/7 online bookings, no phone calls","Smart diary with alerts and reminders","Till panel: income, expenses and profit"],"details":["Todo lo del plan Web","Reserva online paso a paso: servicio, profesional, día y hora","Funciona en móvil y ordenador, sin descargar nada","Catálogo de servicios con precio y duración","Agenda por día y por semana","Huecos inteligentes para no dejar tiempos muertos","Margen de retraso configurable","Cierres, vacaciones y festivos","Avisos de nueva reserva y recordatorios","Panel de Caja: ingresos del día, la semana y el mes","Gastos puntuales y gastos fijos recurrentes","Métodos de pago","Lo que ganas de verdad: ingresos menos gastos","Exportación a CSV para tu gestoría"],"details_en":["Everything in Website","Step-by-step online booking: service, staff, day and time","Works on phone and computer, nothing to download","Service list with price and duration","Daily and weekly diary","Smart gaps so no time is wasted","Adjustable late margin","Closures, holidays and bank holidays","New-booking alerts and reminders","Till panel: daily, weekly and monthly income","One-off and recurring fixed expenses","Payment methods","What you really earn: income minus expenses","CSV export for your accountant"],"hook":"Por solo {d} más que {prev}: reservas, agenda y caja","hook_en":"Just {d} more than {prev}: bookings, diary and till"},{"id":"pl3","name":"Completo","name_en":"Complete","price":"90 €/mes","price_en":"€90/month","note":"+ 99 € de puesta en marcha al contratar · sin permanencia","note_en":"+ €99 one-off setup when you sign up · no lock-in","highlight":false,"visible":true,"features":["Todo lo del plan Reservas","Vales regalo y fidelización","Control de empleados (fichaje)","Soporte prioritario"],"features_en":["Everything in Bookings","Gift vouchers and loyalty","Staff time tracking","Priority support"],"details":["Todo lo del plan Reservas","Vales regalo","Fidelización de clientes habituales","Ofertas y promociones","Control de empleados: fichaje desde el móvil y registro de horas","Soporte prioritario"],"details_en":["Everything in Bookings","Gift vouchers","Loyalty for regular clients","Offers and promotions","Staff time tracking: mobile clock-in and hours record","Priority support"]}],"projects":[{"id":"pr1","name":"Peluquería Bonoso","category":"Peluquería · App de reservas y gestión","category_en":"Hair salon · Booking & management app","description":"El origen de la app. Los clientes reservan online paso a paso y el negocio gestiona agenda, caja y vales desde su cuenta.","description_en":"Where the app was born. Clients book online step by step and the business runs its diary, till and vouchers from its account.","features":["Reserva online","Agenda","Caja","Vales"],"features_en":["Online booking","Diary","Till","Vouchers"],"url":"","image":"","status":"Publicado","visible":true},{"id":"pr2","name":"Sistema de fichaje","category":"Herramienta a medida · Control horario","category_en":"Custom tool · Time tracking","description":"Los empleados fichan entrada y salida desde el móvil, con registro de horas para el negocio.","description_en":"Staff clock in and out from their phones, with an hours record for the business.","features":["Fichaje móvil","Registro de horas"],"features_en":["Mobile clock-in","Hours record"],"url":"","image":"","status":"Publicado","visible":true},{"id":"pr3","name":"Reserva de coches","category":"Herramienta a medida · Reservas","category_en":"Custom tool · Bookings","description":"Reserva de vehículos por fechas con disponibilidad al momento y sin dobles reservas.","description_en":"Vehicle booking by date with live availability and no double bookings.","features":["Calendario","Disponibilidad en tiempo real"],"features_en":["Calendar","Live availability"],"url":"","image":"","status":"Publicado","visible":true}],"offers":[{"id":"of1","badge":"Oferta","badge_en":"Offer","title":"Primer mes gratis","title_en":"First month free","text":"Te monto la app con tus servicios y horarios y la usas un mes entero sin pagar nada. Si te convence, contratas.","text_en":"I set the app up with your services and hours and you use it for a whole month for free. If you like it, you sign up.","cta":"La quiero probar","cta_en":"I want to try it","active":true},{"id":"of2","badge":"Solo este mes","badge_en":"This month only","title":"Puesta en marcha a mitad de precio","title_en":"Half-price setup","text":"Para los negocios que contraten antes de fin de mes.","text_en":"For businesses that sign up before the end of the month.","cta":"Me interesa","cta_en":"I'm interested","active":false}]}</script>
@@ -450,6 +479,9 @@ var draft = null;
 var adminOpen = false, tab = "sections", editing = null, confirmDel = null, isAdmin = false, assets = null, busy = false, flash = null;
 var lang = "es";
 var IN_CLAUDE = typeof window.claude !== "undefined";
+/* panel propio (fuera de Claude): login contra el script de Google */
+var WEB = !IN_CLAUDE, TOKEN = null, LEADS = null, leadsBusy = false, leadsErr = "", leadFilter = "todos", openLead = null, loginErr = "", loginBusy = false, sheetLink = "";
+try { var tk = JSON.parse(sessionStorage.getItem("jw-tok") || "null"); if (tk && tk.exp > Date.now()) TOKEN = tk.t; } catch(e){}
 try { var sl = localStorage.getItem("jw-lang"); lang = sl || ((navigator.language||"es").toLowerCase().indexOf("es") === 0 ? "es" : "en"); } catch(e){ lang = (navigator.language||"es").toLowerCase().indexOf("es") === 0 ? "es" : "en"; }
 try { var s = sessionStorage.getItem("jw-draft"); if (s) { draft = JSON.parse(s); sessionStorage.removeItem("jw-draft"); } } catch(e){}
 
@@ -520,7 +552,8 @@ var DEFAULT_T = {
   fH:"Book your demo",fName:"Your name",fBiz:"Business name and type",fBizPh:"E.g. Sun Clinic, physiotherapy",fPlan:"What are you interested in?",fUnsure:"Not sure yet",fMsg:"Anything else (optional)",fMsgPh:"Mornings are best, there are 3 of us on the team…",fSendWa:"Send on WhatsApp",fSend:"Send request",fSendMail:"Send by email",fOrMail:"or send it by email",fContact:"Your phone or email",fContactPh:"600 123 456 or you@email.com",fNeedContact:"Please leave a phone number or email so I can reply.",fOk:"Done! Check it was sent and I'll get back to you as soon as possible.",fNoteMail:"Your email app will open with the message ready to send.",fNoteWa:"WhatsApp will open with your message ready to send.",fNote:"I'll prepare the message so you can copy it and send it to me.",fNeedName:"Please add your name so I know who you are.",fCopy:"If WhatsApp didn't open, copy this message: ",fSector:"Sector",fOther:"Other",fOkSheet:"Got it! I'll get back to you as soon as possible.",
   waHello:"Hi {o}, I'm interested in your app for my business.",lead:"Hi {o}, I'm {n}{b}. I'm interested in: {p}. My contact: {c}.",foot:"Bookings, websites and management for businesses",access:"Sign in",panel:"Admin panel"}
 };
-var T = (function(){ var o = JSON.parse(JSON.stringify(DEFAULT_T)), x = DATA.texts || {}; ["es","en"].forEach(function(lg){ if (x[lg]) Object.keys(o[lg]).forEach(function(k){ if (x[lg][k] !== undefined) o[lg][k] = x[lg][k]; }); }); return o; })();
+function mkT(){ var o = JSON.parse(JSON.stringify(DEFAULT_T)), x = DATA.texts || {}; ["es","en"].forEach(function(lg){ if (x[lg]) Object.keys(o[lg]).forEach(function(k){ if (x[lg][k] !== undefined) o[lg][k] = x[lg][k]; }); }); return o; }
+var T = mkT();
 function t(k){ return T[lang][k]; }
 function fill(s, o){ return s.replace(/\{(\w)\}/g, function(_, k){ return o[k] == null ? "" : o[k]; }); }
 
@@ -629,7 +662,7 @@ function renderPublic(){
     + (wa && S.email ? '<button class="linkbtn" type="button" data-act="lead-mail">' + esc(t("fOrMail")) + '</button>' : '')
     + '<p class="note" id="f-out" aria-live="polite">' + (wa ? t("fNoteWa") : S.email && !sheetOn() ? t("fNoteMail") : sheetOn() ? '' : t("fNote")) + '</p></form></div></div></section></main>';
   h += '<footer class="foot"><div class="wrap"><span class="foot-brand">' + logo(S) + '<span>© ' + new Date().getFullYear() + ' ' + esc(S.brand) + (S.domain ? ' · <span class="dom">' + domHtml(S.domain) + '</span>' : '') + ' · ' + t("foot") + (S.city ? ' · ' + esc(S.city) : '') + '</span></span>'
-    + (isAdmin ? '<button class="btn btn-primary btn-sm" id="open-admin" type="button">' + t("panel") + '</button>' : IN_CLAUDE ? '<button class="linkbtn" id="open-admin" type="button">' + t("access") + '</button>' : '') + '</div></footer>';
+    + (isAdmin ? '<button class="btn btn-primary btn-sm" id="open-admin" type="button">' + t("panel") + '</button>' : (IN_CLAUDE || sheetOn()) ? '<button class="linkbtn" id="open-admin" type="button">' + t("access") + '</button>' : '') + '</div></footer>';
   return h;
 }
 function snav(kind, n, cls){
@@ -669,12 +702,13 @@ function contactRow(label, val){
 function D(){ return draft || (draft = JSON.parse(JSON.stringify(DATA))); }
 function dirty(){ return draft && JSON.stringify(draft) !== JSON.stringify(DATA); }
 function renderAdmin(){
+  if (!isAdmin && WEB) return loginView();
   if (!isAdmin) {
     return '<div class="admin" role="dialog" aria-label="Acceso"><div class="adm-top"><div class="wrap"><h2>Acceso privado</h2><div class="tabs"><button class="tab" data-act="close" type="button">Volver a la web</button></div></div></div>'
       + '<div class="wrap adm-main"><div class="edit"><h3>Zona solo para el propietario</h3><p class="note">El panel se abre automáticamente cuando entras con la cuenta de Claude del propietario de esta web. Si eres tú, abre esta página habiendo iniciado sesión en claude.ai.</p></div></div></div>';
   }
   var d = D(), h = '<div class="admin" role="dialog" aria-label="Panel de control"><div class="adm-top"><div class="wrap"><h2>Panel de control</h2><div class="tabs" role="tablist">'
-    + [['sections','Secciones'],['offers','Ofertas'],['projects','Proyectos'],['plans','Precios'],['texts','Textos'],['settings','Mis datos'],['leads','Solicitudes y GitHub'],['card','Tarjeta y QR']].map(function(x){ return '<button class="tab" role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (tab===x[0]) + '">' + x[1] + '</button>'; }).join('')
+    + (WEB ? [['home','Inicio'],['sections','Secciones'],['offers','Ofertas'],['plans','Precios'],['projects','Proyectos'],['texts','Textos'],['settings','Mis datos'],['card','Tarjeta y QR'],['account','Mi cuenta']] : [['sections','Secciones'],['offers','Ofertas'],['projects','Proyectos'],['plans','Precios'],['texts','Textos'],['settings','Mis datos'],['leads','Solicitudes y GitHub'],['card','Tarjeta y QR']]).map(function(x){ return '<button class="tab" role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (tab===x[0]) + '">' + x[1] + '</button>'; }).join('')
     + '<button class="tab" data-act="close" type="button">Ver web</button></div></div></div><div class="wrap adm-main">';
   if (flash) h += '<div class="msg' + (flash.err ? ' err' : '') + '">' + esc(flash.text) + '</div>';
   if (tab === 'projects') h += editing && editing.kind === 'project' ? projectForm() : projectList(d);
@@ -682,13 +716,15 @@ function renderAdmin(){
   if (tab === 'settings') h += settingsForm(d);
   if (tab === 'card') h += cardTab(d);
   if (tab === 'leads') h += leadsTab(d);
+  if (tab === 'home' && WEB) h += homeTab();
+  if (tab === 'account' && WEB) h += accountTab();
   if (tab === 'texts') h += textsTab();
   if (tab === 'sections') h += sectionsTab(d);
   if (tab === 'offers') h += editing && editing.kind === 'offer' ? offerForm() : offerList(d);
   h += '</div></div>';
-  h += '<div class="savebar"><div class="wrap"><span>' + (busy ? 'Publicando…' : dirty() ? 'Tienes cambios sin publicar' : 'Todo publicado') + '</span>'
+  if (!(WEB && !dirty() && !busy && (tab === 'home' || tab === 'account'))) h += '<div class="savebar"><div class="wrap"><span>' + (busy ? (WEB ? 'Guardando…' : 'Publicando…') : dirty() ? (WEB ? 'Tienes cambios sin guardar' : 'Tienes cambios sin publicar') : (WEB ? 'Todo guardado' : 'Todo publicado')) + '</span>'
     + (dirty() && !busy ? '<button class="btn btn-ghost btn-sm" data-act="discard" type="button">Descartar</button>' : '')
-    + '<button class="btn btn-primary btn-sm" data-act="publish" type="button"' + (!dirty() || busy ? ' disabled' : '') + '>Publicar cambios</button></div></div>';
+    + '<button class="btn btn-primary btn-sm" data-act="publish" type="button"' + (!dirty() || busy ? ' disabled' : '') + '>' + (WEB ? 'Guardar cambios' : 'Publicar cambios') + '</button></div></div>';
   return h;
 }
 function projectList(d){
@@ -721,7 +757,7 @@ function projectForm(){
     + '<div class="grid2"><label>Enlace al proyecto (https://…)<input id="e-url" value="' + esc(p.url) + '" placeholder="https://"></label>'
     + '<label>Estado<select id="e-status">' + ['Publicado','En desarrollo','Proyecto interno'].map(function(s){return '<option' + (p.status===s?' selected':'') + '>' + s + '</option>';}).join('') + '</select></label></div>'
     + '<div class="grid2"><label>Imagen (enlace https://…)<input id="e-img" value="' + esc(p.image) + '" placeholder="https:// o sube una foto"></label>'
-    + '<label>…o sube una captura<input id="e-file" type="file" accept="image/*"' + (assets ? '' : ' disabled') + '></label></div>'
+    + '<label>…o sube una captura<input id="e-file" type="file" accept="image/*"' + (assets || WEB ? '' : ' disabled') + '></label></div>'
     + (img ? '<div class="thumb" style="width:160px;height:100px"><img src="' + esc(img) + '" alt="Vista previa"></div>' : '')
     + '<label class="check"><input id="e-vis" type="checkbox"' + (p.visible ? ' checked' : '') + '> Mostrar en la web</label>'
     + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Guardar proyecto</button><button class="btn btn-ghost" data-act="cancel" type="button">Cancelar</button></div>'
@@ -763,7 +799,7 @@ function settingsForm(d){
   return '<div class="edit"><h3>Mis datos</h3><p class="note">Se aplican al momento en el borrador. Publica para que se vean en la web.</p>'
     + '<div class="grid2">' + f('brand','Nombre de la marca (las iniciales forman el logo)',S.brand) + f('owner','Tu nombre',S.owner) + '</div>'
     + '<div class="grid2">' + f('tagline','Lema bajo la marca',S.tagline,'Reservas · Gestión · Web') + f('tagline_en','Tagline (EN)',S.tagline_en,'Bookings · Management · Web') + '</div>'
-    + '<fieldset><legend>Logo</legend><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="width:64px;height:64px;display:block">' + logo(S).replace('class="brand-mark svg"','class="brand-mark svg" style="width:64px;height:64px"') + '</span><p class="note" style="flex:1;min-width:200px">Si no subes nada, el logo se crea solo con las iniciales de tu marca. Puedes subir tu propio logo (cuadrado) o pegar un enlace.</p></div><div class="grid2">' + f('logoUrl','Enlace del logo (vacío = logo con iniciales)',S.logoUrl,'https://…') + '<label>…o sube tu logo<input id="g-logofile" type="file" accept="image/*"' + (assets ? '' : ' disabled') + '></label></div></fieldset>'
+    + '<fieldset><legend>Logo</legend><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="width:64px;height:64px;display:block">' + logo(S).replace('class="brand-mark svg"','class="brand-mark svg" style="width:64px;height:64px"') + '</span><p class="note" style="flex:1;min-width:200px">Si no subes nada, el logo se crea solo con las iniciales de tu marca. Puedes subir tu propio logo (cuadrado) o pegar un enlace.</p></div><div class="grid2">' + f('logoUrl','Enlace del logo (vacío = logo con iniciales)',S.logoUrl,'https://…') + '<label>…o sube tu logo<input id="g-logofile" type="file" accept="image/*"' + (assets || WEB ? '' : ' disabled') + '></label></div></fieldset>'
     + '<div class="grid2">' + f('whatsapp','WhatsApp',S.whatsapp,'600 123 456') + f('phone','Teléfono',S.phone,'600 123 456') + '</div>'
     + '<div class="grid2">' + f('email','Email',S.email,'hola@tuweb.es') + f('city','Zona o ciudad (opcional, sale en el pie)',S.city,"L'Alfàs del Pi") + '</div>'
     + '<div class="grid2">' + f('spotsTotal','Plazas de socio fundador (total)',S.spotsTotal,'10','number') + f('spotsTaken','Plazas ya ocupadas',S.spotsTaken,'0','number') + '</div>'
@@ -778,7 +814,8 @@ function sheetOn(){ return !!sheetUrl(); }
 function leadsTab(d){
   var S = d.settings, raw = String(S.sheetUrl || "").trim(), ok = sheetUrl(S);
   function st(n, txt){ return '<li style="display:flex;gap:10px;align-items:flex-start"><b style="flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.8rem">' + n + '</b><span>' + txt + '</span></li>'; }
-  return '<div class="edit"><h3>Guardar solicitudes en Google Sheets</h3>'
+  return '<div class="msg"><b>Nuevo:</b> ya puedes entrar a tu panel desde tu propia web, sin Claude: abre tu web, baja del todo y pulsa «Acceso» (o añade <b>#panel</b> al final de la dirección). Allí ves tus solicitudes y lo que guardes se ve al momento.</div>'
+    + '<div class="edit"><h3>Guardar solicitudes en Google Sheets</h3>'
     + '<p class="note">Cada persona que rellene el formulario se guarda sola en tu hoja de Google, con fecha, plan, contacto y de dónde viene. WhatsApp y email siguen funcionando igual.</p>'
     + '<label>Enlace del script de Google (termina en /exec)<input id="g-sheetUrl" data-set="sheetUrl" value="' + esc(raw) + '" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false" autocomplete="off"></label>'
     + (raw && !ok ? '<div class="msg err">Ese enlace no parece del script de Google. Debe empezar por https://script.google.com/</div>' : '')
@@ -972,6 +1009,149 @@ setInterval(function(){
 function onScroll(){ var b = document.getElementById("sbar"); if (!b) return; var hh = document.documentElement, m = hh.scrollHeight - hh.clientHeight; b.style.transform = "scaleX(" + (m > 0 ? Math.min(1, hh.scrollTop / m) : 0) + ")"; }
 window.addEventListener("scroll", onScroll, {passive:true});
 
+/* ---------- panel propio: login, inicio (solicitudes) y cuenta ---------- */
+function api(accion, extra){
+  var u = sheetUrl(); if (!u) return Promise.reject({msg:"Tu web no está conectada a Google Sheets."});
+  var body = Object.assign({accion:accion, token:TOKEN}, extra || {});
+  return fetch(u, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); }, function(){ throw {msg:"No hay conexión con tu hoja de Google. Revisa internet y vuelve a intentarlo."}; })
+    .then(function(j){
+      if (j && j.error === "sesion") { endSession("Tu sesión ha caducado. Vuelve a entrar; tus cambios siguen aquí."); throw {msg:"", sesion:true}; }
+      return j;
+    });
+}
+function saveTok(){ try { if (TOKEN) sessionStorage.setItem("jw-tok", JSON.stringify({t:TOKEN, exp:Date.now() + 5.5*3600*1000})); else sessionStorage.removeItem("jw-tok"); } catch(e){} }
+function endSession(msg){ TOKEN = null; saveTok(); isAdmin = false; LEADS = null; loginErr = msg || ""; if (adminOpen) render(); }
+function loginView(){
+  var ok = sheetOn();
+  return '<div class="admin" role="dialog" aria-label="Acceso"><div class="adm-top"><div class="wrap"><h2>Panel de control</h2><div class="tabs"><button class="tab" data-act="close" type="button">Volver a la web</button></div></div></div>'
+    + '<div class="wrap adm-main"><form class="edit pn-login" id="login-form"><h3>Entrar a mi panel</h3>'
+    + (ok ? '<label>Contraseña<input id="pn-pass" type="password" autocomplete="current-password" required></label>'
+      + (loginErr ? '<div class="msg err" role="alert">' + esc(loginErr) + '</div>' : '')
+      + '<button class="btn btn-primary" type="submit"' + (loginBusy ? ' disabled' : '') + '>' + (loginBusy ? 'Entrando…' : 'Entrar') + '</button>'
+      + '<p class="note">¿No tienes contraseña o la has olvidado? Abre tu hoja de Google y en el menú de arriba pulsa <b>Panel de mi web → Poner o cambiar contraseña</b>.</p>'
+      : '<p class="note">Para usar el panel desde tu web, primero conecta tu hoja de Google.</p>')
+    + '</form></div></div>';
+}
+function doLogin(){
+  var pw = document.getElementById("pn-pass").value; if (!pw || loginBusy) return;
+  loginBusy = true; loginErr = ""; render();
+  api("login", {clave:pw}).then(function(j){
+    loginBusy = false;
+    if (j && j.ok) { TOKEN = j.token; sheetLink = j.hoja || ""; saveTok(); isAdmin = true; tab = "home"; editing = null; flash = dirty() ? {text:"Has vuelto a entrar. Tus cambios sin guardar siguen aquí."} : null; render(); loadLeads(); return; }
+    loginErr = !j ? "No se pudo entrar." : j.error === "clave" ? "Contraseña incorrecta." + (j.quedan <= 3 ? " Te quedan " + j.quedan + " intentos antes de un bloqueo de 15 minutos." : "")
+      : j.error === "bloqueado" ? "Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar."
+      : j.error === "sinclave" ? "Aún no has puesto contraseña. Abre tu hoja de Google → menú «Panel de mi web» → «Poner o cambiar contraseña»."
+      : "Tienes que actualizar el código de tu hoja de Google (mira la guía).";
+    render();
+  }).catch(function(e){ loginBusy = false; loginErr = (e && e.msg) || "No se pudo entrar."; render(); });
+}
+function loadLeads(){
+  if (leadsBusy || !TOKEN) return;
+  leadsBusy = true; leadsErr = ""; if (adminOpen && tab === "home") render();
+  api("solicitudes").then(function(j){
+    leadsBusy = false;
+    if (j && j.ok) { LEADS = j; sheetLink = j.hoja || sheetLink; } else leadsErr = (j && j.error) || "No se pudieron cargar las solicitudes.";
+    if (adminOpen && (tab === "home" || tab === "account")) render();
+  }).catch(function(e){ leadsBusy = false; if (e && !e.sesion) { leadsErr = e.msg; if (adminOpen && tab === "home") render(); } });
+}
+function shortDate(v){ var m = String(v||"").match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? m[1] + "/" + m[2] : v; }
+function homeTab(){
+  var h = '';
+  if (dirty()) h += '<div class="msg">Tienes cambios en tu web sin guardar. Pulsa <b>Guardar cambios</b> abajo.</div>';
+  if (!LEADS) return h + (leadsErr ? '<div class="msg err">' + esc(leadsErr) + ' <button class="btn btn-ghost btn-sm" data-act="leads-reload" type="button">Reintentar</button></div>' : '<div class="empty">Cargando tus solicitudes…</div>');
+  var R = LEADS.resumen || {}, F = LEADS.filas || [];
+  h += '<div class="pn-tiles">'
+    + '<div class="pn-tile"><b>' + (R.nuevos||0) + '</b><span>Solicitudes nuevas</span></div>'
+    + '<div class="pn-tile' + (R.pendientes ? ' warn' : '') + '"><b>' + (R.pendientes||0) + '</b><span>Para llamar hoy o atrasadas</span></div>'
+    + '<div class="pn-tile"><b>' + (R.gratis||0) + '</b><span>En mes gratis</span></div>'
+    + '<div class="pn-tile"><b>' + (R.clientes||0) + '</b><span>Clientes</span></div>'
+    + '<div class="pn-tile"><b>' + Number(R.ingresos||0).toLocaleString("es-ES") + ' €</b><span>Ingresos al mes</span></div>'
+    + '</div>';
+  var counts = {}; F.forEach(function(x){ var e = x["Estado"] || "Nuevo"; counts[e] = (counts[e]||0) + 1; });
+  var filters = [["todos","Todas (" + F.length + ")"]].concat(R.pendientes ? [["hoy","Para hoy (" + R.pendientes + ")"]] : []).concat((LEADS.estados||[]).filter(function(e){ return counts[e]; }).map(function(e){ return [e, e + " (" + counts[e] + ")"]; }));
+  h += '<div class="pn-row"><h3 style="margin:0">Solicitudes de tu web</h3><div class="pn-acts"><button class="btn btn-ghost btn-sm" data-act="leads-reload" type="button"' + (leadsBusy ? ' disabled' : '') + '>' + (leadsBusy ? 'Actualizando…' : '↻ Actualizar') + '</button>'
+    + (safeUrl(sheetLink) ? '<a class="btn btn-ghost btn-sm" href="' + esc(sheetLink) + '" target="_blank" rel="noopener">Abrir mi hoja de Google</a>' : '') + '</div></div>';
+  if (!F.length) return h + '<div class="empty">Todavía no hay solicitudes. Cuando alguien rellene el formulario de tu web, aparecerá aquí.</div>';
+  h += '<div class="pn-chips" role="group" aria-label="Filtrar">' + filters.map(function(f){ return '<button class="pn-chip" type="button" data-lf="' + esc(f[0]) + '" aria-pressed="' + (leadFilter === f[0]) + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>';
+  if (leadsErr) h += '<div class="msg err">' + esc(leadsErr) + '</div>';
+  var list = F.filter(function(x){ return leadFilter === "todos" ? true : leadFilter === "hoy" ? x._vencido : (x["Estado"] || "Nuevo") === leadFilter; });
+  if (!list.length) return h + '<div class="empty">No hay solicitudes con este filtro.</div>';
+  return h + '<p class="note">Toca una solicitud para ver sus datos, escribirle por WhatsApp y apuntar cómo va.</p><div style="display:grid;gap:10px">' + list.map(leadCard).join('') + '</div>';
+}
+function opt(list, cur, empty){ return (empty ? '<option value="">' + empty + '</option>' : '') + list.map(function(o){ return '<option' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join(''); }
+function leadCard(x){
+  var id = x["ID"], est = x["Estado"] || "Nuevo", tel = digits(x["Teléfono"]), em = x["Email"], L2 = LEADS;
+  var wa = tel ? "https://wa.me/" + (tel.length === 9 ? "34" + tel : tel) + "?text=" + encodeURIComponent("Hola " + (x["Nombre"]||"") + ", soy " + (DATA.settings.owner||"") + ". Te escribo por tu solicitud en mi web.") : "";
+  function fd(k, label, type){ return '<label>' + label + '<input name="' + esc(k) + '" type="' + (type||'text') + '" value="' + esc(x[k]) + '"></label>'; }
+  function sel(k, label, list, empty){ return '<label>' + label + '<select name="' + esc(k) + '">' + opt(list, x[k], empty) + '</select></label>'; }
+  return '<details class="pn-lead' + (x._vencido ? ' late' : '') + '"' + (openLead === id ? ' open' : '') + '><summary data-lead="' + esc(id) + '">'
+    + '<span class="t"><b>' + esc(x["Nombre"]) + (x["Negocio"] ? ' · ' + esc(x["Negocio"]) : '') + '</b><small>' + esc(shortDate(x["Fecha solicitud"])) + (x["Plan solicitado"] ? ' · ' + esc(x["Plan solicitado"]) : '') + (x["Sector"] ? ' · ' + esc(x["Sector"]) : '') + '</small></span>'
+    + (x._vencido ? '<span class="pn-pill late">Llamar hoy</span>' : '') + '<span class="pn-pill ' + esc(est.split(" ")[0]) + '">' + esc(est) + '</span></summary>'
+    + '<form class="pn-body" data-leadform="' + esc(id) + '" data-fila="' + esc(x.fila) + '">'
+    + '<div class="pn-acts">' + (wa ? '<a class="btn btn-primary btn-sm" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + (tel ? '<a class="btn btn-ghost btn-sm" href="tel:' + esc(tel) + '">Llamar ' + esc(x["Teléfono"]) + '</a>' : '') + (em ? '<a class="btn btn-ghost btn-sm" href="mailto:' + esc(em) + '">' + esc(em) + '</a>' : '') + '</div>'
+    + (x["Mensaje"] ? '<div class="pn-msgq">' + esc(x["Mensaje"]) + '</div>' : '')
+    + '<div class="grid2">' + sel("Estado", "¿Cómo va?", L2.estados || []) + fd("Próximo seguimiento", "Volver a llamar el día", "date") + '</div>'
+    + '<label>Mis notas<textarea name="Notas de seguimiento" style="min-height:80px">' + esc(x["Notas de seguimiento"]) + '</textarea></label>'
+    + '<details class="pn-more"><summary>Más datos (demo, alta, cuota…)</summary><div style="display:grid;gap:14px">'
+    + '<div class="grid2">' + sel("Prioridad", "Prioridad", L2.prioridades || [], "—") + fd("Último contacto", "Último contacto", "date") + '</div>'
+    + '<div class="grid2">' + fd("Fecha demo", "Fecha de la demo", "date") + fd("Inicio mes gratis", "Empieza el mes gratis", "date") + '</div>'
+    + '<div class="grid2">' + sel("Plan contratado", "Plan contratado", L2.planes || [], "—") + fd("Cuota contratada (€/mes)", "Cuota que paga (€/mes)", "number") + '</div>'
+    + '<div class="grid2">' + fd("Fecha alta (cliente)", "Fecha de alta como cliente", "date") + sel("Puesta en marcha pagada", "¿Ha pagado la puesta en marcha?", ["Sí","No"], "—") + '</div>'
+    + '<div class="grid2">' + sel("Socio fundador", "¿Socio fundador?", ["Sí","No"], "—") + fd("Dominio", "Dominio de su web") + '</div>'
+    + sel("Motivo si se pierde", "Si no sale, ¿por qué?", L2.motivos || [], "—")
+    + '<p class="note">Origen: ' + esc(x["Origen"] || "-") + (x["Campaña"] ? ' · ' + esc(x["Campaña"]) : '') + ' · Enviado por ' + esc(x["Enviado por"] || "-") + (x["Dispositivo"] ? ' · ' + esc(x["Dispositivo"]) : '') + '</p>'
+    + '</div></details>'
+    + '<div><button class="btn btn-primary btn-sm" type="submit">Guardar</button></div></form></details>';
+}
+function saveLeadForm(f){
+  var id = f.dataset.leadform, x = (LEADS.filas || []).find(function(r){ return r["ID"] === id; }); if (!x) return;
+  var ch = {}; Array.prototype.forEach.call(f.elements, function(el){ if (el.name && String(x[el.name] == null ? "" : x[el.name]) !== el.value) ch[el.name] = el.value; });
+  if (!Object.keys(ch).length) { toast("No hay nada nuevo que guardar"); return; }
+  var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = "Guardando…"; }
+  api("actualizarSolicitud", {fila:+f.dataset.fila, id:id, cambios:ch}).then(function(j){
+    if (j && j.ok) { toast("Guardado en tu hoja"); openLead = id; loadLeads(); }
+    else { toast((j && j.error) || "No se pudo guardar"); if (b) { b.disabled = false; b.textContent = "Guardar"; } }
+  }).catch(function(e){ if (e && e.msg) toast(e.msg); if (b) { b.disabled = false; b.textContent = "Guardar"; } });
+}
+function accountTab(){
+  return '<div class="edit"><h3>Mi cuenta</h3><p class="note">Cuando pulsas «Guardar cambios», tu web se actualiza al momento. No hace falta subir nada a GitHub.</p>'
+    + '<div class="pn-acts">' + (safeUrl(sheetLink) ? '<a class="btn btn-ghost btn-sm" href="' + esc(sheetLink) + '" target="_blank" rel="noopener">Abrir mi hoja de Google</a>' : '') + '<button class="btn btn-ghost btn-sm" data-act="logout" type="button">Cerrar sesión</button></div></div>'
+    + '<form class="edit" id="pw-form"><h3>Cambiar contraseña</h3><div class="grid2"><label>Contraseña actual<input id="pw-old" type="password" autocomplete="current-password" required></label><label>Nueva contraseña (mínimo 8)<input id="pw-new" type="password" autocomplete="new-password" minlength="8" required></label></div><div><button class="btn btn-primary btn-sm" type="submit">Cambiar contraseña</button></div></form>'
+    + '<div class="edit"><h3>Copia de seguridad</h3><p class="note">Descarga tu web con todos los cambios guardados en un archivo (index.html). Guárdalo por si acaso.</p><div><button class="btn btn-ghost btn-sm" data-act="dl-html" type="button">Descargar copia (index.html)</button></div></div>';
+}
+function shrinkImage(file){
+  return new Promise(function(ok, ko){
+    if (!/^image\//.test(file.type)) return ko({msg:"Eso no es una imagen."});
+    var rd = new FileReader();
+    rd.onerror = function(){ ko({msg:"No se pudo leer la imagen."}); };
+    rd.onload = function(){
+      var im = new Image();
+      im.onerror = function(){ ko({msg:"No se pudo abrir la imagen."}); };
+      im.onload = function(){
+        var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        var type = file.type === "image/png" ? "image/png" : "image/jpeg";
+        ok({tipo:type, datos:c.toDataURL(type, .85).split(",")[1], nombre:file.name});
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+function webUpload(file){
+  return shrinkImage(file).then(function(img){ return api("subirImagen", img); }).then(function(j){ if (j && j.ok) return j.url; throw {msg:(j && j.error) || "No se pudo subir la imagen."}; });
+}
+function applyRemote(j, fromCache){
+  var c = j && j.config;
+  if (!c || !c.settings || !c.plans || (Number(c._upd)||0) <= (Number(DATA._upd)||0)) return false;
+  if (!c.settings.sheetUrl) c.settings.sheetUrl = DATA.settings.sheetUrl;
+  var clean = !dirty();
+  DATA = c; T = mkT(); if (clean) draft = null;
+  if (!fromCache) { try { localStorage.setItem("jw-cfg", JSON.stringify({config:c})); } catch(e){} }
+  return true;
+}
 /* ---------- republish ---------- */
 var RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
 function buildDoc(state){
@@ -985,6 +1165,7 @@ function buildDoc(state){
 async function downloadHtml(){
   var html = buildDoc(dirty() ? draft : DATA);
   try {
+    if (WEB) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], {type:"text/html"})); a.download = "index.html"; document.body.appendChild(a); a.click(); a.remove(); flash = {text:"Copia descargada."}; render(); return; }
     var dl = window.claude && await window.claude.use("downloads");
     if (!dl) throw {code:"unavailable"};
     await dl.save({filename:"index.html", data:new Blob([html], {type:"text/html"})});
@@ -997,6 +1178,15 @@ async function downloadHtml(){
 async function publish(){
   if (!dirty() || busy) return;
   busy = true; flash = null; render();
+  if (WEB) {
+    try {
+      var j = await api("guardarConfig", {config:draft});
+      if (j && j.ok) { draft._upd = j.upd; DATA = draft; draft = null; T = mkT(); try { localStorage.setItem("jw-cfg", JSON.stringify({config:DATA})); } catch(e){} flash = {text:"Guardado. Tu web ya muestra los cambios."}; }
+      else flash = {err:true, text:(j && j.error) || "No se pudo guardar. Inténtalo de nuevo."};
+    } catch(e) { if (e && e.msg) flash = {err:true, text:e.msg}; }
+    busy = false; render(); return;
+  }
+  draft._upd = Date.now();
   try {
     var art = window.claude && await window.claude.use("artifact");
     if (!art) throw {code:"not_granted"};
@@ -1035,8 +1225,12 @@ function lines(v){ return String(v||"").split("\n").map(function(s){return s.tri
 function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
 
 app.addEventListener("click", function(ev){
-  var el = ev.target.closest("[data-copy],[data-act],[data-tab],[data-plan],[data-lang],[data-elang],[data-ft],[data-car],[data-fstep],[data-carstep],[data-cari],#open-admin");
+  var el = ev.target.closest("[data-copy],[data-act],[data-tab],[data-plan],[data-lang],[data-elang],[data-ft],[data-car],[data-fstep],[data-carstep],[data-cari],[data-lf],[data-lead],#open-admin");
   if (!el) return;
+  if (el.dataset.lead) { openLead = el.parentNode.open ? null : el.dataset.lead; return; }
+  if (el.dataset.lf) { leadFilter = el.dataset.lf; openLead = null; render(); return; }
+  if (el.dataset.act === "leads-reload") { loadLeads(); return; }
+  if (el.dataset.act === "logout") { api("salir").catch(function(){}); endSession(""); adminOpen = false; render(); try { history.replaceState(null, "", location.pathname + location.search); } catch(e){} return; }
   if (el.dataset.lang) { lang = el.dataset.lang; try { localStorage.setItem("jw-lang", lang); } catch(e){} render(); return; }
   if (el.dataset.copy) { var v = el.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ toast(t("copied")); }, function(){ toast(v); }); return; }
   if (el.dataset.plan) { setTimeout(function(){ var s = document.getElementById("f-plan"); if (s) s.value = el.dataset.plan; }, 0); return; }
@@ -1047,11 +1241,11 @@ app.addEventListener("click", function(ev){
   if (el.dataset.car) { var cr = document.getElementById("car"); if (cr) { var cw = (cr.querySelector(".proj")||{}).offsetWidth || 300; cr.scrollBy({left:(+el.dataset.car) * (cw + 24), behavior:"smooth"}); } return; }
   if (el.dataset.act === "lead-mail") { sendLead(true); return; }
   if (el.dataset.act === "faqall") { var fq = app.querySelector(".faq"); if (fq) fq.classList.add("all"); el.parentNode.remove(); return; }
-  if (el.id === "open-admin") { adminOpen = true; flash = null; render(); return; }
+  if (el.id === "open-admin") { adminOpen = true; flash = null; render(); if (WEB && isAdmin && !LEADS) loadLeads(); return; }
   if (el.dataset.elang) { editLang = el.dataset.elang; render(); return; }
-  if (el.dataset.tab) { tab = el.dataset.tab; editing = null; confirmDel = null; flash = null; render(); return; }
+  if (el.dataset.tab) { tab = el.dataset.tab; editing = null; confirmDel = null; flash = null; render(); if (tab === "home" && WEB && !LEADS) loadLeads(); return; }
   var a = el.dataset.act, d = adminOpen && isAdmin ? D() : null;
-  if (a === "close") { adminOpen = false; editing = null; render(); return; }
+  if (a === "close") { adminOpen = false; editing = null; render(); try { if (/^#(panel|admin|acceso)$/i.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch(e){} return; }
   if (!d) return;
   flash = null;
   if (a === "publish") return publish();
@@ -1100,18 +1294,18 @@ app.addEventListener("input", function(ev){
 });
 app.addEventListener("change", async function(ev){
   if (ev.target.id === "g-sheetUrl" && isAdmin) { render(); return; }
-  if (ev.target.id === "g-logofile" && assets && isAdmin) {
+  if (ev.target.id === "g-logofile" && (assets || WEB) && isAdmin) {
     var lf = ev.target.files && ev.target.files[0]; if (!lf) return;
     flash = {text:"Subiendo logo…"}; render();
-    try { var lr = await assets.upload(lf); D().settings.logoUrl = lr.url; flash = {text:"Logo subido. Pulsa «Publicar cambios» para que se vea."}; }
+    try { var lr = WEB ? {url: await webUpload(lf)} : await assets.upload(lf); D().settings.logoUrl = lr.url; flash = {text:"Logo subido. Pulsa «Publicar cambios» para que se vea."}; }
     catch(e){ flash = {err:true, text:"No se pudo subir el logo. Prueba con una imagen más pequeña."}; }
     return render();
   }
-  if (ev.target.id !== "e-file" || !assets || !editing) return;
+  if (ev.target.id !== "e-file" || !(assets || WEB) || !editing) return;
   var file = ev.target.files && ev.target.files[0]; if (!file) return;
   readProjectForm();
   flash = {text:"Subiendo imagen…"}; render();
-  try { var r = await assets.upload(file); editing.item.image = r.url; flash = {text:"Imagen subida."}; }
+  try { var r = WEB ? {url: await webUpload(file)} : await assets.upload(file); editing.item.image = r.url; flash = {text:"Imagen subida."}; }
   catch(e){ flash = {err:true, text:"No se pudo subir la imagen. Prueba con una más pequeña (máx. 20 MB) o pega un enlace."}; }
   render();
 });
@@ -1125,6 +1319,14 @@ app.addEventListener("submit", function(ev){
   ev.preventDefault();
   var f = ev.target, d = isAdmin ? D() : null;
   if (f.id === "lead") return sendLead();
+  if (f.id === "login-form") return doLogin();
+  if (f.dataset.leadform && isAdmin && LEADS) return saveLeadForm(f);
+  if (f.id === "pw-form" && isAdmin) {
+    var po = val("pw-old"), pn = document.getElementById("pw-new").value;
+    if (pn.length < 8) { toast("La nueva contraseña debe tener al menos 8 caracteres"); return; }
+    api("cambiarClave", {actual:po, nueva:pn}).then(function(j){ flash = j && j.ok ? {text:"Contraseña cambiada."} : {err:true, text:(j && j.error) || "No se pudo cambiar."}; render(); }).catch(function(e){ if (e && e.msg) { flash = {err:true, text:e.msg}; render(); } });
+    return;
+  }
   if (!d || !editing) return;
   if (f.id === "proj-form") {
     readProjectForm(); var p = editing.item;
@@ -1184,8 +1386,21 @@ function sendLead(viaMail){
   out.textContent = t("fOk"); out.classList.add("ok");
 }
 
+if (WEB && sheetOn()) {
+  try { var cc = JSON.parse(localStorage.getItem("jw-cfg") || "null"); if (cc) applyRemote(cc, true); } catch(e){}
+  if (TOKEN) { isAdmin = true; tab = "home"; }
+  if (/^#(panel|admin|acceso)$/i.test(location.hash)) adminOpen = true;
+}
 render();
+if (WEB) {
+  window.addEventListener("hashchange", function(){ if (/^#(panel|admin|acceso)$/i.test(location.hash) && !adminOpen) { adminOpen = true; render(); if (isAdmin && !LEADS) loadLeads(); } });
+  if (sheetOn()) {
+    fetch(sheetUrl() + "?accion=config&t=" + Date.now()).then(function(r){ return r.json(); }).then(function(j){ if (applyRemote(j) && !(adminOpen && dirty())) render(); }).catch(function(){});
+    if (TOKEN) api("comprobar").then(function(j){ if (j && j.ok && adminOpen) loadLeads(); }).catch(function(){});
+  }
+}
 (async function(){
+  if (!IN_CLAUDE) return;
   try {
     var u = window.claude && await window.claude.use("user");
     isAdmin = !!(u && ((await u.isOwner()) || (await u.canEdit())));
