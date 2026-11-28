@@ -430,6 +430,17 @@ section{scroll-margin-top:72px}
 .cmp-t tbody th:first-child{position:sticky;left:0;background:var(--surface);min-width:190px}
 .cmp-t tr.grp th:first-child{background:var(--soft)}
 @media (max-width:600px){.cmp .cmp-t{min-width:0;font-size:.8rem;table-layout:fixed}.cmp .cmp-t thead th:first-child{width:46%}.cmp .cmp-t thead th{padding-inline:2px}.cmp .cmp-t tbody th{overflow-wrap:anywhere}.cmp .cmp-t th,.cmp .cmp-t td{padding:9px 6px}.cmp .cmp-t tbody th:first-child{min-width:0;padding-left:12px}.cmp .cmp-t thead b{font-size:.78rem;overflow-wrap:anywhere}.cmp .cmp-t thead small{font-size:.7rem}.cmp .cmp-t tr.cta{display:none}.cmp .cmp-t tr.grp th{padding-left:12px}}
+
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.demo-c{position:relative;display:grid;gap:22px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--d1) 22%,transparent),color-mix(in srgb,var(--d2) 30%,transparent)),var(--surface);color:var(--ink);text-decoration:none;transition:transform .25s ease,border-color .25s}
+.demo-c:hover{transform:translateY(-4px);border-color:var(--d1)}
+.demo-top{display:flex;gap:14px;align-items:center}
+.demo-top b{display:block;font-size:1.05rem}.demo-top small{color:var(--muted);font-size:.85rem}
+.demo-ico{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:color-mix(in srgb,var(--d1) 28%,var(--bg));border:1px solid color-mix(in srgb,var(--d1) 50%,transparent)}
+.demo-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--d1)}
+.demo-all{text-align:center;margin-top:22px}
+.pdemo{align-self:center;font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none;margin-top:-6px}
+.pdemo:hover{text-decoration:underline}
 .pdet{border-top:1px solid var(--line);padding-top:14px}
 .pdet summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--accent)}
 .pdet summary::-webkit-details-marker{display:none}
@@ -527,7 +538,7 @@ function L(o, k){ if (lang === "en") { var v = o[k + "_en"]; if (Array.isArray(v
 
 /* ---------- copy (ES / EN) ---------- */
 var DEFAULT_T = {
- es:{nav:["Funciones","Sectores","Precios","Preguntas"],cta:"Pide una demo",ctaWa:"Pide una demo por WhatsApp",ctaForm:"Pide una demo gratis",seeDemo:"Ver la app en vivo",seeFeat:"Ver funciones",
+ es:{nav:["Funciones","Sectores","Precios","Preguntas","Demos"],demoE:"Demos",demoH:"Pruébalo con un negocio de ejemplo",demoL:"Abre una demo, toca lo que quieras y entra a su panel con usuario «demo» y contraseña «demo». No se guarda nada: es solo para que lo veas por dentro.",demoOpen:"Abrir demo",demoAll:"Ver todas las demos y comparar planes",demoSee:"Ver demo de este plan",cta:"Pide una demo",ctaWa:"Pide una demo por WhatsApp",ctaForm:"Pide una demo gratis",seeDemo:"Ver la app en vivo",seeFeat:"Ver funciones",
   ticks:["Primer mes gratis","Lo gestionas tú desde tu panel","Sin permanencia"],
   scene:{svc:"Elige servicio",date:"Jueves 27 · Elige hora",cut:"Cita · Consulta",beard:"Sesión completa",confirm:"Confirmar cita",cash:"Caja de hoy",vs:"+18% vs. jueves pasado",card:"Tarjeta",cashL:"Efectivo",exp:"Gasto: productos",newB:"Nueva reserva",newBs:"Hoy · 12:00 · Nueva cita"},
   painsE:"El día a día",painsH:"Menos teléfono y papeles. Más tiempo para tu negocio.",
@@ -551,7 +562,7 @@ var DEFAULT_T = {
   cE:"Contacto",cH:"¿Te enseño la app en 15 minutos?",cL:"En tu local o por videollamada, como prefieras. Te la enseño funcionando con un negocio real. Sin compromiso.",wa:"WhatsApp / Teléfono",email:"Email",pending:"Datos de contacto pendientes de añadir.",copy:"Copiar",copied:"Copiado",
   fH:"Pide tu demo",fName:"Tu nombre",fBiz:"Nombre y tipo de negocio",fBizPh:"Ej.: Clínica Sol, fisioterapia",fPlan:"¿Qué te interesa?",fUnsure:"No lo sé todavía",fMsg:"Algo más (opcional)",fMsgPh:"Mejor por la mañana, somos 3 en el equipo…",fSendWa:"Enviar por WhatsApp",fSend:"Enviar solicitud",fSendMail:"Enviar por email",fOrMail:"o envíamelo por email",fContact:"Tu teléfono o email",fContactPh:"600 123 456 o tu@email.com",fNeedContact:"Déjame un teléfono o un email para poder contestarte.",fOk:"¡Listo! Revisa que se haya enviado y te contesto lo antes posible.",fNoteMail:"Se abrirá tu correo con el mensaje listo para enviar.",fNoteWa:"Se abrirá WhatsApp con tu mensaje listo para enviar.",fNote:"Te preparo el mensaje para que lo copies y me lo envíes.",fNeedName:"Escribe tu nombre para saber quién eres.",fCopy:"Si WhatsApp no se ha abierto, copia este mensaje: ",fSector:"Sector",fOther:"Otro",fOkSheet:"¡Recibido! Te contacto lo antes posible.",
   waHello:"Hola {o}, me interesa vuestra app para mi negocio.",lead:"Hola {o}, soy {n}{b}. Me interesa: {p}. Mi contacto: {c}.",foot:"Reservas, webs y gestión para negocios",access:"Acceso",panel:"Panel de control"},
- en:{nav:["Features","Who it's for","Pricing","FAQ"],cta:"Book a demo",ctaWa:"Book a demo on WhatsApp",ctaForm:"Book a free demo",seeDemo:"See the live app",seeFeat:"See features",
+ en:{nav:["Features","Who it's for","Pricing","FAQ","Demos"],demoE:"Demos",demoH:"Try it with a sample business",demoL:"Open a demo, play with anything and log into its panel with user «demo» and password «demo». Nothing is saved: it is just so you can see it from the inside.",demoOpen:"Open demo",demoAll:"See all demos and compare plans",demoSee:"See this plan's demo",cta:"Book a demo",ctaWa:"Book a demo on WhatsApp",ctaForm:"Book a free demo",seeDemo:"See the live app",seeFeat:"See features",
   ticks:["First month free","You run it from your own panel","No lock-in contract"],
   scene:{svc:"Choose a service",date:"Thursday 27 · Pick a time",cut:"Appointment",beard:"Full session",confirm:"Confirm booking",cash:"Today's takings",vs:"+18% vs last Thursday",card:"Card",cashL:"Cash",exp:"Expense: products",newB:"New booking",newBs:"Today · 12:00 · New appointment"},
   painsE:"Day to day",painsH:"Less phone and paperwork. More time for your business.",
@@ -613,7 +624,7 @@ function renderPublic(){
   if (head.indexOf('class="hl"') > -1) head += '</span>';
   var nav = t("nav"), h = '';
   h += '<header class="hdr"><div class="wrap"><a class="brand" href="#top">' + logo(S) + '<span class="brand-txt"><span>' + esc(S.brand) + '</span>' + (L(S,"tagline") ? '<small>' + esc(L(S,"tagline")) + '</small>' : '') + '</span></a>'
-    + '<nav class="nav" aria-label="Secciones">' + [['features','#funciones'],['sectors','#sectores'],['plans','#precios'],['faq','#faq']].map(function(x, i){ return on(x[0]) && nav[i] ? '<a href="' + x[1] + '">' + esc(nav[i]) + '</a>' : ''; }).join('') + '</nav>'
+    + '<nav class="nav" aria-label="Secciones">' + [['features','#funciones',0],['sectors','#sectores',1],['plans','#precios',2],['demos','#demos',4],['faq','#faq',3]].map(function(x){ var lb = nav[x[2]] || (x[0] === 'demos' ? 'Demos' : ''); return (x[0] === 'demos' ? demosOn() : on(x[0])) && lb ? '<a href="' + x[1] + '">' + esc(lb) + '</a>' : ''; }).join('') + '</nav>'
     + '<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="' + (lang==="es") + '">ES</button><button type="button" data-lang="en" aria-pressed="' + (lang==="en") + '">EN</button></div>'
     + '<a class="btn btn-primary btn-sm" href="' + esc(ctaHref) + '"' + ext + '>' + t("cta") + '</a></div>' + (on('progress') ? '<span class="sbar" id="sbar"></span>' : '') + '</header>';
   h += '<main id="top"><section class="hero"><div class="wrap"><div>'
@@ -655,12 +666,13 @@ function renderPublic(){
     + '<a class="btn btn-primary" href="#contacto">' + t("spotsBtn") + ICON.arrow + '</a></div></div></div></section>';
   if (on('plans')) h += '<section id="precios" class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">' + t("plansE") + '</span><h2>' + esc(L(S,"plansH") || t("plansH")) + '</h2><p class="lead">' + esc(L(S,"plansL") || t("plansL")) + '</p></div><div class="plans' + (visPlans().length < 3 ? ' two' : '') + '">'
     + visPlans().map(function(p){
-        var nm = L(p,"name"), note = L(p,"note");
+        var nm = L(p,"name"), note = L(p,"note"), dk = planDemoKey(p, visPlans().indexOf(p)), dc = demoCfg(), dneg = dc.peluqueria ? "peluqueria" : (DEMOS.filter(function(x){ return dc[x.k]; })[0] || {}).k;
         return '<article class="plan' + (p.highlight ? ' hl' : '') + '"><div class="plan-top"><h3>' + esc(nm) + '</h3>' + (p.highlight ? '<span class="tag">' + t("popular") + '</span>' : '') + '</div>'
           + '<div class="price">' + esc(L(p,"price")) + (L(S,"vatNote") ? '<span class="vat">' + esc(L(S,"vatNote")) + '</span>' : '') + (note ? '<small>' + esc(note) + '</small>' : '') + '</div>' + (L(p,"hook") ? '<p class="hook">' + ICON.spark + '<span>' + esc(hookText(p)) + '</span></p>' : '') + '<hr>'
           + '<ul>' + (L(p,"features")||[]).map(function(f){ return '<li>' + ICON.check + '<span>' + esc(f) + '</span></li>'; }).join('') + '</ul>'
-          + '<a class="btn ' + (p.highlight ? 'btn-primary' : 'btn-ghost') + '" href="#contacto" data-plan="' + esc(nm) + '">' + t("want") + ICON.arrow + '</a></article>';
+          + '<a class="btn ' + (p.highlight ? 'btn-primary' : 'btn-ghost') + '" href="#contacto" data-plan="' + esc(nm) + '">' + t("want") + ICON.arrow + '</a>' + (demosOn() && dk && dneg ? '<a class="pdemo" href="' + esc(demoUrl(dneg, dk)) + '" target="_blank" rel="noopener">' + esc(t("demoSee")) + ' ↗</a>' : '') + '</article>';
       }).join('') + '</div>' + compareBlock() + ((L(S,"extrasOpt")||[]).length ? '<div class="xopt"><span>' + esc(L(S,"extrasOptH")||"") + '</span>' + L(S,"extrasOpt").map(function(x){ return '<b>' + ICON.plus + esc(x) + '</b>'; }).join('') + '</div>' : '') + (L(S,"extrasNote") ? '<p class="extras">' + ICON.info + '<span>' + esc(L(S,"extrasNote")) + '</span></p>' : '') + cuotaBlock(S) + '</div></section>';
+  h += demoBlock();
   if (!on('plans') && on('cuota')) h += '<section id="cuota"><div class="wrap">' + cuotaBlock(S) + '</div></section>';
   if (on('cases')) h += '<section id="casos" class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">' + t("projE") + '</span><h2>' + t("projH") + '</h2><p class="lead">' + t("projL") + '</p></div>'
     + (projects.length ? '<div class="carousel" id="carw"><div class="projects" id="car">' + projects.map(projCard).join('') + '</div>' + (projects.length > 1 ? '<div class="car-nav">' + snav('car', projects.length) + '</div>' : '') + '</div>' : '<div class="empty">' + t("soon") + '</div>')
@@ -717,6 +729,23 @@ function compareBlock(){
   });
   h += '<tr class="cta"><th></th>' + ps.map(function(p, j){ return '<td' + (j === hi ? ' class="hl"' : '') + '><a class="btn btn-sm ' + (j === hi ? 'btn-primary' : 'btn-ghost') + '" href="#contacto" data-plan="' + esc(L(p,"name")) + '">' + esc(t("want")) + '</a></td>'; }).join('') + '</tr>';
   return h + '</tbody></table></div></div>';
+}
+var DEMOS = [
+  {k:"taller", name:"Talleres Motorín", sec:"Taller mecánico", sec_en:"Car garage", c1:"#F97316", c2:"#3F3F46", ico:"🔧"},
+  {k:"peluqueria", name:"Estudio Nuba", sec:"Peluquería", sec_en:"Hair salon", c1:"#C9A227", c2:"#5B3A29", ico:"✂️"},
+  {k:"restaurante", name:"Casa Olivera", sec:"Restaurante", sec_en:"Restaurant", c1:"#D9653B", c2:"#3F6B4E", ico:"🍽️"}
+];
+function demoCfg(S){ var d = (S || DATA.settings).demos || {}; return {activas: d.activas !== false, taller: d.taller !== false, peluqueria: d.peluqueria !== false, restaurante: d.restaurante !== false}; }
+function demosOn(S){ var c = demoCfg(S); return c.activas && DEMOS.some(function(x){ return c[x.k]; }); }
+function demoBase(){ if (!IN_CLAUDE) return "demo.html"; var u = safeUrl(DATA.settings.publicUrl); return u ? u.replace(/[?#].*$/, "").replace(/\/?$/, "/") + "demo.html" : "demo.html"; }
+function demoUrl(neg, plan){ var q = []; if (neg) q.push("negocio=" + neg); if (plan) q.push("plan=" + plan); return demoBase() + (q.length ? "?" + q.join("&") : ""); }
+function planDemoKey(p, i){ var n = String(p.name || "").toLowerCase(); return /complet/.test(n) ? "completo" : /reserv|book/.test(n) ? "pro" : /^web/.test(n) ? "basico" : ["basico","pro","completo"][i] || ""; }
+function demoBlock(){
+  if (!demosOn()) return '';
+  var c = demoCfg(), act = DEMOS.filter(function(x){ return c[x.k]; });
+  return '<section id="demos"><div class="wrap"><div class="sec-head"><span class="eyebrow">' + esc(t("demoE")) + '</span><h2>' + esc(t("demoH")) + '</h2><p class="lead">' + esc(t("demoL")) + '</p></div>'
+    + '<div class="demos">' + act.map(function(x){ return '<a class="demo-c" href="' + esc(demoUrl(x.k, "completo")) + '" target="_blank" rel="noopener" style="--d1:' + x.c1 + ';--d2:' + x.c2 + '"><span class="demo-top"><span class="demo-ico" aria-hidden="true">' + x.ico + '</span><span><b>' + esc(x.name) + '</b><small>' + esc(lang === "en" ? x.sec_en : x.sec) + '</small></span></span><span class="demo-go">' + esc(t("demoOpen")) + ICON.arrow + '</span></a>'; }).join('') + '</div>'
+    + '<p class="demo-all"><a class="btn btn-ghost" href="' + esc(demoUrl()) + '" target="_blank" rel="noopener">' + esc(t("demoAll")) + ICON.arrow + '</a></p></div></section>';
 }
 function visPlans(){ return DATA.plans.filter(function(p){ return p.visible !== false; }); }
 function cuotaBlock(S){
@@ -892,7 +921,8 @@ var TGROUPS = [
  ["Sectores (la lista se edita en «Mis datos»)",["secE","secH","secL"]],
  ["Socios fundadores",["launchE","launchH","launchP","launchL","spotsLeft","of","spotsBtn"]],
  ["Ofertas (título de la sección)",["offE","offH"]],
- ["Precios",["plansE","plansH","plansL","want","popular","cmpBtn","cmpHide","cmpFirst","cmpAdd"]],
+ ["Precios",["plansE","plansH","plansL","want","popular","cmpBtn","cmpHide","cmpFirst","cmpAdd","demoSee"]],
+ ["Demos",["demoE","demoH","demoL","demoOpen","demoAll"]],
  ["Qué cubre la cuota",["cuotaBtn","cuotaE","cuotaH","cuotaL","inc","notInc"]],
  ["Casos reales",["projE","projH","projL","soon","seeProj","prev","next","swipe"]],
  ["Así empezamos",["stepsE","stepsH","steps"]],
@@ -900,10 +930,10 @@ var TGROUPS = [
  ["Contacto y formulario",["cE","cH","cL","wa","email","pending","copy","copied","fH","fName","fBiz","fBizPh","fPlan","fUnsure","fMsg","fMsgPh","fContact","fContactPh","fNeedContact","fSendWa","fSendMail","fOrMail","fSend","fNoteWa","fNoteMail","fNote","fNeedName","fOk","fOkSheet","fCopy","fSector","fOther","waHello","lead"]],
  ["Pie de página",["foot","access","panel"]]
 ];
-var TLABEL = {nav:"Menú (uno por línea)",cta:"Botón de la cabecera",ctaWa:"Botón principal (con WhatsApp)",ctaForm:"Botón principal (sin WhatsApp)",seeDemo:"Botón demo en vivo",seeFeat:"Botón secundario",ticks:"Ventajas bajo los botones (una por línea)",scene:"Textos de la imagen de la app",
+var TLABEL = {nav:"Menú (uno por línea: Funciones, Sectores, Precios, Preguntas, Demos)",cta:"Botón de la cabecera",ctaWa:"Botón principal (con WhatsApp)",ctaForm:"Botón principal (sin WhatsApp)",seeDemo:"Botón demo en vivo",seeFeat:"Botón secundario",ticks:"Ventajas bajo los botones (una por línea)",scene:"Textos de la imagen de la app",
  painsE:"Etiqueta",painsH:"Título",pains:"Tarjetas",featE:"Etiqueta",featH:"Título",featL:"Subtítulo",feats:"Funciones",secE:"Etiqueta",secH:"Título",secL:"Subtítulo",
  launchE:"Etiqueta",launchH:"Título ({n} = total de plazas)",forW:"Texto antes de la frase rotativa",cuotaBtn:"Botón desplegable en Precios",faqMore:"Botón ver todas",swipe:"Aviso «desliza» en el móvil",prev:"Flecha anterior",next:"Flecha siguiente",launchP:"Texto",launchL:"Ventajas (una por línea)",spotsLeft:"«plazas libres»",of:"«de»",spotsBtn:"Botón",
- plansE:"Etiqueta",plansH:"Título",plansL:"Subtítulo",want:"Botón de cada plan",planMore:"Desplegable con el detalle de cada plan",cmpBtn:"Botón para abrir la comparación",cmpHide:"Botón para cerrarla",cmpFirst:"Primer grupo de la tabla ({p} = plan)",cmpAdd:"Grupos siguientes ({p} = plan)",popular:"Etiqueta del plan destacado",
+ plansE:"Etiqueta",plansH:"Título",plansL:"Subtítulo",want:"Botón de cada plan",planMore:"Desplegable con el detalle de cada plan",demoE:"Etiqueta",demoH:"Título",demoL:"Texto",demoOpen:"Botón de cada demo",demoAll:"Enlace a todas las demos",demoSee:"Enlace «Ver demo» bajo cada plan",cmpBtn:"Botón para abrir la comparación",cmpHide:"Botón para cerrarla",cmpFirst:"Primer grupo de la tabla ({p} = plan)",cmpAdd:"Grupos siguientes ({p} = plan)",popular:"Etiqueta del plan destacado",
  cuotaE:"Etiqueta",cuotaH:"Título",cuotaL:"Subtítulo",inc:"Título de la columna «incluido»",notInc:"Título de la columna «aparte»",
  projE:"Etiqueta",projH:"Título",projL:"Subtítulo",soon:"Texto si no hay proyectos",seeProj:"Enlace de cada proyecto",
  offE:"Etiqueta",offH:"Título",stepsE:"Etiqueta",stepsH:"Título",steps:"Pasos ({s} = precio de puesta en marcha)",faqE:"Etiqueta",faqH:"Título",faq:"Preguntas ({s} = precio de puesta en marcha)",
@@ -958,6 +988,11 @@ function sectionsTab(d){
     + '<div class="acts"><span class="note">Total de plazas:</span><button class="btn btn-ghost btn-sm" type="button" data-act="tot-dec" aria-label="Menos plazas">−</button><b>' + tot + '</b><button class="btn btn-ghost btn-sm" type="button" data-act="tot-inc" aria-label="Más plazas">+</button></div></div></div>';
   h += '<div class="edit"><h3>Secciones visibles</h3><p class="note">Activa o desactiva cada parte de la web. Lo que apagues deja de verse, pero no se borra.</p><div class="switches">'
     + SEC_LIST.map(function(x){ var onx = sx[x[0]] !== false; return '<button type="button" class="switch" role="switch" aria-checked="' + onx + '" data-act="sec" data-k="' + x[0] + '"><span class="knob"></span>' + esc(x[1]) + '</button>'; }).join('')
+    + '</div></div>';
+  var dc = demoCfg(S);
+  h += '<div class="edit"><h3>Demos</h3><p class="note">Enlaces a tus demos (demo.html). Si apagas una, desaparece de la web y su enlace muestra «Demo no disponible».</p><div class="switches">'
+    + '<button type="button" class="switch" role="switch" aria-checked="' + dc.activas + '" data-act="demo-sw" data-k="activas"><span class="knob"></span>Demos en la web (interruptor general)</button>'
+    + DEMOS.map(function(x){ return '<button type="button" class="switch" role="switch" aria-checked="' + dc[x.k] + '" data-act="demo-sw" data-k="' + x.k + '"' + (dc.activas ? '' : ' disabled') + '><span class="knob"></span>' + esc(x.sec + ' · ' + x.name) + '</button>'; }).join('')
     + '</div></div>';
   return h;
 }
@@ -1306,6 +1341,7 @@ app.addEventListener("click", function(ev){
   if (a === "toggle") { var p = d.projects.find(function(x){return x.id===el.dataset.id;}); p.visible = !p.visible; }
   if (a === "spot-inc" || a === "spot-dec") { var SS = d.settings, tot = parseInt(SS.spotsTotal,10) || 10, tk = parseInt(SS.spotsTaken,10) || 0; tk += a === "spot-inc" ? 1 : -1; SS.spotsTaken = Math.max(0, Math.min(tot, tk)); }
   if (a === "tot-inc" || a === "tot-dec") { var S2 = d.settings; S2.spotsTotal = Math.max(1, Math.min(50, (parseInt(S2.spotsTotal,10) || 10) + (a === "tot-inc" ? 1 : -1))); S2.spotsTaken = Math.min(S2.spotsTaken||0, S2.spotsTotal); }
+  if (a === "demo-sw") { var dcc = demoCfg(d.settings); dcc[el.dataset.k] = !dcc[el.dataset.k]; d.settings.demos = dcc; }
   if (a === "sec") { var sx = d.settings.sections = d.settings.sections || {}; sx[el.dataset.k] = sx[el.dataset.k] === false; }
   if (a === "new-offer") editing = {kind:"offer", isNew:true, item:{id:uid(), badge:"Oferta", title:"", text:"", cta:"Me interesa", active:true}};
   if (a === "edit-offer") editing = {kind:"offer", item:JSON.parse(JSON.stringify(d.offers.find(function(o){return o.id===el.dataset.id;})))};

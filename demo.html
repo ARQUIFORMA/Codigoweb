@@ -254,6 +254,22 @@ function leerURL(){const q=new URLSearchParams(location.search);let n=q.get('neg
   if(!n&&location.hash.length>1){const[a,b]=location.hash.slice(1).split('-');n=a;p=b}
   S.neg=NEGOCIOS[n]?n:null;S.plan=PLANES[p]?p:(S.neg?'completo':null)}
 function enlace(n,p){return'?negocio='+n+'&plan='+p}
+/* Interruptores del panel de control de códigoweb.com (settings.demos en la configuración guardada en la hoja) */
+const DEMO_ON={activas:true,taller:true,peluqueria:true,restaurante:true};
+try{Object.assign(DEMO_ON,JSON.parse(localStorage.getItem('cw-demos')||'{}'))}catch(e){}
+function demoOK(n){return DEMO_ON.activas!==false&&(!n||DEMO_ON[n]!==false)}
+function negActivos(){return Object.entries(NEGOCIOS).filter(([k])=>demoOK(k))}
+function pintarNoDisp(){
+  $('#hub').hidden=false;$('#site').hidden=true;$('#admin').hidden=true;$('#btnAdm').hidden=true;$('#selP').disabled=true;
+  document.title='Demo no disponible · códigoweb.com';
+  const otras=DEMO_ON.activas!==false&&negActivos().length;
+  $('#hub').innerHTML=`<section class="band hub"><div class="in" style="text-align:center;padding:80px 0">
+   <span class="tag">códigoweb.com</span><h1 style="margin:14px 0 10px">Demo no disponible</h1>
+   <p style="font-size:18px;color:var(--mute);max-width:32em;margin:0 auto">Esta demo no está disponible ahora mismo.${otras?' Puedes ver las otras demos o volver a la web.':' Vuelve a la web para ver todo lo que hacemos.'}</p>
+   <div class="row" style="margin-top:24px;justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn" href="./">Volver a la web</a>${otras?'<a class="btn g" href="?" id="verOtras">Ver las otras demos</a>':''}</div></div></section>`;
+  $('#hub').onclick=e=>{if(e.target.closest('#verOtras')){e.preventDefault();irA(null,null)}};
+  altoBarra();
+}
 function irA(n,p){S.neg=n;S.plan=p;S.adm=false;S.tab=null;S.pdia=hoy();B.s=B.f=B.t=B.ok=null;try{history.pushState(null,'',n?enlace(n,p):'?')}catch(e){}pintar();scrollTo(0,0)}
 addEventListener('popstate',()=>{leerURL();S.adm=false;pintar()});
 
@@ -262,8 +278,9 @@ function tema(){const r=document.documentElement.style;if(S.neg){const[c1,c2,c3]
 function altoBarra(){document.documentElement.style.setProperty('--dbh',$('#demobar').offsetHeight+'px')}
 addEventListener('resize',altoBarra);
 function pintar(){
+  if(!demoOK(S.neg)){S.adm=false;tema();$('#selN').innerHTML='<option value="">— Elige —</option>'+negActivos().map(([k,v])=>`<option value="${k}">${v.etiqueta}</option>`).join('');pintarNoDisp();return}
   tema();
-  $('#selN').innerHTML='<option value="">— Elige —</option>'+Object.entries(NEGOCIOS).map(([k,v])=>`<option value="${k}"${k===S.neg?' selected':''}>${v.etiqueta}</option>`).join('');
+  $('#selN').innerHTML='<option value="">— Elige —</option>'+negActivos().map(([k,v])=>`<option value="${k}"${k===S.neg?' selected':''}>${v.etiqueta}</option>`).join('');
   $('#selP').innerHTML=ORDEN_PLAN.map(k=>`<option value="${k}"${k===S.plan?' selected':''}>${PLANES[k].n} · ${PLANES[k].precio}</option>`).join('');
   $('#selP').disabled=!S.neg;$('#btnAdm').hidden=!S.neg;$('#btnAdm').textContent=S.adm?'Ver la web':'Panel de administración';
   $('#hub').hidden=!!S.neg;$('#site').hidden=!S.neg||S.adm;$('#admin').hidden=!S.neg||!S.adm;
@@ -282,7 +299,7 @@ function pintarHub(){
    <span class="tag">códigoweb.com</span>
    <h1 style="margin:12px 0 10px">Mira cómo quedaría tu negocio</h1>
    <p style="font-size:18px;max-width:40em;color:var(--mute)">Tres negocios de ejemplo, cada uno en los tres planes. Entra, reserva una cita como si fueras un cliente y abre el panel de administración con <strong>usuario demo</strong> y <strong>contraseña demo</strong>. Puedes cambiar lo que quieras: nada se guarda.</p>
-   <div class="grid" style="margin-top:28px">${Object.entries(NEGOCIOS).map(([k,v])=>`<div class="card demo-card">
+   <div class="grid" style="margin-top:28px">${negActivos().map(([k,v])=>`<div class="card demo-card">
      <div class="swatch" style="background:radial-gradient(120% 120% at 90% 10%,${v.color[0]},${v.color[1]} 65%);color:${v.color[2]}">${v.icono} ${esc(v.nombre)}</div>
      <h3 style="margin:4px 0 0">${v.etiqueta}</h3><p class="note" style="margin:0">${esc(v.lema)}</p>
      <div class="links">${ORDEN_PLAN.map(p=>`<a class="btn ${p==='completo'?'':'g'} s" href="${enlace(k,p)}" data-n="${k}" data-p="${p}">${PLANES[p].n}</a>`).join('')}</div></div>`).join('')}</div>
@@ -596,8 +613,21 @@ async function cargarSheets(){
   }catch(e){/* sin conexión con la hoja: se quedan los datos de ejemplo */}
 }
 
+async function cargarInterruptores(){
+  if(!SHEETS_URL)return;
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(SHEETS_URL+(SHEETS_URL.includes('?')?'&':'?')+'accion=config&t='+Date.now(),{signal:ctl.signal});clearTimeout(to);
+    if(!r.ok)return;const j=await r.json(),d=j&&j.config&&j.config.settings&&j.config.settings.demos;
+    const nuevo={activas:true,taller:true,peluqueria:true,restaurante:true};
+    if(d&&typeof d==='object')for(const k in nuevo)if(d[k]===false)nuevo[k]=false;
+    const cambio=JSON.stringify(nuevo)!==JSON.stringify(Object.assign({},DEMO_ON));
+    Object.assign(DEMO_ON,nuevo);try{localStorage.setItem('cw-demos',JSON.stringify(nuevo))}catch(e){}
+    if(cambio&&!S.adm)pintar();
+  }catch(e){/* sin conexión: se usan los últimos interruptores conocidos */}
+}
+
 /* ===================== ARRANQUE ===================== */
-leerURL();pintar();cargarSheets();
+leerURL();pintar();cargarSheets();cargarInterruptores();
 setInterval(()=>{if(S.neg&&!S.adm&&!$('#modalRoot').innerHTML){const p=document.querySelector('.hero .pill');if(p){const e=estado(getDB());p.className='pill '+(e.on?'':'off');p.innerHTML='<i></i>'+e.t}}},60000);
 }
 </script>
