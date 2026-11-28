@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demos · códigoweb.com</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    DEMOS DE códigoweb.com
@@ -16,16 +18,16 @@
    Nada se guarda: al recargar o abrir el enlace, todo vuelve al inicio.
    Para cambiar precios de los planes, edita PLANES más abajo.
    ============================================================ */
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e0d8;--a:#2b59c3;--a2:#1d3f8f;--on:#fff;--soft:#eef2fb;--ok:#2f7d46;--bad:#b3261e;--warn:#9a6400;--r:14px}
+:root{--bg:#f3ece1;--card:#fffaf2;--ink:#24170f;--mute:#6e5a4a;--line:#dccfbd;--a:#a87a22;--a2:#2b1a11;--hl:#e8c47a;--on:#f3e7d2;--soft:#fbf1dc;--ok:#2f7d46;--bad:#b3261e;--warn:#9a6400;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px;margin-bottom:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;margin-bottom:8px}
 a{color:inherit}
 .in{max-width:1180px;margin:0 auto}.band{padding:clamp(28px,5vw,64px) max(4vw,16px)}
-.btn{appearance:none;border:1px solid transparent;background:var(--a);color:var(--on);font:600 15px inherit;font-family:inherit;padding:11px 18px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{background:var(--a2)}.btn.g{background:transparent;border-color:var(--line);color:var(--ink)}.btn.g:hover{background:var(--soft)}
+.btn{appearance:none;border:1px solid transparent;background:var(--a);color:#fff;font:600 15px inherit;font-family:inherit;padding:11px 18px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(.92)}.btn.g{background:transparent;border-color:var(--line);color:var(--ink)}.btn.g:hover{background:var(--soft)}
 .btn.s{padding:7px 12px;min-height:38px;font-size:14px}.btn.r{background:transparent;border-color:var(--bad);color:var(--bad)}.btn.ok{background:var(--ok)}
 .btn:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
@@ -34,7 +36,7 @@ a{color:inherit}
 .note{font-size:13px;color:var(--mute)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
-input,select,textarea{font:16px inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;width:100%}
+input,select,textarea{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;width:100%}
 label.ck{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}label.ck input{width:20px;height:20px;min-height:0}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--mute);font-weight:600}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--a2)}
@@ -42,63 +44,63 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px
 [hidden]{display:none!important}
 
 /* Barra de demo */
-#demobar{position:sticky;top:0;z-index:20;background:#111;color:#eee;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(4vw,12px)}
-#demobar b{color:#fff}#demobar select{width:auto;min-height:36px;padding:5px 8px;font-size:14px;background:#222;color:#fff;border-color:#444}
+#demobar{position:sticky;top:0;z-index:20;background:#140e0a;color:#e9dcc8;border-bottom:1px solid #3a2b20;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(4vw,12px)}
+#demobar b{color:#e8c47a;font-family:"DM Serif Display",serif;font-weight:400;font-size:18px}#demobar select{width:auto;min-height:36px;padding:5px 8px;font-size:14px;background:#2b1f17;color:#f3e7d2;border-color:#4a3828}
 #demobar .sp{margin-left:auto}#demobar a{color:#ccc}
 #demobar .btn{min-height:36px;padding:6px 12px;font-size:14px}
 
 /* Portada de demos */
-.hub h1{font-size:clamp(34px,5vw,56px)}
+.hub h1{font-size:clamp(44px,7vw,88px)}
 .demo-card{display:flex;flex-direction:column;gap:10px}
 .demo-card .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
-.swatch{height:90px;border-radius:10px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:700;font-size:20px}
+.swatch{height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:14px 16px;color:#f3e7d2;font:26px "DM Serif Display",serif}
 .cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center}
 
 /* Web del negocio */
-.site nav{position:sticky;top:var(--dbh,52px);z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(4vw,16px)}
-.site nav b{font-size:20px;margin-right:auto;color:var(--a2)}.site nav a{text-decoration:none;font-size:15px;padding:6px 0}
-.hero{background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on)}
+.site nav{position:sticky;top:var(--dbh,52px);z-index:10;background:var(--a2);color:var(--on);border-bottom:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(4vw,16px)}
+.site nav b{font:400 24px "DM Serif Display",serif;margin-right:auto;color:var(--hl)}.site nav a{text-decoration:none;font-size:15px;padding:6px 0;opacity:.9}.site nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:radial-gradient(120% 90% at 80% 20%,color-mix(in srgb,var(--a) 45%,var(--a2)),var(--a2) 62%);color:var(--on)}
 .hero .in{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(40px,7vw,78px)}.hero p{font-size:18px;opacity:.92;max-width:32em}
-.hero .btn{background:var(--on);color:var(--a2)}.hero .btn.g{background:transparent;color:var(--on);border-color:#ffffff66}
-.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:99px;background:#ffffff22;font-weight:600;font-size:14px}
-.pill i{width:9px;height:9px;border-radius:50%;background:#7be08f}.pill.off i{background:#ff8a7a}
-.art{aspect-ratio:4/3;border-radius:20px;background:#ffffff1a;display:grid;place-items:center;font-size:clamp(80px,14vw,150px)}
+.hero h1{font-size:clamp(60px,10vw,124px);color:var(--hl)}.hero p{font-size:18px;opacity:.88;max-width:32em}
+.hero .btn{background:var(--hl);color:#1c120b}.hero .btn.g{background:transparent;color:var(--on);border-color:#ffffff66}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;font-weight:500;font-size:14px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#7cc58a;box-shadow:0 0 0 4px #7cc58a33}.pill.off i{background:#e0786a;box-shadow:0 0 0 4px #e0786a33}
+.art{aspect-ratio:1;max-width:400px;justify-self:center;width:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff22,#00000033);border:10px solid var(--hl);box-shadow:0 0 0 2px #00000055 inset,0 30px 60px #0006;display:grid;place-items:center;font-size:clamp(90px,14vw,170px)}
 .menu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 32px}
 .menu li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.menu li span{color:var(--mute);font-size:14px}.menu li em{font-style:normal;font-weight:700;color:var(--a2);white-space:nowrap}
+.menu li span{color:var(--mute);font-size:14px}.menu li em{font-style:normal;font-weight:700;color:var(--a);white-space:nowrap}.menu li strong{font-size:17px}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,48px)}
-.hor td+td{text-align:right}.hor tr.hoy td{font-weight:700;color:var(--a2)}
+.hor td+td{text-align:right}.hor tr.hoy td{font-weight:700;color:var(--a)}
 .book{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:20px}
 .step{font-size:13px;color:var(--mute);font-weight:700;margin:16px 0 8px}.step:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{appearance:none;font:500 15px inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer;text-align:left}
-.chip small{display:block;color:var(--mute);font-size:12px}.chip[aria-pressed=true]{background:var(--a);color:var(--on);border-color:var(--a)}.chip[aria-pressed=true] small{color:inherit;opacity:.85}
+.chip{appearance:none;font:500 15px inherit;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer;text-align:left}
+.chip small{display:block;color:var(--mute);font-size:12px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] small{color:inherit;opacity:.85}
 .chip.x{border-style:dashed;color:var(--mute)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.days .chip{flex:none;width:72px;text-align:center;padding:6px 2px}.days .chip b{display:block;font-size:22px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.days .chip{flex:none;width:72px;text-align:center;padding:6px 2px}.days .chip b{display:block;font:24px "DM Serif Display",serif}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.slots .chip{text-align:center}
-.ticket{background:var(--a2);color:var(--on);border-radius:var(--r);padding:20px;margin-top:16px}.ticket .big{font-size:40px;font-weight:800}
+.ticket{background:var(--a2);color:var(--on);border-radius:16px;padding:22px;margin-top:16px;position:relative;overflow:hidden}.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}.ticket:before{left:-13px}.ticket:after{right:-13px}.ticket strong{color:var(--hl);font:26px "DM Serif Display",serif;font-weight:400}.ticket .big{font:48px/1.05 "DM Serif Display",serif;margin:8px 0 4px}
 .msg{background:#e7f4e5;border-radius:12px;padding:10px 13px;font-size:14px;margin-top:10px}.msg b{display:block;font-size:12px;color:var(--ok)}
-.vale{border:2px dashed var(--a);border-radius:12px;padding:14px 16px;background:var(--soft)}
-.contact{background:var(--a2);color:var(--on)}
-footer{background:#111;color:#aaa;font-size:14px}
+.vale{border:2px dashed var(--a);border-radius:12px;padding:14px 16px;background:var(--soft)}.vale strong{font:20px "DM Serif Display",serif;font-weight:400}
+.contact{background:color-mix(in srgb,var(--a2) 88%,var(--a));color:var(--on)}.contact h2{color:var(--hl)}
+footer{background:#140e0a;color:#bca88d;font-size:14px}
 
 /* Panel admin */
 #admin{min-height:100vh}
 .abar{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);position:sticky;top:var(--dbh,52px);z-index:10}
 .demo-warn{background:#fff6dc;border:1px solid #f0d58a;color:#6b4c00;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
-.tabs button{appearance:none;border:1px solid var(--line);background:#fff;font:600 14px inherit;font-family:inherit;color:var(--ink);padding:8px 13px;border-radius:99px;white-space:nowrap;cursor:pointer;min-height:40px}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--card);font:600 14px inherit;font-family:inherit;color:var(--ink);padding:8px 13px;border-radius:99px;white-space:nowrap;cursor:pointer;min-height:40px}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.tabs button.lock{color:var(--mute);border-style:dashed}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font:400 34px "DM Serif Display",serif;margin-top:2px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:170px;margin-top:14px;border-bottom:1px solid var(--line)}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute)}
 .bars i{display:block;width:100%;max-width:46px;background:var(--a);border-radius:6px 6px 0 0;min-height:2px}
 .bars strong{color:var(--ink);font-size:12px}
 .tl{list-style:none;margin:10px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:4.5em 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.tl time{font-weight:800;font-size:18px}.tl .done{opacity:.55}
+.tl time{font:20px "DM Serif Display",serif}.tl .done{opacity:.55}
 .ed{display:grid;grid-template-columns:1fr 6em 5em auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .ed input[type=checkbox]{width:20px;height:20px;min-height:0}
 .hr{display:grid;grid-template-columns:7em 2em 1fr 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -121,6 +123,7 @@ footer{background:#111;color:#aaa;font-size:14px}
   <label style="margin:0;font-weight:500">Negocio <select id="selN" aria-label="Tipo de negocio"></select></label>
   <label style="margin:0;font-weight:500">Plan <select id="selP" aria-label="Plan"></select></label>
   <span class="sp"></span>
+  <button class="btn s" id="btnQuiero" type="button" style="background:#e8c47a;color:#1c120b">Lo quiero para mi negocio</button>
   <button class="btn g s" id="btnAdm" type="button" style="color:#fff;border-color:#555">Panel de administración</button>
   <a href="?" id="lnkHub">Todas las demos</a>
 </div>
@@ -134,10 +137,14 @@ footer{background:#111;color:#aaa;font-size:14px}
 "use strict";
 {
 /* ===================== CONFIGURACIÓN ===================== */
+/* Pega aquí la URL de tu Apps Script (Implementar > Aplicación web), la que termina en /exec.
+   Si la dejas vacía o falla, la demo usa los datos de ejemplo de este archivo.
+   La demo SOLO LEE de la hoja: lo que toquen los visitantes nunca se escribe en ella. */
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbza5uArHCmq9YKlQsPwIeP3hAcaxIMrMEvBzgnDZjywYtH6d1Ymsl20GAmTCM6HHxfaIQ/exec';
 const PLANES={
-  basico:{n:'Básico',precio:'29 €/mes',txt:'Tu web profesional: servicios, precios, horario y contacto. Tú cambias los datos desde el panel.'},
-  pro:{n:'Pro',precio:'55 €/mes',txt:'Todo lo del Básico, más reservas online 24 h y agenda en el panel.'},
-  completo:{n:'Completo',precio:'79 €/mes',txt:'Todo lo del Pro, más clientes, fidelización, avisos por WhatsApp, estadísticas, facturas y exportar a Excel.'}
+  basico:{n:'Web',precio:'29 €/mes',txt:'Tu web profesional: servicios, precios, horario y contacto. Tú cambias los datos desde el panel.'},
+  pro:{n:'Reservas',precio:'55 €/mes',txt:'Todo lo de Web, más reservas online 24 h y agenda en el panel.'},
+  completo:{n:'Completo',precio:'79 €/mes',txt:'Todo lo de Reservas, más clientes, fidelización, avisos por WhatsApp, estadísticas, facturas y exportar a Excel.'}
 };
 const ORDEN_PLAN=['basico','pro','completo'];
 const FUNCIONES=[
@@ -150,21 +157,21 @@ const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'
 const NEGOCIOS={
   taller:{
     etiqueta:'Taller mecánico',icono:'🔧',nombre:'Talleres Motorín',lema:'Mecánica rápida y honesta. Pide cita online y te avisamos cuando tu coche esté listo.',
-    color:['#e8620c','#7a2e00'],tituloServ:'Servicios',reservaTxt:'Pide cita para tu coche',cap:2,step:30,
+    color:['#d9731f','#1f1a17','#f2a65a'],tituloServ:'Servicios',reservaTxt:'Pide cita para tu coche',cap:2,step:30,
     extra:{n:'Matrícula',ph:'1234 ABC'},telefono:'600 111 222',direccion:'Polígono Las Eras, nave 7 · Villanueva',
     horario:{0:[],1:['08:30-13:30','15:30-19:00'],2:['08:30-13:30','15:30-19:00'],3:['08:30-13:30','15:30-19:00'],4:['08:30-13:30','15:30-19:00'],5:['08:30-14:00'],6:[]},
     servicios:[['Cambio de aceite y filtros','Aceite de calidad y revisión de niveles',49,45,1],['Revisión pre-ITV','Luces, frenos, emisiones y neumáticos',39,60,1],['Frenos','Pastillas y discos, mano de obra incluida',120,90,1,1],['Neumáticos','Montaje, equilibrado y alineación',60,45,1,1],['Diagnosis electrónica','Lectura de averías con máquina',35,30,1],['Aire acondicionado','Carga de gas y comprobación de fugas',59,60,1]]
   },
   peluqueria:{
     etiqueta:'Peluquería / barbería',icono:'✂️',nombre:'Estudio Nuba',lema:'Peluquería de barrio con mimo de salón. Reserva en segundos, sin llamadas.',
-    color:['#8a3fa0','#3e1450'],tituloServ:'Servicios',reservaTxt:'Reserva tu cita',cap:1,step:15,
+    color:['#a87a22','#2b1a11','#e8c47a'],tituloServ:'Servicios',reservaTxt:'Reserva tu cita',cap:1,step:15,
     extra:null,telefono:'600 333 444',direccion:'Calle Mayor, 12 · Villanueva',
     horario:{0:[],1:[],2:['09:30-13:30','16:00-20:00'],3:['09:30-13:30','16:00-20:00'],4:['09:30-13:30','16:00-20:00'],5:['09:30-20:00'],6:['09:00-14:00']},
     servicios:[['Corte mujer','Lavado, corte y secado',25,45,1],['Corte hombre','Tijera y máquina, con acabado',14,30,1],['Color','Tinte completo con tratamiento',45,90,1],['Mechas','Balayage o mechas de papel',65,120,1,1],['Peinado','Recogido o ondas para eventos',18,30,1],['Arreglo de barba','Perfilado y aceite',9,20,1]]
   },
   restaurante:{
     etiqueta:'Restaurante / bar',icono:'🍽️',nombre:'Casa Olivera',lema:'Cocina mediterránea de mercado. Reserva tu mesa online y te la guardamos.',
-    color:['#2f7d4f','#123d25'],tituloServ:'Nuestra carta',reservaTxt:'Reserva tu mesa',cap:8,step:30,
+    color:['#b5583a','#1c261d','#e9b896'],tituloServ:'Nuestra carta',reservaTxt:'Reserva tu mesa',cap:8,step:30,
     extra:{n:'Personas',ph:'2',num:true},telefono:'600 555 666',direccion:'Plaza del Olivo, 3 · Villanueva',
     horario:{0:['13:00-16:30'],1:[],2:['13:00-16:00','20:00-23:30'],3:['13:00-16:00','20:00-23:30'],4:['13:00-16:00','20:00-23:30'],5:['13:00-16:00','20:00-23:59'],6:['13:00-16:30','20:00-23:59']},
     servicios:[['Mesa para comer','Turno de mediodía',0,90,1],['Mesa para cenar','Turno de noche',0,120,1],['Arroz del señoret','Para 2 personas, por encargo',28,0,0],['Croquetas caseras','De jamón o de bacalao, 6 unidades',9,0,0],['Pescado del día','Según lonja, a la brasa',19,0,0],['Menú del día','Primero, segundo, postre y bebida',16,0,0]]
@@ -250,7 +257,7 @@ function enlace(n,p){return'?negocio='+n+'&plan='+p}
 function irA(n,p){S.neg=n;S.plan=p;S.adm=false;S.tab=null;S.pdia=hoy();B.s=B.f=B.t=B.ok=null;try{history.pushState(null,'',n?enlace(n,p):'?')}catch(e){}pintar();scrollTo(0,0)}
 addEventListener('popstate',()=>{leerURL();S.adm=false;pintar()});
 
-function tema(){const r=document.documentElement.style;if(S.neg){const[c1,c2]=NEGOCIOS[S.neg].color;r.setProperty('--a',c1);r.setProperty('--a2',c2);r.setProperty('--soft',c1+'14')}else{r.removeProperty('--a');r.removeProperty('--a2');r.removeProperty('--soft')}}
+function tema(){const r=document.documentElement.style;if(S.neg){const[c1,c2,c3]=NEGOCIOS[S.neg].color;r.setProperty('--a',c1);r.setProperty('--a2',c2);r.setProperty('--hl',c3);r.setProperty('--soft',c1+'1a')}else{for(const k of['--a','--a2','--hl','--soft'])r.removeProperty(k)}}
 
 function altoBarra(){document.documentElement.style.setProperty('--dbh',$('#demobar').offsetHeight+'px')}
 addEventListener('resize',altoBarra);
@@ -276,16 +283,17 @@ function pintarHub(){
    <h1 style="margin:12px 0 10px">Mira cómo quedaría tu negocio</h1>
    <p style="font-size:18px;max-width:40em;color:var(--mute)">Tres negocios de ejemplo, cada uno en los tres planes. Entra, reserva una cita como si fueras un cliente y abre el panel de administración con <strong>usuario demo</strong> y <strong>contraseña demo</strong>. Puedes cambiar lo que quieras: nada se guarda.</p>
    <div class="grid" style="margin-top:28px">${Object.entries(NEGOCIOS).map(([k,v])=>`<div class="card demo-card">
-     <div class="swatch" style="background:linear-gradient(135deg,${v.color[1]},${v.color[0]})">${v.icono} ${esc(v.nombre)}</div>
+     <div class="swatch" style="background:radial-gradient(120% 120% at 90% 10%,${v.color[0]},${v.color[1]} 65%);color:${v.color[2]}">${v.icono} ${esc(v.nombre)}</div>
      <h3 style="margin:4px 0 0">${v.etiqueta}</h3><p class="note" style="margin:0">${esc(v.lema)}</p>
      <div class="links">${ORDEN_PLAN.map(p=>`<a class="btn ${p==='completo'?'':'g'} s" href="${enlace(k,p)}" data-n="${k}" data-p="${p}">${PLANES[p].n}</a>`).join('')}</div></div>`).join('')}</div>
    <h2 style="margin-top:56px">Qué incluye cada plan</h2>
    <div class="card" style="margin-top:16px;overflow-x:auto"><table class="cmp"><thead><tr><th>Función</th>${ORDEN_PLAN.map(p=>`<th>${PLANES[p].n}<br><span style="color:var(--ink);font-size:15px">${PLANES[p].precio}</span></th>`).join('')}</tr></thead>
    <tbody>${FUNCIONES.map(([f,min])=>`<tr><td>${f}</td>${ORDEN_PLAN.map(p=>`<td>${tiene(p,min)?'<span class="tag ok">Sí</span>':'<span class="note">—</span>'}</td>`).join('')}</tr>`).join('')}
    <tr><td>Puesta en marcha</td>${ORDEN_PLAN.map(()=>'<td><strong>Gratis</strong></td>').join('')}</tr><tr><td>Permanencia</td>${ORDEN_PLAN.map(()=>'<td>Sin permanencia</td>').join('')}</tr></tbody></table></div>
+   <div class="row" style="margin-top:18px"><button class="btn" type="button" id="hubQuiero">Quiero una web así para mi negocio</button></div>
    <p class="note" style="margin-top:12px">Los negocios de estas demos son inventados. Los textos, colores y servicios se adaptan a cada cliente.</p>
   </div></section>`;
-  $('#hub').onclick=e=>{const a=e.target.closest('a[data-n]');if(a){e.preventDefault();irA(a.dataset.n,a.dataset.p)}};
+  $('#hub').onclick=e=>{if(e.target.closest('#hubQuiero')){quiero();return}const a=e.target.closest('a[data-n]');if(a){e.preventDefault();irA(a.dataset.n,a.dataset.p)}};
 }
 
 /* ===================== WEB DEL NEGOCIO ===================== */
@@ -311,7 +319,7 @@ function pintarWeb(){
     <div class="card"><h3>¿Por qué elegirnos?</h3><ul style="margin:0;padding-left:18px">${S.neg==='taller'?'<li>Presupuesto antes de tocar nada</li><li>Te avisamos cuando tu coche esté listo</li><li>Garantía en todas las reparaciones</li>':S.neg==='peluqueria'?'<li>Productos profesionales sin sulfatos</li><li>Asesoramiento de color gratuito</li><li>Puntualidad: sin esperas</li>':'<li>Producto de mercado cada mañana</li><li>Terraza y comedor interior</li><li>Opciones sin gluten y vegetarianas</li>'}</ul></div>
   </div></section>
   <section class="band contact" id="contacto"><div class="in two"><div><h2>Contacto</h2><p style="font-size:18px;margin:14px 0">${esc(C.direccion)}<br>Tel. ${esc(C.telefono)}</p>
-    <div class="row"><a class="btn" style="background:#fff;color:var(--a2)" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" style="color:#fff;border-color:#ffffff66" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="row"><a class="btn" style="background:var(--hl);color:#1c120b" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" style="color:#fff;border-color:#ffffff66" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>
     <div class="note" style="color:#ffffffcc;align-self:end">Esta es una web de demostración de <strong>códigoweb.com</strong>. ${esc(C.nombre)} es un negocio inventado.</div></div></section>
   <footer class="band"><div class="in row" style="justify-content:space-between"><span>${esc(C.nombre)} · Web hecha por códigoweb.com</span><a href="#" id="fAdm">Acceso administración</a></div></footer>`;
   $('#fAdm').onclick=e=>{e.preventDefault();login()};
@@ -399,7 +407,7 @@ function aResumen(db){
   $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Estado ahora</span><b style="font-size:20px;color:${e.on?'var(--ok)':'var(--bad)'}">${e.on?'Abierto':'Cerrado'}</b><span class="note">${e.t}</span></div>
    <div class="kpi"><span class="note">${NEGOCIOS[S.neg].tituloServ}</span><b>${db.cfg.servicios.length}</b><span class="note">publicados en la web</span></div>
    <div class="kpi"><span class="note">Teléfono en la web</span><b style="font-size:20px">${esc(db.cfg.telefono)}</b></div></div>
-   <div class="card" style="margin-top:16px"><h3>Con tu plan Básico puedes</h3><ul style="margin:0;padding-left:18px"><li>Cambiar el nombre, la frase de portada, el teléfono y la dirección en <strong>Mi web</strong>.</li><li>Añadir, quitar y cambiar precios en <strong>Servicios y precios</strong>.</li><li>Cambiar tu horario: la web dice sola si estás abierto o cerrado.</li></ul>
+   <div class="card" style="margin-top:16px"><h3>Con el plan ${PLANES.basico.n} puedes</h3><ul style="margin:0;padding-left:18px"><li>Cambiar el nombre, la frase de portada, el teléfono y la dirección en <strong>Mi web</strong>.</li><li>Añadir, quitar y cambiar precios en <strong>Servicios y precios</strong>.</li><li>Cambiar tu horario: la web dice sola si estás abierto o cerrado.</li></ul>
    <p class="note">Las pestañas con 🔒 son de los planes superiores. Pulsa una para ver qué ofrecen.</p></div>`;
 }
 
@@ -538,8 +546,58 @@ function aExcel(db){
   $('#eF').onclick=()=>bajar('facturas.csv',[['Número','Fecha','Cliente','Concepto','Base (€)','IVA (€)','Total (€)']].concat(db.facturas.map(f=>[f.num,f.fecha,f.cli,f.con,f.base,f.iva,f.total].map(v=>typeof v==='number'?String(v).replace('.',','):v))));
 }
 
+/* ===================== «LO QUIERO»: SOLICITUD A TU HOJA ===================== */
+// Es lo único que se escribe en tu hoja: una fila en «Solicitudes» (Origen = Demo).
+const SECTOR={taller:'Talleres',peluqueria:'Peluquerías y estética',restaurante:'Restaurantes y bares'};
+function quiero(){
+  const pl=S.plan||'pro';
+  const m=modal(`<h3>Quiero una web así</h3><p class="note" style="margin:0">Déjanos tus datos y te llamamos para enseñártela con tu negocio. Puesta en marcha gratis y sin permanencia.</p>
+   <form id="qf"><label for="qN">Tu nombre</label><input id="qN" maxlength="120" autocomplete="name">
+   <label for="qG">Nombre de tu negocio</label><input id="qG" maxlength="160">
+   <label for="qC">Teléfono o email</label><input id="qC" maxlength="160" autocomplete="tel">
+   <label for="qP">Plan que te interesa</label><select id="qP">${ORDEN_PLAN.map(k=>`<option value="${k}"${k===pl?' selected':''}>${PLANES[k].n} · ${PLANES[k].precio}</option>`).join('')}<option value="">No lo sé todavía</option></select>
+   <label for="qM">Mensaje (opcional)</label><textarea id="qM" rows="2" maxlength="1000"></textarea>
+   <input id="qW" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <p class="note" id="qE" style="color:var(--bad);min-height:1em"></p><div class="row"><button class="btn" type="submit">Enviar</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`);
+  m.querySelector('#qN').focus();
+  m.querySelector('#qf').onsubmit=async e=>{e.preventDefault();const nom=$('#qN').value.trim(),con=$('#qC').value.trim();
+    if(!nom||con.length<6){$('#qE').textContent='Escribe tu nombre y un teléfono o email.';return}
+    const k=$('#qP').value,d={nombre:nom,negocio:$('#qG').value.trim(),sector:S.neg?SECTOR[S.neg]:'',contacto:con,plan:k?PLANES[k].n:'No lo sé todavía',
+      cuota:k?(PLANES[k].precio.match(/\d+([.,]\d+)?/)||[''])[0]:'',mensaje:$('#qM').value.trim(),canal:'Demo',origen:'Demo'+(S.neg?' '+NEGOCIOS[S.neg].etiqueta:''),
+      idioma:'es',dispositivo:innerWidth<760?'Móvil':'Ordenador',pagina:location.href.slice(0,300),web2:$('#qW').value};
+    const btn=m.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+    let ok=false;
+    if(SHEETS_URL){try{await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});ok=true}catch(x){ok=false}}
+    m.querySelector('.card').innerHTML=ok?`<h3>¡Recibido, ${esc(nom.split(' ')[0])}!</h3><p>Te contactamos muy pronto para enseñarte cómo quedaría en tu negocio.</p><button class="btn" type="button" data-close>Seguir viendo la demo</button>`
+      :`<h3>No se ha podido enviar</h3><p>${SHEETS_URL?'Revisa tu conexión e inténtalo de nuevo.':'Esta demo aún no está conectada a la hoja.'}</p><button class="btn g" type="button" data-close>Cerrar</button>`};
+}
+$('#btnQuiero').addEventListener('click',quiero);
+
+/* ===================== DATOS DESDE GOOGLE SHEETS (solo lectura) ===================== */
+function aplicarSheets(j){
+  if(!j||typeof j!=='object')return;
+  const txt=v=>typeof v==='string'?v.trim():(v==null?'':String(v));
+  (j.planes||[]).forEach(r=>{const k=txt(r.plan).toLowerCase();if(PLANES[k]){if(txt(r.nombre))PLANES[k].n=txt(r.nombre);if(txt(r.precio))PLANES[k].precio=txt(r.precio);if(txt(r.texto))PLANES[k].txt=txt(r.texto)}});
+  (j.negocios||[]).forEach(r=>{const N=NEGOCIOS[txt(r.negocio).toLowerCase()];if(!N)return;for(const c of['nombre','lema','telefono','direccion'])if(txt(r[c]))N[c]=txt(r[c])});
+  const sv={};(j.servicios||[]).forEach(r=>{const k=txt(r.negocio).toLowerCase();if(!NEGOCIOS[k]||!txt(r.nombre))return;
+    const si=v=>/^(s[ií]|true|1|x)$/i.test(txt(v));(sv[k]=sv[k]||[]).push([txt(r.nombre),txt(r.descripcion),+String(r.precio).replace(',','.')||0,Math.round(+r.minutos||0),si(r.reservable)?1:0,si(r.desde)?1:0])});
+  for(const k in sv)NEGOCIOS[k].servicios=sv[k];
+  const dn=v=>{const t=txt(v).toLowerCase();const i=DIAS.indexOf(t);return i>=0?i:(/^[0-6]$/.test(t)?+t:-1)};
+  const hor={};(j.horario||[]).forEach(r=>{const k=txt(r.negocio).toLowerCase(),d=dn(r.dia);if(!NEGOCIOS[k]||d<0)return;
+    const H=hor[k]=hor[k]||{0:[],1:[],2:[],3:[],4:[],5:[],6:[]};for(const t of[r.tramo1,r.tramo2]){const m=txt(t).replace(/\s/g,'').match(/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);if(m)H[d].push(pad(+m[1])+':'+m[2]+'-'+pad(+m[3])+':'+m[4])}});
+  for(const k in hor)NEGOCIOS[k].horario=hor[k];
+}
+async function cargarSheets(){
+  if(!SHEETS_URL)return;
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(SHEETS_URL+(SHEETS_URL.includes('?')?'&':'?')+'accion=demos',{signal:ctl.signal});clearTimeout(to);
+    if(!r.ok)return;aplicarSheets(await r.json());
+    for(const k in DBS)delete DBS[k];B.s=B.f=B.t=null;pintar();
+  }catch(e){/* sin conexión con la hoja: se quedan los datos de ejemplo */}
+}
+
 /* ===================== ARRANQUE ===================== */
-leerURL();pintar();
+leerURL();pintar();cargarSheets();
 setInterval(()=>{if(S.neg&&!S.adm&&!$('#modalRoot').innerHTML){const p=document.querySelector('.hero .pill');if(p){const e=estado(getDB());p.className='pill '+(e.on?'':'off');p.innerHTML='<i></i>'+e.t}}},60000);
 }
 </script>
