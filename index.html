@@ -731,9 +731,9 @@ function compareBlock(){
   return h + '</tbody></table></div></div>';
 }
 var DEMOS = [
-  {k:"taller", name:"Talleres Motorín", sec:"Taller mecánico", sec_en:"Car garage", c1:"#F97316", c2:"#3F3F46", ico:"🔧"},
-  {k:"peluqueria", name:"Estudio Nuba", sec:"Peluquería", sec_en:"Hair salon", c1:"#C9A227", c2:"#5B3A29", ico:"✂️"},
-  {k:"restaurante", name:"Casa Olivera", sec:"Restaurante", sec_en:"Restaurant", c1:"#D9653B", c2:"#3F6B4E", ico:"🍽️"}
+  {k:"taller", name:"Talleres Motorín", sec:"Taller mecánico", sec_en:"Car garage", c1:"#4F8BFF", c2:"#0B0F1A", ico:"🔧"},
+  {k:"peluqueria", name:"Estudio Nuba", sec:"Peluquería", sec_en:"Hair salon", c1:"#7DD3FC", c2:"#0D0E1C", ico:"✂️"},
+  {k:"restaurante", name:"Casa Olivera", sec:"Restaurante", sec_en:"Restaurant", c1:"#38BDF8", c2:"#0A111A", ico:"🍽️"}
 ];
 function demoCfg(S){ var d = (S || DATA.settings).demos || {}; return {activas: d.activas !== false, taller: d.taller !== false, peluqueria: d.peluqueria !== false, restaurante: d.restaurante !== false}; }
 function demosOn(S){ var c = demoCfg(S); return c.activas && DEMOS.some(function(x){ return c[x.k]; }); }

@@ -6,7 +6,7 @@
 <title>Demos · códigoweb.com</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    DEMOS DE códigoweb.com
@@ -18,16 +18,16 @@
    Nada se guarda: al recargar o abrir el enlace, todo vuelve al inicio.
    Para cambiar precios de los planes, edita PLANES más abajo.
    ============================================================ */
-:root{--bg:#f3ece1;--card:#fffaf2;--ink:#24170f;--mute:#6e5a4a;--line:#dccfbd;--a:#a87a22;--a2:#2b1a11;--hl:#e8c47a;--on:#f3e7d2;--soft:#fbf1dc;--ok:#2f7d46;--bad:#b3261e;--warn:#9a6400;--r:14px}
+:root{color-scheme:dark;--bg:#0A0B0E;--card:#14171D;--ink:#F3F5F8;--mute:#9BA3AF;--line:#242832;--a:#4F8BFF;--a2:#0B0F1A;--hl:#22D3EE;--on:#E6EDF7;--soft:#4F8BFF1f;--ok:#3DD68C;--bad:#FF6B5E;--warn:#FFC266;--r:16px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;margin-bottom:8px}
 a{color:inherit}
 .in{max-width:1180px;margin:0 auto}.band{padding:clamp(28px,5vw,64px) max(4vw,16px)}
-.btn{appearance:none;border:1px solid transparent;background:var(--a);color:#fff;font:600 15px inherit;font-family:inherit;padding:11px 18px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{filter:brightness(.92)}.btn.g{background:transparent;border-color:var(--line);color:var(--ink)}.btn.g:hover{background:var(--soft)}
+.btn{appearance:none;border:1px solid transparent;background:var(--a);color:#0A0F2A;font:700 15px inherit;font-family:inherit;padding:11px 18px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.1)}.btn.g{background:transparent;border-color:var(--line);color:var(--ink)}.btn.g:hover{background:var(--soft)}
 .btn.s{padding:7px 12px;min-height:38px;font-size:14px}.btn.r{background:transparent;border-color:var(--bad);color:var(--bad)}.btn.ok{background:var(--ok)}
 .btn:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
@@ -39,30 +39,31 @@ label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 input,select,textarea{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;width:100%}
 label.ck{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}label.ck input{width:20px;height:20px;min-height:0}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--mute);font-weight:600}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--a2)}
-.tag.ok{background:#e4f3e8;color:var(--ok)}.tag.bad{background:#fbe6e4;color:var(--bad)}.tag.warn{background:#fdf0d8;color:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--a)}
+.tag.ok{background:#3DD68C1f;color:var(--ok)}.tag.bad{background:#FF6B5E1f;color:var(--bad)}.tag.warn{background:#FFC2661f;color:var(--warn)}
 [hidden]{display:none!important}
 
 /* Barra de demo */
-#demobar{position:sticky;top:0;z-index:20;background:#140e0a;color:#e9dcc8;border-bottom:1px solid #3a2b20;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(4vw,12px)}
-#demobar b{color:#e8c47a;font-family:"DM Serif Display",serif;font-weight:400;font-size:18px}#demobar select{width:auto;min-height:36px;padding:5px 8px;font-size:14px;background:#2b1f17;color:#f3e7d2;border-color:#4a3828}
+#demobar{position:sticky;top:0;z-index:20;background:#05060ACC;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#C9D1DC;border-bottom:1px solid #242832;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(4vw,12px)}
+#demobar b{background:linear-gradient(90deg,#4F8BFF,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Manrope,sans-serif;font-weight:800;font-size:18px}#demobar select{width:auto;min-height:36px;padding:5px 8px;font-size:14px;background:#14171D;color:#F3F5F8;border-color:#242832}
 #demobar .sp{margin-left:auto}#demobar a{color:#ccc}
 #demobar .btn{min-height:36px;padding:6px 12px;font-size:14px}
 
 /* Portada de demos */
-.hub h1{font-size:clamp(44px,7vw,88px)}
+.hub h1{font-size:clamp(40px,6vw,76px);background:linear-gradient(90deg,#fff 30%,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hub{background:radial-gradient(60% 50% at 85% 0%,#4F8BFF22,transparent 70%)}
 .demo-card{display:flex;flex-direction:column;gap:10px}
 .demo-card .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
-.swatch{height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:14px 16px;color:#f3e7d2;font:26px "DM Serif Display",serif}
+.swatch{height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:14px 16px;color:#F3F5F8;border:1px solid #ffffff14;font:800 26px Manrope,sans-serif}
 .cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center}
 
 /* Web del negocio */
 .site nav{position:sticky;top:var(--dbh,52px);z-index:10;background:var(--a2);color:var(--on);border-bottom:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(4vw,16px)}
-.site nav b{font:400 24px "DM Serif Display",serif;margin-right:auto;color:var(--hl)}.site nav a{text-decoration:none;font-size:15px;padding:6px 0;opacity:.9}.site nav a:hover{opacity:1;text-decoration:underline}
-.hero{background:radial-gradient(120% 90% at 80% 20%,color-mix(in srgb,var(--a) 45%,var(--a2)),var(--a2) 62%);color:var(--on)}
+.site nav b{font:800 24px Manrope,sans-serif;margin-right:auto;color:var(--hl)}.site nav a{text-decoration:none;font-size:15px;padding:6px 0;opacity:.9}.site nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:radial-gradient(90% 80% at 85% 15%,color-mix(in srgb,var(--a) 38%,transparent),transparent 65%),linear-gradient(180deg,var(--a2),var(--bg));color:var(--on);border-bottom:1px solid var(--line)}
 .hero .in{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(60px,10vw,124px);color:var(--hl)}.hero p{font-size:18px;opacity:.88;max-width:32em}
-.hero .btn{background:var(--hl);color:#1c120b}.hero .btn.g{background:transparent;color:var(--on);border-color:#ffffff66}
+.hero h1{font-size:clamp(48px,8vw,96px);background:linear-gradient(90deg,#fff,var(--hl));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}.hero p{font-size:18px;opacity:.88;max-width:32em}
+.hero .btn{background:linear-gradient(90deg,var(--a),var(--hl));color:#0A0F2A}.hero .btn.g{background:transparent;color:var(--on);border-color:#ffffff66}
 .pill{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;font-weight:500;font-size:14px}
 .pill i{width:10px;height:10px;border-radius:50%;background:#7cc58a;box-shadow:0 0 0 4px #7cc58a33}.pill.off i{background:#e0786a;box-shadow:0 0 0 4px #e0786a33}
 .art{aspect-ratio:1;max-width:400px;justify-self:center;width:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff22,#00000033);border:10px solid var(--hl);box-shadow:0 0 0 2px #00000055 inset,0 30px 60px #0006;display:grid;place-items:center;font-size:clamp(90px,14vw,170px)}
@@ -75,38 +76,38 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px
 .step{font-size:13px;color:var(--mute);font-weight:700;margin:16px 0 8px}.step:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{appearance:none;font:500 15px inherit;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer;text-align:left}
-.chip small{display:block;color:var(--mute);font-size:12px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] small{color:inherit;opacity:.85}
+.chip small{display:block;color:var(--mute);font-size:12px}.chip[aria-pressed=true]{background:var(--a);color:#0A0F2A;border-color:var(--a)}.chip[aria-pressed=true] small{color:inherit;opacity:.85}
 .chip.x{border-style:dashed;color:var(--mute)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.days .chip{flex:none;width:72px;text-align:center;padding:6px 2px}.days .chip b{display:block;font:24px "DM Serif Display",serif}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.days .chip{flex:none;width:72px;text-align:center;padding:6px 2px}.days .chip b{display:block;font:800 24px Manrope,sans-serif}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.slots .chip{text-align:center}
-.ticket{background:var(--a2);color:var(--on);border-radius:16px;padding:22px;margin-top:16px;position:relative;overflow:hidden}.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}.ticket:before{left:-13px}.ticket:after{right:-13px}.ticket strong{color:var(--hl);font:26px "DM Serif Display",serif;font-weight:400}.ticket .big{font:48px/1.05 "DM Serif Display",serif;margin:8px 0 4px}
-.msg{background:#e7f4e5;border-radius:12px;padding:10px 13px;font-size:14px;margin-top:10px}.msg b{display:block;font-size:12px;color:var(--ok)}
-.vale{border:2px dashed var(--a);border-radius:12px;padding:14px 16px;background:var(--soft)}.vale strong{font:20px "DM Serif Display",serif;font-weight:400}
-.contact{background:color-mix(in srgb,var(--a2) 88%,var(--a));color:var(--on)}.contact h2{color:var(--hl)}
-footer{background:#140e0a;color:#bca88d;font-size:14px}
+.ticket{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 22%,transparent),color-mix(in srgb,var(--hl) 10%,transparent)),var(--card);border:1px solid var(--line);color:var(--on);border-radius:16px;padding:22px;margin-top:16px;position:relative;overflow:hidden}.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}.ticket:before{left:-13px}.ticket:after{right:-13px}.ticket strong{color:var(--hl);font:800 26px Manrope,sans-serif}.ticket .big{font:800 48px/1.05 Manrope,sans-serif;margin:8px 0 4px}
+.msg{background:#3DD68C14;border:1px solid #3DD68C33;border-radius:12px;padding:10px 13px;font-size:14px;margin-top:10px}.msg b{display:block;font-size:12px;color:var(--ok)}
+.vale{border:2px dashed var(--a);border-radius:12px;padding:14px 16px;background:var(--soft)}.vale strong{font:800 20px Manrope,sans-serif}
+.contact{background:radial-gradient(70% 90% at 10% 100%,color-mix(in srgb,var(--a) 25%,transparent),transparent 70%),var(--a2);color:var(--on);border-top:1px solid var(--line)}.contact h2{color:var(--hl)}
+footer{background:#05060A;color:#9BA3AF;border-top:1px solid #242832;font-size:14px}
 
 /* Panel admin */
 #admin{min-height:100vh}
 .abar{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);position:sticky;top:var(--dbh,52px);z-index:10}
-.demo-warn{background:#fff6dc;border:1px solid #f0d58a;color:#6b4c00;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+.demo-warn{background:#FFC26614;border:1px solid #FFC26647;color:#FFC266;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
 .tabs button{appearance:none;border:1px solid var(--line);background:var(--card);font:600 14px inherit;font-family:inherit;color:var(--ink);padding:8px 13px;border-radius:99px;white-space:nowrap;cursor:pointer;min-height:40px}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.tabs button.lock{color:var(--mute);border-style:dashed}
+.tabs button.on{background:var(--a);color:#0A0F2A;border-color:var(--a)}.tabs button.lock{color:var(--mute);border-style:dashed}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font:400 34px "DM Serif Display",serif;margin-top:2px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font:800 34px Manrope,sans-serif;margin-top:2px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:170px;margin-top:14px;border-bottom:1px solid var(--line)}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute)}
-.bars i{display:block;width:100%;max-width:46px;background:var(--a);border-radius:6px 6px 0 0;min-height:2px}
+.bars i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,var(--hl),var(--a));border-radius:6px 6px 0 0;min-height:2px}
 .bars strong{color:var(--ink);font-size:12px}
 .tl{list-style:none;margin:10px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:4.5em 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.tl time{font:20px "DM Serif Display",serif}.tl .done{opacity:.55}
+.tl time{font:800 20px Manrope,sans-serif}.tl .done{opacity:.55}
 .ed{display:grid;grid-template-columns:1fr 6em 5em auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .ed input[type=checkbox]{width:20px;height:20px;min-height:0}
 .hr{display:grid;grid-template-columns:7em 2em 1fr 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .hr input[type=checkbox]{width:20px;height:20px;min-height:0}.hr .rg{display:flex;gap:4px}
 .lockcard{text-align:center;padding:40px 20px}.lockcard .ic{font-size:44px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 6px 20px #0004}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1A1E26;border:1px solid #242832;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 6px 20px #0004}
 .modal{position:fixed;inset:0;background:#0007;z-index:40;display:grid;place-items:center;padding:16px}
 .modal>.card{width:min(520px,100%);max-height:90vh;overflow:auto}
 .fact{font-size:14px}.fact table td,.fact table th{font-size:14px}
@@ -123,8 +124,8 @@ footer{background:#140e0a;color:#bca88d;font-size:14px}
   <label style="margin:0;font-weight:500">Negocio <select id="selN" aria-label="Tipo de negocio"></select></label>
   <label style="margin:0;font-weight:500">Plan <select id="selP" aria-label="Plan"></select></label>
   <span class="sp"></span>
-  <button class="btn s" id="btnQuiero" type="button" style="background:#e8c47a;color:#1c120b">Lo quiero para mi negocio</button>
-  <button class="btn g s" id="btnAdm" type="button" style="color:#fff;border-color:#555">Panel de administración</button>
+  <button class="btn s" id="btnQuiero" type="button" style="background:linear-gradient(90deg,#4F8BFF,#22D3EE);color:#0A0F2A">Lo quiero para mi negocio</button>
+  <button class="btn g s" id="btnAdm" type="button" style="color:#F3F5F8;border-color:#333A46">Panel de administración</button>
   <a href="?" id="lnkHub">Todas las demos</a>
 </div>
 
@@ -157,21 +158,21 @@ const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'
 const NEGOCIOS={
   taller:{
     etiqueta:'Taller mecánico',icono:'🔧',nombre:'Talleres Motorín',lema:'Mecánica rápida y honesta. Pide cita online y te avisamos cuando tu coche esté listo.',
-    color:['#d9731f','#1f1a17','#f2a65a'],tituloServ:'Servicios',reservaTxt:'Pide cita para tu coche',cap:2,step:30,
+    color:['#4F8BFF','#0B0F1A','#22D3EE'],tituloServ:'Servicios',reservaTxt:'Pide cita para tu coche',cap:2,step:30,
     extra:{n:'Matrícula',ph:'1234 ABC'},telefono:'600 111 222',direccion:'Polígono Las Eras, nave 7 · Villanueva',
     horario:{0:[],1:['08:30-13:30','15:30-19:00'],2:['08:30-13:30','15:30-19:00'],3:['08:30-13:30','15:30-19:00'],4:['08:30-13:30','15:30-19:00'],5:['08:30-14:00'],6:[]},
     servicios:[['Cambio de aceite y filtros','Aceite de calidad y revisión de niveles',49,45,1],['Revisión pre-ITV','Luces, frenos, emisiones y neumáticos',39,60,1],['Frenos','Pastillas y discos, mano de obra incluida',120,90,1,1],['Neumáticos','Montaje, equilibrado y alineación',60,45,1,1],['Diagnosis electrónica','Lectura de averías con máquina',35,30,1],['Aire acondicionado','Carga de gas y comprobación de fugas',59,60,1]]
   },
   peluqueria:{
     etiqueta:'Peluquería / barbería',icono:'✂️',nombre:'Estudio Nuba',lema:'Peluquería de barrio con mimo de salón. Reserva en segundos, sin llamadas.',
-    color:['#a87a22','#2b1a11','#e8c47a'],tituloServ:'Servicios',reservaTxt:'Reserva tu cita',cap:1,step:15,
+    color:['#6C8CFF','#0D0E1C','#7DD3FC'],tituloServ:'Servicios',reservaTxt:'Reserva tu cita',cap:1,step:15,
     extra:null,telefono:'600 333 444',direccion:'Calle Mayor, 12 · Villanueva',
     horario:{0:[],1:[],2:['09:30-13:30','16:00-20:00'],3:['09:30-13:30','16:00-20:00'],4:['09:30-13:30','16:00-20:00'],5:['09:30-20:00'],6:['09:00-14:00']},
     servicios:[['Corte mujer','Lavado, corte y secado',25,45,1],['Corte hombre','Tijera y máquina, con acabado',14,30,1],['Color','Tinte completo con tratamiento',45,90,1],['Mechas','Balayage o mechas de papel',65,120,1,1],['Peinado','Recogido o ondas para eventos',18,30,1],['Arreglo de barba','Perfilado y aceite',9,20,1]]
   },
   restaurante:{
     etiqueta:'Restaurante / bar',icono:'🍽️',nombre:'Casa Olivera',lema:'Cocina mediterránea de mercado. Reserva tu mesa online y te la guardamos.',
-    color:['#b5583a','#1c261d','#e9b896'],tituloServ:'Nuestra carta',reservaTxt:'Reserva tu mesa',cap:8,step:30,
+    color:['#3B82F6','#0A111A','#38BDF8'],tituloServ:'Nuestra carta',reservaTxt:'Reserva tu mesa',cap:8,step:30,
     extra:{n:'Personas',ph:'2',num:true},telefono:'600 555 666',direccion:'Plaza del Olivo, 3 · Villanueva',
     horario:{0:['13:00-16:30'],1:[],2:['13:00-16:00','20:00-23:30'],3:['13:00-16:00','20:00-23:30'],4:['13:00-16:00','20:00-23:30'],5:['13:00-16:00','20:00-23:59'],6:['13:00-16:30','20:00-23:59']},
     servicios:[['Mesa para comer','Turno de mediodía',0,90,1],['Mesa para cenar','Turno de noche',0,120,1],['Arroz del señoret','Para 2 personas, por encargo',28,0,0],['Croquetas caseras','De jamón o de bacalao, 6 unidades',9,0,0],['Pescado del día','Según lonja, a la brasa',19,0,0],['Menú del día','Primero, segundo, postre y bebida',16,0,0]]
@@ -336,7 +337,7 @@ function pintarWeb(){
     <div class="card"><h3>¿Por qué elegirnos?</h3><ul style="margin:0;padding-left:18px">${S.neg==='taller'?'<li>Presupuesto antes de tocar nada</li><li>Te avisamos cuando tu coche esté listo</li><li>Garantía en todas las reparaciones</li>':S.neg==='peluqueria'?'<li>Productos profesionales sin sulfatos</li><li>Asesoramiento de color gratuito</li><li>Puntualidad: sin esperas</li>':'<li>Producto de mercado cada mañana</li><li>Terraza y comedor interior</li><li>Opciones sin gluten y vegetarianas</li>'}</ul></div>
   </div></section>
   <section class="band contact" id="contacto"><div class="in two"><div><h2>Contacto</h2><p style="font-size:18px;margin:14px 0">${esc(C.direccion)}<br>Tel. ${esc(C.telefono)}</p>
-    <div class="row"><a class="btn" style="background:var(--hl);color:#1c120b" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" style="color:#fff;border-color:#ffffff66" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+    <div class="row"><a class="btn" style="background:linear-gradient(90deg,var(--a),var(--hl));color:#0A0F2A" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" style="color:#fff;border-color:#ffffff66" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>
     <div class="note" style="color:#ffffffcc;align-self:end">Esta es una web de demostración de <strong>códigoweb.com</strong>. ${esc(C.nombre)} es un negocio inventado.</div></div></section>
   <footer class="band"><div class="in row" style="justify-content:space-between"><span>${esc(C.nombre)} · Web hecha por códigoweb.com</span><a href="#" id="fAdm">Acceso administración</a></div></footer>`;
   $('#fAdm').onclick=e=>{e.preventDefault();login()};
