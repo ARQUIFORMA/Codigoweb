@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title id="p-title">Javier Moreno</title>
+<title id="p-title">CódigoWeb · Reservas, gestión y web</title><link id="p-icon" rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8BFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='45' height='45' rx='12' fill='%230B0D12' stroke='url%28%23g%29' stroke-width='3'/%3E%3Cpath d='M19 16 L11 24 L19 32' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M29 16 L37 24 L29 32' fill='none' stroke='url%28%23g%29' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%2322D3EE'/%3E%3C/svg%3E">
 <meta id="p-meta" name="claude:viewport-fit-sides" content="cover">
 <link id="p-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style id="p-style">
@@ -479,6 +479,9 @@ var draft = null;
 var adminOpen = false, tab = "sections", editing = null, confirmDel = null, isAdmin = false, assets = null, busy = false, flash = null;
 var lang = "es";
 var IN_CLAUDE = typeof window.claude !== "undefined";
+var DEF_ICON = "data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8BFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='45' height='45' rx='12' fill='%230B0D12' stroke='url%28%23g%29' stroke-width='3'/%3E%3Cpath d='M19 16 L11 24 L19 32' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M29 16 L37 24 L29 32' fill='none' stroke='url%28%23g%29' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%2322D3EE'/%3E%3C/svg%3E", DEF_TAB = "CódigoWeb · Reservas, gestión y web";
+function tabTitle(S){ return String(S.tabTitle || "").trim() || DEF_TAB; }
+function setIcon(S){ try { var l = document.getElementById("p-icon"); if (!l) { l = document.createElement("link"); l.id = "p-icon"; l.rel = "icon"; document.head.appendChild(l); } else if (l.parentNode !== document.head) document.head.appendChild(l); var u = safeUrl(S.faviconUrl) || DEF_ICON; if (l.getAttribute("href") !== u) { l.type = /^data:image\/svg/.test(u) ? "image/svg+xml" : ""; l.setAttribute("href", u); } } catch(e){} }
 /* panel propio (fuera de Claude): login contra el script de Google */
 var WEB = !IN_CLAUDE, TOKEN = null, LEADS = null, leadsBusy = false, leadsErr = "", leadFilter = "todos", openLead = null, loginErr = "", loginBusy = false, sheetLink = "";
 try { var tk = JSON.parse(sessionStorage.getItem("jw-tok") || "null"); if (tk && tk.exp > Date.now()) TOKEN = tk.t; } catch(e){}
@@ -800,6 +803,9 @@ function settingsForm(d){
     + '<div class="grid2">' + f('brand','Nombre de la marca (las iniciales forman el logo)',S.brand) + f('owner','Tu nombre',S.owner) + '</div>'
     + '<div class="grid2">' + f('tagline','Lema bajo la marca',S.tagline,'Reservas · Gestión · Web') + f('tagline_en','Tagline (EN)',S.tagline_en,'Bookings · Management · Web') + '</div>'
     + '<fieldset><legend>Logo</legend><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="width:64px;height:64px;display:block">' + logo(S).replace('class="brand-mark svg"','class="brand-mark svg" style="width:64px;height:64px"') + '</span><p class="note" style="flex:1;min-width:200px">Si no subes nada, el logo se crea solo con las iniciales de tu marca. Puedes subir tu propio logo (cuadrado) o pegar un enlace.</p></div><div class="grid2">' + f('logoUrl','Enlace del logo (vacío = logo con iniciales)',S.logoUrl,'https://…') + '<label>…o sube tu logo<input id="g-logofile" type="file" accept="image/*"' + (assets || WEB ? '' : ' disabled') + '></label></div></fieldset>'
+    + '<fieldset><legend>Pestaña del navegador</legend><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 14px;max-width:100%"><img src="' + esc(safeUrl(S.faviconUrl) || DEF_ICON) + '" alt="" style="width:18px;height:18px;object-fit:contain"><span style="font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">' + esc(tabTitle(S)) + '</span></span><p class="note" style="flex:1;min-width:200px">Así se ve tu web en la pestaña del navegador y en los favoritos. Si lo dejas vacío, sale el icono de CódigoWeb.</p></div>'
+    + f('tabTitle','Título de la pestaña (vacío = «' + DEF_TAB + '»)',S.tabTitle,DEF_TAB)
+    + '<div class="grid2">' + f('faviconUrl','Enlace del icono (vacío = icono de CódigoWeb)',S.faviconUrl,'https://…') + '<label>…o sube tu icono (cuadrado, PNG)<input id="g-favfile" type="file" accept="image/*"' + (assets || WEB ? '' : ' disabled') + '></label></div></fieldset>'
     + '<div class="grid2">' + f('whatsapp','WhatsApp',S.whatsapp,'600 123 456') + f('phone','Teléfono',S.phone,'600 123 456') + '</div>'
     + '<div class="grid2">' + f('email','Email',S.email,'hola@tuweb.es') + f('city','Zona o ciudad (opcional, sale en el pie)',S.city,"L'Alfàs del Pi") + '</div>'
     + '<div class="grid2">' + f('spotsTotal','Plazas de socio fundador (total)',S.spotsTotal,'10','number') + f('spotsTaken','Plazas ya ocupadas',S.spotsTaken,'0','number') + '</div>'
@@ -1157,7 +1163,7 @@ var RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);p
 function buildDoc(state){
   var json = JSON.stringify(state).replace(/</g, "\\u003c");
   function oh(id){ var el = document.getElementById(id); return el ? el.outerHTML : ''; }
-  var ttl = '<title id="p-title">' + esc(state.settings.brand || 'Web') + '</title>';
+  var ttl = '<title id="p-title">' + esc(tabTitle(state.settings)) + '</title><link id="p-icon" rel="icon" href="' + esc(safeUrl(state.settings.faviconUrl) || DEF_ICON) + '">';
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>'
     + ttl + '\n' + oh('p-meta') + '\n' + oh('p-font') + '\n' + oh('p-style') + '\n<div id="app"></div>\n'
     + '<script id="p-data" type="application/json">' + json + '<\/script>\n' + oh('p-qr') + '\n' + oh('p-main') + '\n</body></html>';
@@ -1208,7 +1214,7 @@ var app = document.getElementById("app");
 function render(){
   var y = adminOpen ? (document.querySelector(".admin")||{}).scrollTop : null;
   document.documentElement.lang = lang;
-  try { document.title = (draft && adminOpen ? draft : DATA).settings.brand || document.title; } catch(e){}
+  try { var TS = (draft && adminOpen ? draft : DATA).settings; document.title = tabTitle(TS); setIcon(TS); } catch(e){}
   app.innerHTML = renderPublic() + (adminOpen ? renderAdmin() : '');
   document.body.style.overflow = adminOpen ? 'hidden' : '';
   if (adminOpen && y) document.querySelector(".admin").scrollTop = y;
@@ -1294,6 +1300,13 @@ app.addEventListener("input", function(ev){
 });
 app.addEventListener("change", async function(ev){
   if (ev.target.id === "g-sheetUrl" && isAdmin) { render(); return; }
+  if (ev.target.id === "g-favfile" && (assets || WEB) && isAdmin) {
+    var ff = ev.target.files && ev.target.files[0]; if (!ff) return;
+    flash = {text:"Subiendo icono…"}; render();
+    try { var fr = WEB ? {url: await webUpload(ff)} : await assets.upload(ff); D().settings.faviconUrl = fr.url; flash = {text:"Icono subido. Pulsa «" + (WEB ? "Guardar cambios" : "Publicar cambios") + "» para que se vea."}; }
+    catch(e){ flash = {err:true, text:(e && e.msg) || "No se pudo subir el icono. Prueba con una imagen más pequeña."}; }
+    return render();
+  }
   if (ev.target.id === "g-logofile" && (assets || WEB) && isAdmin) {
     var lf = ev.target.files && ev.target.files[0]; if (!lf) return;
     flash = {text:"Subiendo logo…"}; render();
