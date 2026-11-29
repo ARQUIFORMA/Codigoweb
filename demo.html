@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8BFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='160' rx='36' fill='%230B0B0F'/%3E%3Crect x='20' y='20' width='120' height='120' rx='30' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3Ctext x='80' y='102' text-anchor='middle' font-family='Manrope,Segoe UI,Arial,sans-serif' font-size='56' font-weight='800' letter-spacing='-3' fill='%23fff'%3EJM%3C/text%3E%3Ccircle cx='124' cy='36' r='7' fill='%2322D3EE'/%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demos · códigoweb.com</title>
@@ -49,7 +50,7 @@ input.ro{opacity:.75;cursor:not-allowed;background:var(--card)}
 #demobar b{background:linear-gradient(90deg,#4F8BFF,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Manrope,sans-serif;font-weight:800;font-size:18px}#demobar select{width:auto;min-height:36px;padding:5px 8px;font-size:14px;background:#14171D;color:#F3F5F8;border-color:#242832}
 #demobar .sp{margin-left:auto}#demobar a{color:#ccc}#demobar a.marca{text-decoration:none}
 #demobar a.volver{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid #333A46;border-radius:99px;color:#F3F5F8;text-decoration:none;font-weight:600;white-space:nowrap}#demobar a.volver:hover{border-color:#4F8BFF;color:#fff}
-#demobar .btn{min-height:36px;padding:6px 12px;font-size:14px}#demobar .btn{gap:.28em}@media(max-width:1240px){#demobar a.marca{display:none}}#demobar .sels{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+#demobar .btn{min-height:36px;padding:6px 12px;font-size:14px}#demobar .btn{gap:.28em}#lnkHub{display:none}#demobar{flex-wrap:nowrap}#demobar .sels{flex-wrap:nowrap}#demobar select{max-width:220px}@media(max-width:1500px){#demobar a.marca{display:none}}#demobar .btn{white-space:nowrap}#demobar .sels label{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}@media(max-width:1100px){#demobar .lb{display:none}#demobar .lg{display:none}#demobar select{max-width:170px}}@media(max-width:640px){#demobar{flex-wrap:wrap}}#demobar .sels{display:flex;gap:8px 14px;flex-wrap:nowrap;align-items:center;min-width:0}
 
 /* Portada de demos */
 .hub h1{font-size:clamp(40px,6vw,76px);background:linear-gradient(90deg,#fff 30%,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
@@ -174,6 +175,50 @@ footer{background:#05060A;color:#9BA3AF;border-top:1px solid #242832;font-size:1
 #site.e-atrevido footer{background:#111;color:#ddd}
 #site.e-claro input,#site.e-claro select,#site.e-claro textarea,#site.e-elegante input,#site.e-elegante select,#site.e-elegante textarea,#site.e-atrevido input,#site.e-atrevido select,#site.e-atrevido textarea{background:#fff;color:var(--ink);border-color:var(--line)}
 #site.e-atrevido input,#site.e-atrevido select{border-width:2px;border-radius:0}
+
+/* ===== Fotos y maquetas ===== */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--a2))}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.swatch{position:relative;overflow:hidden;height:150px}.swatch .swimg{position:absolute;inset:0}.swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 70%)}.swatch>span{position:relative;z-index:1;text-shadow:0 2px 10px #0008}
+.ph.art{aspect-ratio:4/5;max-width:440px;border-radius:28px;border:1px solid #ffffff26;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--a) 80%,transparent);display:block;justify-self:center;width:100%;font-size:0}
+.car.tira,.car.opcar,.car.polas{display:flex;gap:16px;overflow-x:auto;margin-top:16px;padding-bottom:8px}
+.tira .ph{flex:0 0 min(80%,420px);aspect-ratio:4/3;border-radius:var(--r)}
+.opcar>figure{flex:0 0 min(86%,360px);margin:0;display:flex;flex-direction:column}
+.opcar blockquote{margin:10px 0;font-size:16px;flex:1}.opcar figcaption{color:var(--mute);font-weight:600;font-size:14px}.stars{color:#FFB020;letter-spacing:2px}
+.hx{position:relative;min-height:min(78vh,620px);display:grid;align-items:center;padding:clamp(28px,5vw,64px) max(4vw,16px)}
+.hx .bg{position:absolute;inset:0}.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0F172A88,transparent 75%)}
+.hx .in{position:relative;z-index:2;width:100%;display:block}
+.hcard{background:#ffffffF0;border-radius:24px;padding:clamp(20px,3vw,36px);max-width:540px;box-shadow:0 30px 60px -20px #0f172a66}
+.hcard h1{font-size:clamp(40px,6vw,72px)!important}
+.ventajas{padding-top:20px;padding-bottom:0}.ventajas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.ventajas li{display:flex;gap:12px;align-items:center;font-weight:600;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px #0f172a0d,0 8px 20px -10px #0f172a26}
+.ventajas b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}.sgrid h3{font-size:18px}.sgrid em{font-style:normal;font-weight:800;white-space:nowrap;color:color-mix(in srgb,var(--a) 62%,#0B1530)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.ggrid .ph{aspect-ratio:1;border-radius:22px}
+.kicker{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--a);margin:0 0 10px;text-align:center;font-weight:600}
+.ph.banner{aspect-ratio:21/8;width:100%}
+.menu.carta{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 48px}
+.carta li{grid-template-columns:auto 1fr auto!important;align-items:baseline}.carta li i{border-bottom:1px dotted #BFAE95;align-self:center;margin-top:8px}.carta li span{grid-column:1/-1}
+.cita{text-align:center;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cita blockquote{font:italic 600 clamp(22px,3.4vw,36px)/1.35 "Playfair Display",Georgia,serif;margin:0 auto;max-width:26em}.cita p{color:var(--mute);margin:14px 0 0}
+.mosaico{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:20px;height:min(60vw,560px)}.mosaico .ph{height:100%}.mosaico .ph:first-child{grid-row:1/3}
+.porque{list-style:none;padding:0;margin:22px 0 0;color:var(--mute)}.porque li{padding:4px 0}
+.ph.tilt{transform:rotate(2.5deg);border:3px solid #111;box-shadow:12px 12px 0 #111;aspect-ratio:4/5;max-width:420px;justify-self:center;width:100%}
+.cinta{background:#111;color:var(--hl);overflow:hidden;white-space:nowrap;font:800 20px Manrope,sans-serif;text-transform:uppercase;padding:12px 0}
+.cinta>div{display:inline-flex;animation:cinta 35s linear infinite}@keyframes cinta{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.cinta>div{animation:none}}
+.bloques{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;margin-top:20px}.bloques .num{font:800 44px Manrope,sans-serif;color:var(--a);display:block;line-height:1;margin-bottom:8px}
+.bloques h3{font-size:20px;text-transform:uppercase}.bloques em{font-style:normal;font:800 24px Manrope,sans-serif;display:block;margin-top:8px}
+.polas{padding:10px 8px 24px!important;gap:24px!important}.polas figure{flex:0 0 min(72%,320px);margin:0;background:#fff;border:2px solid #111;padding:10px 10px 12px;box-shadow:6px 6px 0 #111}
+.polas figure:nth-child(odd){transform:rotate(-2deg)}.polas figure:nth-child(even){transform:rotate(2deg)}.polas .ph{aspect-ratio:1}.polas figcaption{margin-top:8px;font-weight:700;color:#111;font-size:14px}
+.opis{background:var(--a)}.opis h2{color:#fff}
+.contact .btn.g{color:inherit;border-color:currentColor;background:transparent}
+#site.e-elegante .contact .btn:not(.g){background:var(--hl);color:#1E1811}
+#site.e-elegante nav{flex-direction:column;gap:6px}#site.e-elegante nav b{margin:0;font-size:28px}#site.e-elegante nav .nl{display:flex;gap:22px}
+.site nav .nl{display:flex;gap:4px 18px;flex-wrap:wrap}
+@media(max-width:860px){.ph.art,.ph.tilt{display:block;aspect-ratio:4/3;max-width:100%;margin-top:8px}.ph.tilt{transform:rotate(1.5deg)}.ph.banner{aspect-ratio:4/3}
+ .ggrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.ggrid .ph{flex:0 0 80%;scroll-snap-align:center}
+ .mosaico{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}.mosaico .ph{aspect-ratio:1}.mosaico .ph:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}
+ .hx{min-height:0;padding-top:180px}.hx::after{background:linear-gradient(0deg,#0F172A66,transparent)}}
+@media(max-width:640px){.bloques{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10px 14px 4px;margin-left:-4px}.bloques .card{flex:0 0 72%;scroll-snap-align:start}.site nav .nl{flex-wrap:nowrap}#site.e-elegante nav{flex-direction:row}#site.e-elegante nav b{font-size:20px}}
 
 /* ===== Móvil ===== */
 .tabsw{position:relative}
@@ -430,7 +475,7 @@ function pintarHub(){
    <h1 style="margin:12px 0 10px">Mira cómo quedaría tu negocio</h1>
    <p style="font-size:18px;max-width:40em;color:var(--mute)">Tres negocios de ejemplo, cada uno en los tres planes. Entra, reserva una cita como si fueras un cliente y abre el panel de administración con <strong>usuario ${esc(U())}</strong> y <strong>contraseña ${esc(K())}</strong>. Prueba también los <strong>${estActivos().length>1?estActivos().length+' estilos':'estilos'}</strong> con el botón «🎨 Estilo». Puedes cambiar lo que quieras: nada se guarda.</p>
    <p class="note swipe">Desliza para ver los 3 negocios →</p><div class="grid hubcar" style="margin-top:28px">${negActivos().map(([k,v])=>`<div class="card demo-card">
-     <div class="swatch" style="background:radial-gradient(120% 120% at 90% 10%,${v.color[0]},${v.color[1]} 65%);color:${v.color[2]}">${v.icono} ${esc(v.nombre)}</div>
+     <div class="swatch" style="background:radial-gradient(120% 120% at 90% 10%,${v.color[0]},${v.color[1]} 65%);color:#fff">${foto(FOTOS[k].hero,700,FOTOS[k].alt[0],'swimg')}<span>${esc(v.nombre)}</span></div>
      <h3 style="margin:4px 0 0">${v.etiqueta}</h3><p class="note" style="margin:0">${esc(v.lema)}</p>
      <div class="links">${ORDEN_PLAN.map(p=>`<a class="btn ${p==='completo'?'':'g'} s" href="${enlace(k,p)}" data-n="${k}" data-p="${p}">${PLANES[p].n}</a>`).join('')}</div></div>`).join('')}</div>
    <h2 style="margin-top:56px">Qué incluye cada plan</h2>
@@ -445,34 +490,94 @@ function pintarHub(){
 }
 
 /* ===================== WEB DEL NEGOCIO ===================== */
+/* Fotos libres de Unsplash (licencia gratuita, uso comercial, sin atribución obligatoria). Si alguna no carga, se ve un fondo de color. */
+const FOTOS={
+  taller:{hero:'1487754180451-c456f719a1fc',g:['1486262715619-67b85e0b08d3','1492144534655-ae79c964c9d7','1530046339160-ce3e530c7d2f'],alt:['Mecánico trabajando en un coche','Motor de un coche en revisión','Coche listo para entregar','Herramientas del taller']},
+  peluqueria:{hero:'1560066984-138dadb4c035',g:['1521590832167-7bcbfaa6381f','1503951914875-452162b0f3f1','1522337360788-8b13dee7a37e'],alt:['Interior de la peluquería','Puestos de trabajo del salón','Corte de pelo en la barbería','Peinado terminado']},
+  restaurante:{hero:'1517248135467-4c7edcad34c4',g:['1414235077428-338989a2e8c0','1555396273-367ea4eb4db5','1504674900247-0877df9cc836'],alt:['Comedor del restaurante','Plato de la casa','Sala con las mesas puestas','Comida recién servida']}
+};
+const OPINIONES={
+  taller:[['Rocío M.','Me dieron presupuesto antes de tocar nada y el coche estuvo listo el mismo día.'],['Iván P.','Pedí cita desde el móvil a las once de la noche. Así da gusto.'],['Lourdes G.','Honestos y rápidos. Me avisaron por mensaje cuando podía recogerlo.']],
+  peluqueria:[['Marta S.','Reservo en dos segundos y nunca espero. El corte, de diez.'],['Álex R.','La mejor barbería del barrio, y encima te recuerdan la cita.'],['Nuria L.','Me asesoraron con el color y salí encantada.']],
+  restaurante:[['Paco T.','El arroz del señoret, espectacular. Reservamos online y la mesa estaba lista.'],['Silvia N.','Producto de mercado de verdad y un trato muy cercano.'],['Jorge A.','Fuimos a cenar con niños y todo perfecto. Repetiremos.']]
+};
+function foto(id,w,alt,cls='',extra=''){const u=`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=`;
+  return `<div class="ph ${cls}" ${extra}><img src="${u+w}" srcset="${u+Math.round(w/2)} ${Math.round(w/2)}w, ${u+w} ${w}w" sizes="(max-width:700px) 100vw, ${w}px" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()"></div>`}
+const ESTRELLAS='<span class="stars" aria-label="5 de 5">★★★★★</span>';
+
 function pintarWeb(){
   const db=getDB(),N=NEGOCIOS[S.neg],C=db.cfg,pro=tiene(S.plan,'pro'),full=tiene(S.plan,'completo'),e=estado(db),w=parse(hoy()).getDay();
+  const F=FOTOS[S.neg],O=OPINIONES[S.neg];
   const wa='https://wa.me/34'+C.telefono.replace(/\D/g,'');
   const grupos=[];for(const d of[1,2,3,4,5,6,0]){const k=(C.horario[d]||[]).join(' · ').replace(/-/g,'–')||'Cerrado';const l=grupos[grupos.length-1];if(l&&l.k===k)l.d.push(d);else grupos.push({k,d:[d]})}
   const nomD=d=>d.length===1?DIAS[d[0]]:d.length===2?DIAS[d[0]]+' y '+DIAS[d[1]]:DIAS[d[0]]+' a '+DIAS[d[d.length-1]];
   const est=estiloOK(),EL=estActivos();$('#site').className='site e-'+est;
-  $('#site').innerHTML=`${EL.length>1?`<div class="estilos"><span>🎨 Estilo</span><div class="car">${EL.map(k=>`<button type="button" data-est="${k}" aria-pressed="${k===est}" title="${ESTILOS[k].d}">${ESTILOS[k].n}</button>`).join('')}</div></div>`:''}<nav><b>${esc(C.nombre)}</b>${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${N.tituloServ}</a><a href="#horario">Horario</a><a href="#contacto">Contacto</a></nav>
-  <header class="band hero"><div class="in"><div>
-    <span class="pill ${e.on?'':'off'}"><i></i>${e.t}</span>
-    <h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p>
-    <div class="row" style="margin-top:22px">${pro?`<a class="btn" href="#reservar">${N.reservaTxt}</a>`:`<a class="btn" href="${wa}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`}<a class="btn g" href="tel:${C.telefono.replace(/\s/g,'')}">Llamar ${esc(C.telefono)}</a></div>
-  </div><div class="art" aria-hidden="true">${N.icono}</div></div></header>
-  ${full&&db.fid.activo?`<section class="band" style="padding-bottom:0"><div class="in vale"><strong>Club de clientes:</strong> ${esc(db.fid.bienvenida)} y, cada ${db.fid.cada} visitas, ${esc(db.fid.premio)}.${db.puntos.activo?` Además sumas ${db.puntos.porEuro} punto${db.puntos.porEuro==1?'':'s'} por cada euro: con ${db.puntos.meta} puntos, ${esc(db.puntos.premio)}.`:''}${db.bonos.length?`<br><strong>Bonos:</strong> ${db.bonos.map(b=>esc(b.n)+' por '+euros(+b.precio)).join(' · ')}.`:''}</div></section>`:''}
-  ${pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0">Elige, confirma y listo. ${full?'Te enviamos la confirmación y un recordatorio por email.':''}</p>
-    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform"></form><div id="bok" aria-live="polite"></div></div></div></div></section>`:''}
-  <section class="band" id="servicios" style="${pro?'padding-top:0':''}"><div class="in"><h2>${N.tituloServ}</h2>
-    <ul class="menu">${C.servicios.map(s=>`<li><strong>${esc(s.n)}</strong><em>${s.p?precioTxt(s):(s.r?'Reserva gratis':'')}</em><span>${esc(s.t)}${s.d&&S.neg!=='restaurante'?' · '+s.d+' min':''}</span></li>`).join('')}</ul></div></section>
-  <section class="band" id="horario" style="padding-top:0"><div class="in two">
-    <div><h2>Horario</h2><table class="hor" style="margin-top:14px"><tbody>${grupos.map(g=>`<tr class="${g.d.includes(w)?'hoy':''}"><td style="text-transform:capitalize">${nomD(g.d)}</td><td>${esc(g.k)}</td></tr>`).join('')}</tbody></table>
-    ${db.cerrados.filter(f=>f>=hoy()).length?`<p class="note">Cerrado: ${db.cerrados.filter(f=>f>=hoy()).sort().map(largo).join(', ')}.</p>`:''}</div>
-    <div class="card"><h3>¿Por qué elegirnos?</h3><ul style="margin:0;padding-left:18px">${S.neg==='taller'?'<li>Presupuesto antes de tocar nada</li><li>Te avisamos cuando tu coche esté listo</li><li>Garantía en todas las reparaciones</li>':S.neg==='peluqueria'?'<li>Productos profesionales sin sulfatos</li><li>Asesoramiento de color gratuito</li><li>Puntualidad: sin esperas</li>':'<li>Producto de mercado cada mañana</li><li>Terraza y comedor interior</li><li>Opciones sin gluten y vegetarianas</li>'}</ul></div>
-  </div></section>
-  <section class="band contact" id="contacto"><div class="in two"><div><h2>Contacto</h2><p style="font-size:18px;margin:14px 0">${esc(C.direccion)}<br>Tel. ${esc(C.telefono)}</p>
-    <div class="row"><a class="btn" style="background:linear-gradient(90deg,var(--a),var(--hl));color:#0A0F2A" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" style="color:#fff;border-color:#ffffff66" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a></div></div>
-    <div class="note" style="color:#ffffffcc;align-self:end">Esta es una web de demostración de <strong>códigoweb.com</strong>. ${esc(C.nombre)} es un negocio inventado.</div></div></section>
-  <footer class="band"><div class="in row" style="justify-content:space-between"><span>${esc(C.nombre)} · Web hecha por códigoweb.com</span><a href="#" id="fAdm">Acceso administración</a></div></footer>`;
+  const porque=S.neg==='taller'?['Presupuesto antes de tocar nada','Te avisamos cuando tu coche esté listo','Garantía en todas las reparaciones']:S.neg==='peluqueria'?['Productos profesionales sin sulfatos','Asesoramiento de color gratuito','Puntualidad: sin esperas']:['Producto de mercado cada mañana','Terraza y comedor interior','Opciones sin gluten y vegetarianas'];
+  const servVis=C.servicios.filter(s=>s.p||s.t);
+  const precio=s=>s.p?precioTxt(s):(s.r?'Reserva gratis':'');
+  const durac=s=>s.d&&S.neg!=='restaurante'?s.d+' min':'';
+  const ctaPrin=pro?`<a class="btn" href="#reservar">${N.reservaTxt}</a>`:`<a class="btn" href="${wa}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`;
+  const ctaTel=`<a class="btn g" href="tel:${C.telefono.replace(/\s/g,'')}">Llamar ${esc(C.telefono)}</a>`;
+  const pill=`<span class="pill ${e.on?'':'off'}"><i></i>${e.t}</span>`;
+  const estilos=EL.length>1?`<div class="estilos"><span>🎨 Estilo</span><div class="car">${EL.map(k=>`<button type="button" data-est="${k}" aria-pressed="${k===est}" title="${ESTILOS[k].d}">${ESTILOS[k].n}</button>`).join('')}</div></div>`:'';
+  const nav=`<nav><b>${esc(C.nombre)}</b><span class="nl">${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${N.tituloServ}</a><a href="#galeria">Fotos</a><a href="#horario">Horario</a><a href="#contacto">Contacto</a></span></nav>`;
+  const vale=full&&db.fid.activo?`<section class="band" style="padding-bottom:0"><div class="in vale"><strong>Club de clientes:</strong> ${esc(db.fid.bienvenida)} y, cada ${db.fid.cada} visitas, ${esc(db.fid.premio)}.${db.puntos.activo?` Además sumas ${db.puntos.porEuro} punto${db.puntos.porEuro==1?'':'s'} por cada euro: con ${db.puntos.meta} puntos, ${esc(db.puntos.premio)}.`:''}${db.bonos.length?`<br><strong>Bonos:</strong> ${db.bonos.map(b=>esc(b.n)+' por '+euros(+b.precio)).join(' · ')}.`:''}</div></section>`:'';
+  const reserva=pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0">Elige, confirma y listo. ${full?'Te enviamos la confirmación y un recordatorio por email.':''}</p>
+    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform"></form><div id="bok" aria-live="polite"></div></div></div></div></section>`:'';
+  const horTabla=`<table class="hor" style="margin-top:14px"><tbody>${grupos.map(g=>`<tr class="${g.d.includes(w)?'hoy':''}"><td style="text-transform:capitalize">${nomD(g.d)}</td><td>${esc(g.k)}</td></tr>`).join('')}</tbody></table>
+    ${db.cerrados.filter(f=>f>=hoy()).length?`<p class="note">Cerrado: ${db.cerrados.filter(f=>f>=hoy()).sort().map(largo).join(', ')}.</p>`:''}`;
+  const btnMapa=`<a class="btn g" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a>`;
+  const contacto=`<section class="band contact" id="contacto"><div class="in two"><div><h2>Contacto</h2><p style="font-size:18px;margin:14px 0">${esc(C.direccion)}<br>Tel. ${esc(C.telefono)}</p>
+    <div class="row"><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>${btnMapa}</div></div>
+    <div class="note" style="align-self:end;opacity:.8">Esta es una web de demostración de <strong>códigoweb.com</strong>. ${esc(C.nombre)} es un negocio inventado y las fotos son de Unsplash.</div></div></section>`;
+  const footer=`<footer class="band"><div class="in row" style="justify-content:space-between"><span>${esc(C.nombre)} · Web hecha por códigoweb.com</span><a href="#" id="fAdm">Acceso administración</a></div></footer>`;
+  let h='';
+
+  if(est==='claro'){ /* Luminoso: portada con foto de fondo, servicios en tarjetas, galería en cuadrícula, opiniones en carrusel */
+    h=`${nav}<header class="hero hx">${foto(F.hero,1600,F.alt[0],'bg')}<div class="in"><div class="hcard">${pill}<h1 style="margin:14px 0 10px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:18px">${ctaPrin}${ctaTel}</div></div></div></header>
+    <section class="band ventajas"><div class="in"><ul>${porque.map((t,i)=>`<li><b>${['✓','★','♥'][i]}</b>${esc(t)}</li>`).join('')}</ul></div></section>
+    ${vale}
+    <section class="band" id="servicios"><div class="in"><h2>${N.tituloServ}</h2><div class="sgrid">${servVis.map(s=>`<article class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(s.n)}</h3><em>${precio(s)}</em></div><p class="note" style="margin:6px 0 0">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p></article>`).join('')}</div></div></section>
+    ${reserva}
+    <section class="band" id="galeria"><div class="in"><h2>Así somos</h2><div class="ggrid">${F.g.map((id,i)=>foto(id,800,F.alt[i+1])).join('')}</div></div></section>
+    <section class="band"><div class="in"><h2>Lo que dicen nuestros clientes</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>«${esc(t)}»</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
+    <section class="band" id="horario"><div class="in two"><div class="card"><h2>Horario</h2>${horTabla}</div><div class="card"><h2>Dónde estamos</h2><p style="margin:14px 0">${esc(C.direccion)}</p>${btnMapa}</div></div></section>
+    ${contacto}${footer}`;
+  } else if(est==='elegante'){ /* Elegante: portada centrada, foto panorámica, carta a dos columnas, cita destacada, mosaico */
+    h=`${nav}<header class="band hero"><div class="in"><p class="kicker">${esc(N.etiqueta)} · Villanueva</p>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div></header>
+    ${foto(F.hero,1800,F.alt[0],'banner')}
+    ${vale}
+    <section class="band" id="servicios"><div class="in"><p class="kicker">${S.neg==='restaurante'?'La carta':'Lo que hacemos'}</p><h2>${N.tituloServ}</h2><ul class="menu carta">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><i></i><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul></div></section>
+    <section class="band cita"><div class="in"><blockquote>«${esc(O[0][1])}»</blockquote><p>— ${esc(O[0][0])} ${ESTRELLAS}</p></div></section>
+    <section class="band" id="galeria"><div class="in"><p class="kicker">Galería</p><h2>Nuestro espacio</h2><div class="mosaico">${F.g.map((id,i)=>foto(id,i?700:1100,F.alt[i+1])).join('')}</div></div></section>
+    ${reserva}
+    <section class="band" id="horario"><div class="in" style="max-width:640px;text-align:center"><p class="kicker">Te esperamos</p><h2>Horario</h2>${horTabla}<ul class="porque">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></section>
+    ${contacto}${footer}`;
+  } else if(est==='atrevido'){ /* Atrevido: titular gigante, foto inclinada, cinta de servicios, bloques numerados, polaroids */
+    const cinta=servVis.map(s=>esc(s.n)).join(' ✦ ');
+    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero,900,F.alt[0],'tilt')}</div></header>
+    <div class="cinta" aria-hidden="true"><div><span>${cinta} ✦ </span><span>${cinta} ✦ </span></div></div>
+    ${vale}
+    <section class="band" id="servicios"><div class="in"><h2>${N.tituloServ}</h2><div class="bloques">${servVis.map((s,i)=>`<article class="card"><b class="num">${pad(i+1)}</b><h3>${esc(s.n)}</h3><p class="note">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p><em>${precio(s)}</em></article>`).join('')}</div></div></section>
+    ${reserva}
+    <section class="band" id="galeria"><div class="in"><h2>Fotos</h2><div class="car polas">${F.g.map((id,i)=>`<figure>${foto(id,700,F.alt[i+1])}<figcaption>${esc(F.alt[i+1])}</figcaption></figure>`).join('')}</div></div></section>
+    <section class="band opis"><div class="in"><h2>Opiniones</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>${esc(t)}</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
+    <section class="band" id="horario"><div class="in two"><div><h2>Horario</h2>${horTabla}</div><div class="card"><h3>¿Por qué nosotros?</h3><ul style="margin:0;padding-left:18px">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>
+    ${contacto}${footer}`;
+  } else { /* Moderno: portada dividida con foto, lista de servicios, carrusel de fotos, opiniones en tarjetas */
+    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero,900,F.alt[0],'art')}</div></header>
+    ${vale}${reserva}
+    <section class="band" id="servicios" style="${pro?'padding-top:0':''}"><div class="in"><h2>${N.tituloServ}</h2>
+      <ul class="menu">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul></div></section>
+    <section class="band" id="galeria" style="padding-top:0"><div class="in"><h2>Fotos</h2><div class="car tira">${F.g.map((id,i)=>foto(id,800,F.alt[i+1])).join('')}</div></div></section>
+    <section class="band" id="horario" style="padding-top:0"><div class="in two"><div><h2>Horario</h2>${horTabla}</div>
+      <div class="card"><h3>¿Por qué elegirnos?</h3><ul style="margin:0;padding-left:18px">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>
+    <section class="band" style="padding-top:0"><div class="in"><h2>Opiniones</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>«${esc(t)}»</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
+    ${contacto}${footer}`;
+  }
+  $('#site').innerHTML=estilos+h;
   $('#fAdm').onclick=e=>{e.preventDefault();login()};
-  $('#site').querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.estilo=b.dataset.est;try{history.replaceState(null,'',enlace(S.neg,S.plan))}catch(e){}const y=scrollY;pintarWeb();scrollTo(0,y);toast('Estilo «'+ESTILOS[S.estilo].n+'»: '+ESTILOS[S.estilo].d.toLowerCase())});
+  $('#site').querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.estilo=b.dataset.est;try{history.replaceState(null,'',enlace(S.neg,S.plan))}catch(e){}pintarWeb();scrollTo(0,0);toast('Estilo «'+ESTILOS[S.estilo].n+'»: '+ESTILOS[S.estilo].d.toLowerCase())});
   if(pro)pintarReserva();
 }
 
