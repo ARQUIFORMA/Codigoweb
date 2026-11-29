@@ -274,7 +274,7 @@ fieldset.ckg{border:0;padding:0;margin:10px 0 0}fieldset.ckg legend{font-size:14
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{appearance:none;border:0;background:transparent;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:8px 14px;min-height:40px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--a);color:#0A0F2A}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .mesa{border:2px solid var(--ok);border-radius:12px;padding:10px 12px;min-height:88px;background:#3DD68C10}.mesa.oc{border-color:var(--bad);background:#FF6B5E14}.mesa.off{border-style:dashed;border-color:var(--line);opacity:.6;background:none}
-.mesa b{display:block;font:800 16px Manrope,sans-serif}.mesa small{display:block;color:var(--mute);font-size:12px;line-height:1.4}.mesa small strong{color:var(--ink)}
+.mesa[data-mz]{cursor:pointer}.mesa[data-mz]:hover{filter:brightness(1.2)}.mesa b{display:block;font:800 16px Manrope,sans-serif}.mesa small{display:block;color:var(--mute);font-size:12px;line-height:1.4}.mesa small strong{color:var(--ink)}
 .mrow label.mm{display:flex;align-items:center;gap:4px;margin:0;font-weight:500}.mrow{display:grid;grid-template-columns:1.3fr 1.2fr 7em 7em 6.6em 5.6em;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.mrow.mhead{font-size:12px;color:var(--mute);font-weight:700;border:0;padding-bottom:0}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 16px}
 label.ck2{display:inline-flex;align-items:center;gap:6px;font-weight:500}label.ck2 input{width:18px;height:18px;min-height:0;margin:0}label.ck2:has(input:checked){border-color:var(--a);background:var(--soft)}
@@ -702,7 +702,12 @@ function rOpciones(db,f,t,p,zona,excl,staff){
   const libre=m=>m&&m.on&&!oc.has(m.id)&&(!zona||m.zona===zona),cabe=x=>p<=x.max&&(staff||p>=x.min),L=[];
   M.forEach(m=>{if(libre(m)&&cabe(m))L.push({mesas:[m.id],cap:m.max,combo:false})});
   db.cfg.combos.forEach(c=>{if(c.on&&c.mesas.length>1&&c.mesas.every(id=>libre(by(id)))&&cabe(c))L.push({mesas:c.mesas.slice(),cap:c.max,combo:true})});
-  return L.sort((a,b)=>(a.cap-b.cap)||(a.combo-b.combo)||(a.mesas.length-b.mesas.length));
+  /* Inteligente: a igual tamaño, deja para el final las mesas que forman parte de combinaciones
+     todavía libres, para que los grupos grandes puedan reservar hasta el último momento */
+  const combosLibres=db.cfg.combos.filter(c=>c.on&&c.mesas.length>1&&c.mesas.every(id=>libre(by(id))));
+  const rompe=o=>combosLibres.filter(c=>!(o.combo&&c.mesas.join()===o.mesas.join())&&c.mesas.some(id=>o.mesas.includes(id))).length;
+  L.forEach(o=>o.rompe=rompe(o));
+  return L.sort((a,b)=>(a.cap-b.cap)||(a.combo-b.combo)||(a.rompe-b.rompe)||(a.mesas.length-b.mesas.length));
 }
 const rAsignar=(db,f,t,p,zona,excl,staff)=>rOpciones(db,f,t,p,zona,excl,staff)[0]||null;
 function rHuecos(db,f,p,zona){const R=db.cfg.res,h=hoy();if(f<h||f>addD(h,R.dias))return[];
@@ -821,17 +826,17 @@ function aAgendaRest(db){
   const vh=vivas(hoy());
   const estTag=c=>c.estado==='atendida'?'<span class="tag ok">Han venido</span>':c.estado==='noshow'?'<span class="tag bad">No vino</span>':'';
   const lista=`<ul class="tl">${cl?'<li><time>—</time><span class="note">Día cerrado: la web no acepta reservas.</span></li>':''}${L.length?L.map(c=>`<li class="${c.estado!=='pendiente'?'done':''}"><time>${hm(c.t)}</time><span><strong>${persDe(c)} pers. · ${esc(mesaN(db,c.mesas))}</strong> <span class="note">${esc(mesaZ(db,c.mesas))}</span> ${estTag(c)} ${c.origen==='web'?'<span class="tag">Web</span>':'<span class="tag warn">Teléfono</span>'} ${c.senal==='pendiente'?'<span class="tag warn">Señal pendiente</span>':c.senal==='ok'?'<span class="tag ok">Señal recibida</span>':''} ${full&&c.emp?'<span class="tag">'+esc(c.emp)+'</span>':''}
-      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${c.email?' · '+esc(c.email):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.alerg?`<br><span class="tag bad">⚠️ Alergia: ${esc(c.alerg)}</span>`:''}${(c.nec||[]).map(x=>' <span class="tag warn">'+esc(x)+'</span>').join('')}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}</span>
-     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Cambiar mesa</button><button class="btn ok s" type="button" data-at="${c.id}">Han venido</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin reservas este día.</span></li>':'')}</ul>`;
+      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${c.email?' · '+esc(c.email):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.alerg?`<br><span class="tag bad">⚠️ Alergia: ${esc(c.alerg)}</span>`:''}${(c.nec||[]).map(x=>' <span class="tag warn">'+esc(x)+'</span>').join('')}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}${rAvisos(db,c).length?`<br><span class="tag bad">⚠️ ${rAvisos(db,c).join(' · ')} · pulsa Editar</span>`:''}</span>
+     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Editar</button><button class="btn ok s" type="button" data-at="${c.id}">Han venido</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`${c.estado==='atendida'&&c.f===hoy()&&ahoraMin()>c.t&&ahoraMin()<c.t+c.d?`<button class="btn g s" type="button" data-fu="${c.id}">Se han ido: liberar mesa</button>`:''}<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin reservas este día.</span></li>':'')}</ul>`;
   const enMesa=(m,t)=>L.find(c=>rViva(c)&&c.mesas&&c.mesas.includes(m.id)&&c.t<=t&&t<c.t+c.d);
   const prox=(m,t)=>L.filter(c=>rViva(c)&&c.mesas&&c.mesas.includes(m.id)&&c.t>t).sort((a,b)=>a.t-b.t)[0];
   const zonas=[...new Set(db.cfg.mesas.map(m=>m.zona||'Sin zona'))];
   const plano=sl.length?`<div class="slots" style="margin-top:12px" id="hs">${sl.map(t=>`<button type="button" class="chip" data-h="${t}" aria-pressed="${S.hora===t}">${hm(t)}</button>`).join('')}</div>
-    <p class="note">Mesas a las <strong>${hm(S.hora)}</strong>. 🟩 libre · 🟥 ocupada · ⬜ desactivada.</p>
+    <p class="note">Mesas a las <strong>${hm(S.hora)}</strong>. 🟩 libre · 🟥 ocupada · ⬜ desactivada. Toca una mesa libre para sentar a alguien sin reserva, u ocupada para editar su reserva.</p>
     ${zonas.map(z=>`<p class="step">${esc(z)}</p><div class="mgrid">${db.cfg.mesas.filter(m=>(m.zona||'Sin zona')===z).map(m=>{const c=enMesa(m,S.hora),pr=!c&&prox(m,S.hora);
-      return`<div class="mesa ${!m.on?'off':c?'oc':''}"><b>${esc(m.n)}</b><small>${m.max} plazas</small>${!m.on?'<small>Desactivada</small>':c?`<small><strong>${esc(c.nombre)}</strong></small><small>${persDe(c)} pers. · ${hm(c.t)}–${hm(c.t+c.d)}</small>`:pr?`<small>Libre · reservada a las ${hm(pr.t)}</small>`:'<small>Libre</small>'}</div>`}).join('')}</div>`).join('')}`:'<p class="note">Este día está cerrado.</p>';
+      return`<div class="mesa ${!m.on?'off':c?'oc':''}" role="button" tabindex="0" data-mz="${m.id}" title="${!m.on?'Desactivada':c?'Editar la reserva':'Sentar sin reserva'}"><b>${esc(m.n)}</b><small>${m.max} plazas</small>${!m.on?'<small>Desactivada</small>':c?`<small><strong>${esc(c.nombre)}</strong></small><small>${persDe(c)} pers. · ${hm(c.t)}–${hm(c.t+c.d)}</small>`:pr?`<small>Libre · reservada a las ${hm(pr.t)}</small>`:'<small>Libre</small>'}</div>`}).join('')}</div>`).join('')}`:'<p class="note">Este día está cerrado.</p>';
   const maxS=Math.max(1,rMaxP(db));
-  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Reservas hoy</span><b>${vh.length}</b></div><div class="kpi"><span class="note">Comensales hoy</span><b>${pers(vh)}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div></div>
+  $('#aBody').innerHTML=`${avisosBanner(db,rAvisos)}<div class="kpis"><div class="kpi"><span class="note">Reservas hoy</span><b>${vh.length}</b></div><div class="kpi"><span class="note">Comensales hoy</span><b>${pers(vh)}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div></div>
    <div class="card" style="margin-top:16px"><div class="row"><button class="btn g s" id="dp" type="button" aria-label="Semana anterior">‹</button><div class="row car" style="flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px" id="wk">${wk}</div><button class="btn g s" id="dn" type="button" aria-label="Semana siguiente">›</button></div>
    <div class="row" style="margin-top:14px"><h3 style="margin:0;margin-right:auto;text-transform:capitalize">${largo(f)} <span class="note" style="text-transform:none">· ${vivas(f).length} reservas · ${pers(vivas(f))} comensales</span></h3><button class="btn g s" id="dh" type="button">Hoy</button><button class="btn ${cl?'':'r'} s" id="dc" type="button">${cl?'Abrir este día':'Cerrar este día'}</button></div>
    <div class="seg" role="tablist" style="margin-top:12px"><button type="button" data-v="lista" aria-pressed="${vista==='lista'}">📋 Lista</button><button type="button" data-v="mesas" aria-pressed="${vista==='mesas'}">🪑 Mesas</button></div>
@@ -848,15 +853,19 @@ function aAgendaRest(db){
   $('#addR').ontoggle=e=>{S.addOpen=e.target.open};
   $('#wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.pdia=b.dataset.d;aAgendaRest(db)}};
   $('#dp').onclick=()=>{S.pdia=addD(f,-7);aAgendaRest(db)};$('#dn').onclick=()=>{S.pdia=addD(f,7);aAgendaRest(db)};$('#dh').onclick=()=>{S.pdia=hoy();aAgendaRest(db)};
-  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas ese día');aAgendaRest(db)};
+  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);const n=L.filter(c=>c.estado==='pendiente').length;toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas'+(n?`. Ojo: hay ${n} reservas ese día, avísales`:''));aAgendaRest(db)};
+  const bn=$('#aBody').querySelector('[data-ir]')&&$('#aBody').querySelector('.msg');if(bn)bn.onclick=e=>{const b=e.target.closest('[data-ir]');if(b){S.pdia=b.dataset.ir;S.vista='lista';aAgendaRest(db)}};
   $('#aBody').querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.vista=b.dataset.v;aAgendaRest(db)}};
+  $('#rv').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.mz){e.preventDefault();e.target.click()}};
   const hs=$('#hs');if(hs)hs.onclick=e=>{const b=e.target.closest('[data-h]');if(b){S.hora=+b.dataset.h;aAgendaRest(db)}};
-  $('#rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.at||b.dataset.ca||b.dataset.se||b.dataset.ns||b.dataset.mv||b.dataset.un;const c=db.citas.find(x=>x.id===id);if(!c)return;const A=db.auto;
-    if(b.dataset.mv)return cambiarMesa(db,c);
+  $('#rv').onclick=e=>{const mz=e.target.closest('[data-mz]');if(mz){const m=db.cfg.mesas.find(x=>x.id===mz.dataset.mz);if(!m||!m.on)return;const c=enMesa(m,S.hora);return c?editarReserva(db,c):sentarSinReserva(db,m,f,S.hora)}
+    const b=e.target.closest('button');if(!b)return;const id=b.dataset.at||b.dataset.ca||b.dataset.se||b.dataset.ns||b.dataset.mv||b.dataset.un||b.dataset.fu;const c=db.citas.find(x=>x.id===id);if(!c)return;const A=db.auto;
+    if(b.dataset.mv)return editarReserva(db,c);
+    if(b.dataset.fu){c.d=Math.max(15,ahoraMin()-c.t);toast(mesaN(db,c.mesas)+' libre desde ahora');return aAgendaRest(db)}
     if(b.dataset.se){c.senal='ok';toast('Señal recibida: reserva confirmada')}
     else if(b.dataset.at){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f);const r=full&&A.resena&&c.email?mail(db,c.email,'¿Qué tal la comida?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? '+A.resenaUrl,'Reseña'):false;toast('Marcada: han venido'+(r?'. Se le pide una reseña por email (simulado)':''))}
     else if(b.dataset.ns){c.estado='noshow';toast('Marcada como «no vino»: la mesa queda libre')}
-    else if(b.dataset.un){const oc=rOcupadas(db,c.f,c.t,c.d,c.id);if(c.mesas.some(m=>oc.has(m))){toast('Su mesa ya está dada a otra reserva. Cámbiala de mesa después de deshacer.');c.estado='pendiente';return cambiarMesa(db,c)}c.estado='pendiente';toast('Deshecho')}
+    else if(b.dataset.un){const oc=rOcupadas(db,c.f,c.t,c.d,c.id);if(c.mesas.some(m=>oc.has(m))){toast('Su mesa ya está dada a otra reserva. Cámbiala de mesa después de deshacer.');c.estado='pendiente';return editarReserva(db,c)}c.estado='pendiente';toast('Deshecho')}
     else{c.estado='cancelada';c.cancPor='negocio';c.cancF=hoy();const w=avisarEspera(db,c);
       toast(w?'Cancelada. Aviso enviado a '+w.nombre+' (lista de espera)':'Reserva cancelada: la mesa vuelve a estar libre en la web')}
     aAgendaRest(db)};
@@ -884,7 +893,7 @@ function aMesas(db){const M=db.cfg.mesas,R=db.cfg.res;
   const fila=m=>`<div class="mrow" data-id="${m.id}"><input data-f="n" value="${esc(m.n)}" maxlength="20" aria-label="Nombre de la mesa"><input data-f="zona" list="zl" value="${esc(m.zona)}" maxlength="30" aria-label="Zona"><label class="mm"><span class="note">Mín.</span><input data-f="min" type="number" min="1" max="30" value="${m.min}" aria-label="Mínimo de personas"></label><label class="mm"><span class="note">Máx.</span><input data-f="max" type="number" min="1" max="30" value="${m.max}" aria-label="Máximo de personas"></label><label class="ck" style="margin:0"><input type="checkbox" data-f="on" ${m.on?'checked':''}> Activa</label><button class="btn r s" type="button" data-del aria-label="Quitar ${esc(m.n)}">Quitar</button></div>`;
   const opt=(v,L)=>L.map(([k,n])=>`<option value="${k}"${+k===+v?' selected':''}>${n}</option>`).join('');
   $('#aBody').innerHTML=`<div class="kpis" id="mK"></div>
-   <div class="card" style="margin-top:16px"><h3>Cómo se reparten las mesas</h3><p class="note" style="margin:0">Cuando alguien reserva, la web elige sola la mesa más ajustada: una mesa de 2 para 2 personas y las mesas juntas solo para grupos. Una mesa ocupada no se da a otra reserva que coincida en hora, ni desde la web ni desde el panel. Si no queda ninguna mesa que encaje, esa hora sale como completa.</p></div>
+   <div class="card" style="margin-top:16px"><h3>Cómo se reparten las mesas</h3><p class="note" style="margin:0">Cuando alguien reserva, la web elige sola la mesa más ajustada: una mesa de 2 para 2 personas y las mesas juntas solo para grupos. Además, deja para el final las mesas que se pueden juntar, para que un grupo grande pueda reservar hasta el último momento. Una mesa ocupada no se da a otra reserva que coincida en hora, ni desde la web ni desde el panel. Si no queda ninguna mesa que encaje, esa hora sale como completa.</p></div>
    <div class="card" style="margin-top:16px"><h3>Tus mesas</h3><div id="ms">${M.map(fila).join('')}</div><datalist id="zl">${zonas.map(z=>`<option value="${esc(z)}">`).join('')}</datalist>
     <p class="note">Mín. y máx. = cuántas personas se pueden sentar en esa mesa sola. Desactiva una mesa si un día no la montas.</p>
     <div class="row e" style="margin-top:10px"><div style="flex:0 0 5.5em"><label for="nM">Añadir</label><input id="nM" type="number" min="1" max="50" value="1"></div><div style="flex:0 0 7em"><label for="nC">mesas de</label><input id="nC" type="number" min="1" max="30" value="2"></div><div style="flex:1 1 140px"><label for="nZ">personas, en</label><input id="nZ" list="zl" maxlength="30" value="${esc(zonas[0]||'Sala')}"></div><button class="btn" id="nA" type="button">Añadir mesas</button></div></div>
@@ -1065,6 +1074,59 @@ function aCancel(db){const P=db.canc,h=hoy(),ini=addD(h,-30),rest=esRest();
   $('#cS').onclick=()=>{P.online=$('#cO').checked;P.plazo=+$('#cP').value;toast('Política de cancelación guardada: la web ya la aplica');aCancel(db)};
 }
 
+/* ---------- Control manual del encargado y avisos de reservas con problemas ---------- */
+const enHorario=(db,f,t)=>rangos(db,f).some(([a,b])=>t>=a&&t<=b);
+function rAvisos(db,c){if(c.estado!=='pendiente')return[];const A=[],M=(c.mesas||[]).map(id=>db.cfg.mesas.find(m=>m.id===id));
+  if(!M.length||M.some(m=>!m))A.push('mesa borrada');else{if(M.some(m=>!m.on))A.push('mesa desactivada');if(M.reduce((s,m)=>s+m.max,0)<persDe(c))A.push('no caben '+persDe(c));
+    const oc=rOcupadas(db,c.f,c.t,c.d,c.id);if(c.mesas.some(id=>oc.has(id)))A.push('mesa dada dos veces')}
+  if(db.cerrados.includes(c.f))A.push('día cerrado');else if(!enHorario(db,c.f,c.t))A.push('fuera de horario');return A}
+function avisosBanner(db,fn,ir){const L=db.citas.filter(c=>c.f>=hoy()&&fn(db,c).length).sort((a,b)=>(a.f+pad(a.t)).localeCompare(b.f+pad(b.t)));
+  return L.length?`<div class="msg" style="background:#FF6B5E14;border-color:#FF6B5E55;margin:0 0 16px"><b style="color:var(--bad)">⚠️ ${L.length} ${esRest()?(L.length>1?'reservas necesitan':'reserva necesita'):(L.length>1?'citas necesitan':'cita necesita')} revisión</b>${L.slice(0,6).map(c=>`<button type="button" class="btn g s" data-ir="${c.f}" style="margin:6px 6px 0 0">${corto(c.f)} ${hm(c.t)} · ${esc(c.nombre)} · ${fn(db,c).join(', ')}</button>`).join('')}</div>`:''}
+/* Editar una reserva de restaurante a mano */
+function editarReserva(db,c){
+  const maxP=Math.max(30,persDe(c));
+  const m=modal(`<h3>Editar reserva</h3><p class="note" style="margin:0">${esc(c.nombre)} · ahora: ${persDe(c)} pers., ${largo(c.f)} a las ${hm(c.t)}, ${esc(mesaN(db,c.mesas))}.</p>
+   <form id="ed_erf"><div class="row e"><div style="flex:0 1 6.5em"><label for="ed_eP">Personas</label><select id="ed_eP">${Array.from({length:maxP},(_,i)=>`<option${i+1===persDe(c)?' selected':''}>${i+1}</option>`).join('')}</select></div><div style="flex:1 1 140px"><label for="ed_eF">Día</label><input id="ed_eF" type="date" value="${c.f}"></div><div style="flex:0 1 7em"><label for="ed_eH">Hora</label><select id="ed_eH"></select></div></div>
+   <label for="ed_eM">Mesa</label><select id="ed_eM"></select>
+   <div id="ed_eMan" hidden><p class="note" style="margin:6px 0">Marca las mesas que quieres juntar (solo salen las libres a esa hora):</p><div class="chips" id="ed_eMs"></div></div>
+   <p class="note" id="ed_eCap" style="margin:6px 0 0"></p>
+   <div class="row e"><div style="flex:1 1 160px"><label for="ed_eN">Nombre</label><input id="ed_eN" maxlength="60" value="${esc(c.nombre)}"></div><div style="flex:1 1 140px"><label for="ed_eT">Teléfono</label><input id="ed_eT" maxlength="20" value="${esc(c.tel)}"></div></div>
+   <label for="ed_eA">Alergias</label><input id="ed_eA" maxlength="120" value="${esc(c.alerg||'')}"><label for="ed_eO">Notas</label><input id="ed_eO" maxlength="300" value="${esc(c.notas||'')}">
+   <p class="ferr" id="ed_eErr" role="alert"></p><div class="row" style="margin-top:12px"><button class="btn" type="submit">Guardar cambios</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`);
+  let O=[];const p=()=>+$('#ed_eP').value,f=()=>$('#ed_eF').value,t=()=>+$('#ed_eH').value;
+  const horas=()=>{const sl=rSlots(db,f()),prev=$('#ed_eH').value||String(c.t);const L=[...new Set(sl.concat(f()===c.f?[c.t]:[]))].sort((a,b)=>a-b);
+    $('#ed_eH').innerHTML=L.length?L.map(x=>`<option value="${x}"${String(x)===prev?' selected':''}>${hm(x)}</option>`).join(''):'<option value="">Cerrado</option>';mesas()};
+  const mesas=()=>{if($('#ed_eH').value===''){$('#ed_eM').innerHTML='<option value="">Ese día está cerrado</option>';$('#ed_eMan').hidden=true;return}
+    O=rOpciones(db,f(),t(),p(),null,c.id,true);const act=c.mesas.join(),ix=O.findIndex(o=>o.mesas.join()===act);
+    $('#ed_eM').innerHTML=(O.length?`<option value="auto">Automática (${esc(mesaN(db,O[0].mesas))})</option>`+O.map((o,i)=>`<option value="${i}"${i===ix?' selected':''}>${esc(mesaN(db,o.mesas))} · ${o.cap} plazas · ${esc(mesaZ(db,o.mesas))}</option>`).join(''):'<option value="auto">No hay mesa configurada libre</option>')+`<option value="man"${ix<0&&!O.length?' selected':''}>Elegir o juntar mesas a mano…</option>`;
+    if(ix<0&&f()===c.f&&t()===c.t)$('#ed_eM').value='man';man()};
+  const man=()=>{const on=$('#ed_eM').value==='man';$('#ed_eMan').hidden=!on;if(!on){$('#ed_eCap').textContent='';return}
+    const oc=rOcupadas(db,f(),t(),rDur(db,t()),c.id),sel=new Set([...document.querySelectorAll('#ed_eMs input:checked')].map(i=>i.value));if(!sel.size&&f()===c.f&&t()===c.t)c.mesas.forEach(id=>sel.add(id));
+    $('#ed_eMs').innerHTML=db.cfg.mesas.filter(m=>m.on&&!oc.has(m.id)).map(m=>`<label class="chip ck2"><input type="checkbox" value="${m.id}"${sel.has(m.id)?' checked':''}> ${esc(m.n)} <small>${esc(m.zona)} · ${m.max} p.</small></label>`).join('')||'<p class="note">No queda ninguna mesa libre a esa hora.</p>';cap()};
+  const cap=()=>{const ids=[...document.querySelectorAll('#ed_eMs input:checked')].map(i=>i.value),pl=ids.reduce((s,id)=>s+db.cfg.mesas.find(m=>m.id===id).max,0);
+    $('#ed_eCap').innerHTML=ids.length?`${pl} plazas para ${p()} personas${pl<p()?' · <span style="color:var(--warn)">no caben, pon otra mesa</span>':''}`:''};
+  horas();$('#ed_eP').onchange=mesas;$('#ed_eF').onchange=horas;$('#ed_eH').onchange=mesas;$('#ed_eM').onchange=man;$('#ed_eMs').onchange=cap;
+  m.querySelector('#ed_erf').onsubmit=e=>{e.preventDefault();$('#ed_eErr').textContent='';
+    if(!f()||$('#ed_eH').value===''){$('#ed_eErr').textContent='Elige un día abierto y una hora.';return}
+    let ids;if($('#ed_eM').value==='man'){ids=[...document.querySelectorAll('#ed_eMs input:checked')].map(i=>i.value);if(!ids.length){$('#ed_eErr').textContent='Marca al menos una mesa.';return}
+      const pl=ids.reduce((s,id)=>s+db.cfg.mesas.find(x=>x.id===id).max,0);if(pl<p()){$('#ed_eErr').textContent=`En esas mesas caben ${pl}. Añade otra mesa o baja las personas.`;return}}
+    else{const o=$('#ed_eM').value==='auto'?O[0]:O[+$('#ed_eM').value];if(!o){$('#ed_eErr').textContent='No hay ninguna mesa libre configurada para '+p()+' a esa hora. Elige mesas a mano u otra hora.';return}ids=o.mesas}
+    const d=rDur(db,t()),oc=rOcupadas(db,f(),t(),d,c.id);if(ids.some(id=>oc.has(id))){$('#ed_eErr').textContent='Una de esas mesas se acaba de ocupar. Elige otra.';return mesas()}
+    const nom=$('#ed_eN').value.trim();if(!nom){$('#ed_eErr').textContent='Escribe el nombre.';return}
+    Object.assign(c,{pers:p(),extra:String(p()),f:f(),t:t(),d,serv:t()<1020?'Comida':'Cena',mesas:ids,nombre:nom,tel:$('#ed_eT').value.trim(),alerg:$('#ed_eA').value.trim(),notas:$('#ed_eO').value.trim()});
+    cerrarModal();S.pdia=c.f;toast('Reserva cambiada: '+mesaN(db,ids)+', '+largo(c.f)+' a las '+hm(c.t));aAgendaRest(db)};
+}
+/* Sentar a alguien sin reserva tocando una mesa libre en el plano */
+function sentarSinReserva(db,m,f,t){const d=rDur(db,t);
+  const md=modal(`<h3>${esc(m.n)} · sin reserva</h3><p class="note" style="margin:0">${largo(f)} a las ${hm(t)}. Queda ocupada ${d} min.</p>
+   <form id="ed_swf"><div class="row e"><div style="flex:0 1 7em"><label for="ed_wP">Personas</label><input id="ed_wP" type="number" min="1" max="${m.max}" value="${Math.min(2,m.max)}"></div><div style="flex:1 1 160px"><label for="ed_wN">Nombre (opcional)</label><input id="ed_wN" maxlength="60" placeholder="Sin reserva"></div></div>
+   <p class="ferr" id="ed_wE"></p><div class="row" style="margin-top:12px"><button class="btn" type="submit">Sentar</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`);
+  md.querySelector('#ed_swf').onsubmit=e=>{e.preventDefault();const p=Math.round(+$('#ed_wP').value);if(!(p>=1&&p<=m.max)){$('#ed_wE').textContent=`En ${m.n} caben de 1 a ${m.max}. Para más, edita la reserva y junta mesas.`;return}
+    if(rOcupadas(db,f,t,d,null).has(m.id)){$('#ed_wE').textContent='Esa mesa tiene una reserva que coincide. Elige otra.';return}
+    db.citas.push({id:nid(),f,t,d,serv:t<1020?'Comida':'Cena',p:0,nombre:$('#ed_wN').value.trim()||'Sin reserva',tel:'',email:'',extra:String(p),pers:p,mesas:[m.id],alerg:'',nec:[],notas:'',estado:'atendida',origen:'sin reserva'});
+    cerrarModal();toast(m.n+' ocupada');aAgendaRest(db)};
+}
+
 /* ===================== PELUQUERÍA Y TALLER: PROFESIONALES / ELEVADORES =====================
    Como Booksy o Fresha (peluquería) y los programas de gestión de talleres: cada recurso
    (profesional, o elevador/puesto del taller) tiene sus servicios y sus días. Una cita ocupa
@@ -1083,11 +1145,12 @@ const recN=(db,id)=>(recs(db).find(r=>r.id===id)||{n:''}).n;
 function aptos(db,s,f){const w=parse(f).getDay();return recs(db).filter(r=>r.on&&r.serv.includes(s.id)&&r.dias.includes(w))}
 function libreR(db,r,f,t,d,excl){const b=db.cfg.reglas.buf;return!db.citas.some(c=>c.f===f&&c.rec===r.id&&activa(c)&&c.id!==excl&&t<c.t+c.d+b&&t+d+b>c.t)}
 function recOpc(db,s,f,t,pref,excl){const carga=r=>db.citas.filter(c=>c.f===f&&c.rec===r.id&&activa(c)).length;
-  return aptos(db,s,f).filter(r=>(!pref||r.id===pref)&&libreR(db,r,f,t,s.d,excl)).sort((a,b)=>carga(a)-carga(b))}
+  /* «Me da igual»: primero quien hace menos servicios, para dejar libres hasta el final a los que hacen de todo */
+  return aptos(db,s,f).filter(r=>(!pref||r.id===pref)&&libreR(db,r,f,t,s.d,excl)).sort((a,b)=>(a.serv.length-b.serv.length)||(carga(a)-carga(b)))}
 const recPara=(db,s,f,t,pref,excl)=>recOpc(db,s,f,t,pref,excl)[0]||null;
-function huecosS(db,f,s,pref,staff){const R=db.cfg.reglas,h=hoy();if(!staff&&(f<h||f>addD(h,R.dias)))return[];
+function huecosS(db,f,s,pref,staff,excl){const R=db.cfg.reglas,h=hoy();if(!staff&&(f<h||f>addD(h,R.dias)))return[];
   const k=Math.round((parse(f)-parse(h))/864e5),lim=staff?-1e9:ahoraMin()+R.antel-k*1440;
-  return slotsBase(db,f,s.d).filter(t=>t>=lim&&recPara(db,s,f,t,pref))}
+  return slotsBase(db,f,s.d).filter(t=>t>=lim&&recPara(db,s,f,t,pref,excl))}
 const matK=m=>String(m||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
 const CAMPOS_G=['bN','bP','bT','bE','bC','bM','bMa','bKm','bSi','bDe','bEs','bPv','bO','bL'];
@@ -1184,14 +1247,14 @@ function aAgenda(db){
   if(S.fr&&!recs(db).some(r=>r.id===S.fr))S.fr='';
   const L=citasDe(db,f).filter(c=>!S.fr||c.rec===S.fr),full=tiene(S.plan,'completo');
   const estTag=c=>c.estado==='atendida'?'<span class="tag ok">Atendida</span>':c.estado==='noshow'?'<span class="tag bad">No vino</span>':'';
-  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Citas hoy</span><b>${citasDe(db,hoy()).filter(activa).length}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div>${taller?`<div class="kpi"><span class="note">Coches listos para recoger</span><b>${db.citas.filter(c=>c.estadoT==='Listo para recoger').length}</b></div>`:''}</div>
+  $('#aBody').innerHTML=`${avisosBanner(db,gAvisos)}<div class="kpis"><div class="kpi"><span class="note">Citas hoy</span><b>${citasDe(db,hoy()).filter(activa).length}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div>${taller?`<div class="kpi"><span class="note">Coches listos para recoger</span><b>${db.citas.filter(c=>c.estadoT==='Listo para recoger').length}</b></div>`:''}</div>
    <div class="card" style="margin-top:16px"><div class="row"><button class="btn g s" id="dp" type="button" aria-label="Semana anterior">‹</button><div class="row car" style="flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px" id="wk">${wk}</div><button class="btn g s" id="dn" type="button" aria-label="Semana siguiente">›</button></div>
    <div class="row" style="margin-top:14px"><h3 style="margin:0;margin-right:auto;text-transform:capitalize">${largo(f)}</h3><button class="btn g s" id="dh" type="button">Hoy</button><button class="btn ${cl?'':'r'} s" id="dc" type="button">${cl?'Abrir este día':'Cerrar este día'}</button></div>
    <div class="chips" id="fr" style="margin-top:10px">${[{id:'',n:'Todos'}].concat(recs(db)).map(r=>`<button type="button" class="chip" data-fr="${r.id}" aria-pressed="${(S.fr||'')===r.id}" style="min-height:38px;padding:6px 12px">${esc(r.n)}${r.id?` <small style="display:inline">${citasDe(db,f).filter(c=>c.rec===r.id&&activa(c)).length}</small>`:''}</button>`).join('')}</div>
    <ul class="tl">${cl?'<li><time>—</time><span class="note">Día cerrado: la web no acepta reservas.</span></li>':''}${L.length?L.map(c=>`<li class="${c.estado!=='pendiente'?'done':''}"><time>${hm(c.t)}</time><span><strong>${esc(c.serv)}</strong> <span class="tag">${RT.elegir?'💇 ':'🔧 '}${esc(recN(db,c.rec)||'—')}</span> ${estTag(c)} ${c.origen==='web'?'<span class="tag">Web</span>':'<span class="tag warn">Teléfono</span>'} ${c.desc?'<span class="tag">🏷️ '+esc(c.desc)+'</span>':''} ${c.senal==='pendiente'?'<span class="tag warn">Señal pendiente</span>':c.senal==='ok'?'<span class="tag ok">Señal recibida</span>':''} ${c.primera?'<span class="tag ok">Primera vez</span>':''}
-      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${taller&&c.extra?' · <strong>'+esc(c.extra)+'</strong>':''}${c.veh&&c.veh.marca?' · '+esc(c.veh.marca):''}${c.veh&&c.veh.km?' · '+Number(c.veh.km).toLocaleString('es-ES')+' km':''}${c.veh?(c.veh.espera?' · <strong>espera en el taller</strong>':' · deja el coche'):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}
+      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${taller&&c.extra?' · <strong>'+esc(c.extra)+'</strong>':''}${c.veh&&c.veh.marca?' · '+esc(c.veh.marca):''}${c.veh&&c.veh.km?' · '+Number(c.veh.km).toLocaleString('es-ES')+' km':''}${c.veh?(c.veh.espera?' · <strong>espera en el taller</strong>':' · deja el coche'):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}${gAvisos(db,c).length?`<br><span class="tag bad">⚠️ ${gAvisos(db,c).join(' · ')} · pulsa Editar</span>`:''}
       ${taller&&c.estado!=='cancelada'?`<br><label class="note" style="display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-weight:600">Estado <select data-es="${c.id}" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px">${ESTADOS_T.map(x=>`<option${x===(c.estadoT||ESTADOS_T[0])?' selected':''}>${x}</option>`).join('')}</select></label>`:''}</span>
-     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Cambiar ${RT.elegir?'profesional':'puesto'}</button><button class="btn ok s" type="button" data-at="${c.id}">Atendida</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin citas este día.</span></li>':'')}</ul>
+     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Editar</button><button class="btn ok s" type="button" data-at="${c.id}">Atendida</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin citas este día.</span></li>':'')}</ul>
    <details style="margin-top:14px" id="addR"${S.addOpen?' open':''}><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">＋ Añadir cita por teléfono</summary>
     <div class="row e"><div style="flex:1 1 180px"><label for="mS">Servicio</label><select id="mS">${serv.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select></div><div style="flex:1 1 150px"><label for="mR">${RT.uno}</label><select id="mR"></select></div><div style="flex:1 1 100px"><label for="mH">Hora</label><select id="mH"></select></div></div>
     <div class="row e"><div style="flex:1 1 160px"><label for="mN">Nombre *</label><input id="mN" maxlength="60"></div><div style="flex:1 1 140px"><label for="mT">Teléfono</label><input id="mT" type="tel" maxlength="20"></div>${N.extra?`<div style="flex:1 1 110px"><label for="mX">${N.extra.n}</label><input id="mX" maxlength="12" placeholder="${N.extra.ph}"></div>`:''}<button class="btn" type="button" id="mA">Añadir</button></div>
@@ -1204,19 +1267,20 @@ function aAgenda(db){
   $('#fr').onclick=e=>{const b=e.target.closest('[data-fr]');if(b){S.fr=b.dataset.fr;aAgenda(db)}};
   $('#wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.pdia=b.dataset.d;aAgenda(db)}};
   $('#dp').onclick=()=>{S.pdia=addD(f,-7);aAgenda(db)};$('#dn').onclick=()=>{S.pdia=addD(f,7);aAgenda(db)};$('#dh').onclick=()=>{S.pdia=hoy();aAgenda(db)};
-  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas');aAgenda(db)};
+  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);const n=citasDe(db,f).filter(c=>c.estado==='pendiente').length;toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas'+(n?`. Ojo: hay ${n} citas ese día, avísales`:''));aAgenda(db)};
+  const bn=$('#aBody').querySelector('[data-ir]')&&$('#aBody').querySelector('.msg');if(bn)bn.onclick=e=>{const b=e.target.closest('[data-ir]');if(b){S.pdia=b.dataset.ir;S.fr='';aAgenda(db)}};
   const tl=$('#aBody').querySelector('.tl');
   tl.onchange=e=>{const s=e.target.closest('[data-es]');if(!s)return;const c=db.citas.find(x=>x.id===s.dataset.es);if(!c)return;c.estadoT=s.value;
     if(s.value==='Listo para recoger'){const ok=full&&c.email&&mail(db,c.email,'Tu coche está listo','Hola '+c.nombre.split(' ')[0]+', tu coche ('+c.extra+') ya está listo en '+db.cfg.nombre+'. Puedes pasar a recogerlo.','Coche listo');toast(ok?'Aviso enviado al cliente por email (simulado)':'Estado: listo para recoger')}
     else if(s.value==='Entregado'){if(c.estado==='pendiente'){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f)}toast('Coche entregado: cita atendida')}else toast('Estado: '+s.value.toLowerCase());aAgenda(db)};
   tl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=db.citas.find(x=>x.id===(b.dataset.at||b.dataset.ca||b.dataset.se||b.dataset.ns||b.dataset.mv||b.dataset.un));if(!c)return;const A=db.auto;
-    if(b.dataset.mv)return cambiarRec(db,c);
+    if(b.dataset.mv)return editarCita(db,c);
     if(b.dataset.se){c.senal='ok';toast('Señal marcada como recibida: cita confirmada')}
     else if(b.dataset.at){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f);if(taller)c.estadoT='Entregado';
       const r=full&&A.resena&&c.email?mail(db,c.email,'¿Qué tal tu visita?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? '+A.resenaUrl,'Reseña'):false;
       toast(full?'Atendida: se suma la visita'+(r?' y se le pide una reseña por email (simulado)':''):'Cita marcada como atendida')}
     else if(b.dataset.ns){c.estado='noshow';toast('Marcada como «no vino»: el hueco queda libre')}
-    else if(b.dataset.un){const s={id:null,d:c.d};const ocup=db.citas.some(x=>x!==c&&x.f===c.f&&x.rec===c.rec&&activa(x)&&c.t<x.t+x.d&&x.t<c.t+c.d);c.estado='pendiente';if(ocup){toast('Ese hueco ya está dado a otra cita: elige otro '+RT.uno.toLowerCase());return cambiarRec(db,c)}toast('Deshecho')}
+    else if(b.dataset.un){const s={id:null,d:c.d};const ocup=db.citas.some(x=>x!==c&&x.f===c.f&&x.rec===c.rec&&activa(x)&&c.t<x.t+x.d&&x.t<c.t+c.d);c.estado='pendiente';if(ocup){toast('Ese hueco ya está dado a otra cita: cámbiala de hora o de '+RT.uno.toLowerCase());return editarCita(db,c)}toast('Deshecho')}
     else{c.estado='cancelada';c.cancPor='negocio';c.cancF=hoy();const w=avisarEspera(db,c);toast(w?'Cancelada. Aviso enviado por email a '+w.nombre+' (lista de espera)':'Cita cancelada: el hueco vuelve a estar libre en la web')}
     aAgenda(db)};
   $('#mA').onclick=()=>{const s=sv(),t=$('#mH').value,nom=$('#mN').value.trim(),tel=$('#mT').value.trim();
@@ -1261,6 +1325,32 @@ function aRec(db){const RT=REC_TXT[S.neg],L=recs(db),serv=db.cfg.servicios.filte
   $('#rA').onclick=()=>{const v=$('#rN').value.trim();if(!v){toast('Escribe el nombre');return}if(L.some(r=>r.n.toLowerCase()===v.toLowerCase())){toast('Ya existe');return}
     L.push({id:nid(),n:v,on:true,dias:[1,2,3,4,5,6].filter(w=>(db.cfg.horario[w]||[]).length),serv:serv.map(s=>s.id)});toast(v+' añadido: marca sus días y servicios');aRec(db)};
   $('#gS').onclick=()=>{Object.assign(R,{buf:+$('#gB').value,antel:+$('#gA').value,dias:+$('#gD').value});toast('Reglas guardadas: la web ya las usa')};
+}
+
+/* Avisos de citas con problemas y edición manual (peluquería y taller) */
+function gAvisos(db,c){if(c.estado!=='pendiente')return[];const A=[],r=recs(db).find(x=>x.id===c.rec);
+  if(!r)A.push(REC_TXT[S.neg].uno.toLowerCase()+' borrado');else{if(!r.on)A.push(r.n+' desactivado');else if(!r.dias.includes(parse(c.f).getDay()))A.push(r.n+' no trabaja ese día');
+    if(db.citas.some(x=>x!==c&&x.f===c.f&&x.rec===c.rec&&activa(x)&&c.t<x.t+x.d&&x.t<c.t+c.d))A.push('dos citas a la vez')}
+  if(db.cerrados.includes(c.f))A.push('día cerrado');else if(!rangos(db,c.f).some(([a,b])=>c.t>=a&&c.t+c.d<=b+30))A.push('fuera de horario');return A}
+function editarCita(db,c){const RT=REC_TXT[S.neg],serv=db.cfg.servicios.filter(s=>s.r),taller=S.neg==='taller';
+  const s0=serv.find(s=>s.n===c.serv)||serv[0];
+  const m=modal(`<h3>Editar cita</h3><p class="note" style="margin:0">${esc(c.nombre)} · ahora: ${esc(c.serv)}, ${largo(c.f)} a las ${hm(c.t)}, ${esc(recN(db,c.rec)||'—')}.</p>
+   <form id="ed_ecf"><label for="ed_eS">Servicio</label><select id="ed_eS">${serv.map(s=>`<option value="${s.id}"${s===s0?' selected':''}>${esc(s.n)} · ${s.d} min</option>`).join('')}</select>
+   <div class="row e"><div style="flex:1 1 140px"><label for="ed_eF">Día</label><input id="ed_eF" type="date" value="${c.f}"></div><div style="flex:1 1 140px"><label for="ed_eR">${RT.uno}</label><select id="ed_eR"></select></div><div style="flex:0 1 7em"><label for="ed_eH">Hora</label><select id="ed_eH"></select></div></div>
+   <div class="row e"><div style="flex:1 1 160px"><label for="ed_eN">Nombre</label><input id="ed_eN" maxlength="60" value="${esc(c.nombre)}"></div><div style="flex:1 1 140px"><label for="ed_eT">Teléfono</label><input id="ed_eT" maxlength="20" value="${esc(c.tel)}"></div>${taller?`<div style="flex:1 1 110px"><label for="ed_eX">Matrícula</label><input id="ed_eX" maxlength="12" value="${esc(c.extra||'')}" style="text-transform:uppercase"></div>`:''}</div>
+   <label for="ed_eO">Notas</label><input id="ed_eO" maxlength="300" value="${esc(c.notas||'')}">
+   <p class="ferr" id="ed_eErr" role="alert"></p><div class="row" style="margin-top:12px"><button class="btn" type="submit">Guardar cambios</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`);
+  const sv=()=>serv.find(s=>s.id===$('#ed_eS').value),f=()=>$('#ed_eF').value;
+  const recO=()=>{const s=sv(),A=f()&&s?aptos(db,s,f()):[],prev=$('#ed_eR').value||c.rec;$('#ed_eR').innerHTML=A.length?A.map(r=>`<option value="${r.id}"${r.id===prev?' selected':''}>${esc(r.n)}</option>`).join(''):'<option value="">Nadie disponible ese día</option>';horas()};
+  const horas=()=>{const s=sv(),r=$('#ed_eR').value,prev=$('#ed_eH').value||String(c.t);const L=r&&f()?huecosS(db,f(),s,r,true,c.id):[];
+    $('#ed_eH').innerHTML=L.length?L.map(t=>`<option value="${t}"${String(t)===prev?' selected':''}>${hm(t)}</option>`).join(''):'<option value="">Sin huecos</option>'};
+  recO();$('#ed_eS').onchange=recO;$('#ed_eF').onchange=recO;$('#ed_eR').onchange=horas;
+  m.querySelector('#ed_ecf').onsubmit=e=>{e.preventDefault();const s=sv(),r=recs(db).find(x=>x.id===$('#ed_eR').value),t=$('#ed_eH').value,nom=$('#ed_eN').value.trim();$('#ed_eErr').textContent='';
+    if(!r||t===''){$('#ed_eErr').textContent='No hay hueco con esa combinación. Cambia el día, el '+RT.uno.toLowerCase()+' o el servicio.';return}
+    if(!nom){$('#ed_eErr').textContent='Escribe el nombre.';return}
+    if(!libreR(db,r,f(),+t,s.d,c.id)){$('#ed_eErr').textContent='Ese hueco se acaba de ocupar.';return horas()}
+    Object.assign(c,{serv:s.n,d:s.d,p:c.desc?c.p:s.p,f:f(),t:+t,rec:r.id,nombre:nom,tel:$('#ed_eT').value.trim(),notas:$('#ed_eO').value.trim()});if(taller)c.extra=$('#ed_eX').value.trim().toUpperCase();if(c.emp&&S.neg==='peluqueria')c.emp=r.n;
+    cerrarModal();S.pdia=c.f;toast('Cita cambiada: '+largo(c.f)+' a las '+hm(c.t)+' con '+r.n);aAgenda(db)};
 }
 
 /* ===================== LOGIN DE PRUEBA ===================== */
