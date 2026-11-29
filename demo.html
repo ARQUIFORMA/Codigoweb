@@ -18,6 +18,8 @@
    Panel de administración de prueba: usuario demo / contraseña demo
    Nada se guarda: al recargar o abrir el enlace, todo vuelve al inicio.
    Para cambiar precios de los planes, edita PLANES más abajo.
+   Restaurante: carta, mesas, reservas sin dobles y cancelaciones en el bloque
+   «RESTAURANTE: CARTA, MESAS Y RESERVAS».
    ============================================================ */
 :root{color-scheme:dark;--bg:#0A0B0E;--card:#14171D;--ink:#F3F5F8;--mute:#9BA3AF;--line:#242832;--a:#4F8BFF;--a2:#0B0F1A;--hl:#22D3EE;--on:#E6EDF7;--soft:#4F8BFF1f;--ok:#3DD68C;--bad:#FF6B5E;--warn:#FFC266;--r:16px}
 *{box-sizing:border-box;min-width:0}
@@ -256,6 +258,44 @@ footer{background:#05060A;color:#9BA3AF;border-top:1px solid #242832;font-size:1
  #aBody table:not(.rt) td{padding-left:4px;padding-right:4px}#aBody table:not(.rt) td:nth-last-child(2){white-space:nowrap}
 }
 @media print{body *{visibility:hidden}#print,#print *{visibility:visible}#print{position:absolute;inset:0;padding:20px}.modal{background:none}}
+
+/* Restaurante: carta, reservas de mesa, mesas, stock */
+.cnav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:14px;scrollbar-width:none}.cnav::-webkit-scrollbar{display:none}.cnav .chip{flex:none}
+.ccat{margin-top:22px}.ccat h3{font-size:22px;margin:0}.ccat .menu{margin-top:4px}
+.algf{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px}.algf summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}.algf .chip{min-height:38px;padding:6px 11px;font-size:14px}
+.alg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.alg b{font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.ptag{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-style:normal}
+.menu li.agot{opacity:.55}.menu li.agot em{color:var(--bad)!important}.menu li.agot strong{text-decoration:line-through}
+.req{color:var(--bad);font-style:normal;font-weight:700}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.ferr{color:var(--bad);font-size:13px;margin:4px 0 0;min-height:0}.ferr:empty{display:none}
+fieldset.ckg{border:0;padding:0;margin:10px 0 0}fieldset.ckg legend{font-size:14px;font-weight:600;padding:0;margin-bottom:2px}
+.chips.pers .chip{min-width:48px;text-align:center;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{appearance:none;border:0;background:transparent;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:8px 14px;min-height:40px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--a);color:#0A0F2A}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.mesa{border:2px solid var(--ok);border-radius:12px;padding:10px 12px;min-height:88px;background:#3DD68C10}.mesa.oc{border-color:var(--bad);background:#FF6B5E14}.mesa.off{border-style:dashed;border-color:var(--line);opacity:.6;background:none}
+.mesa b{display:block;font:800 16px Manrope,sans-serif}.mesa small{display:block;color:var(--mute);font-size:12px;line-height:1.4}.mesa small strong{color:var(--ink)}
+.mrow label.mm{display:flex;align-items:center;gap:4px;margin:0;font-weight:500}.mrow{display:grid;grid-template-columns:1.3fr 1.2fr 7em 7em 6.6em 5.6em;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.mrow.mhead{font-size:12px;color:var(--mute);font-weight:700;border:0;padding-bottom:0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 16px}
+label.ck2{display:inline-flex;align-items:center;gap:6px;font-weight:500}label.ck2 input{width:18px;height:18px;min-height:0;margin:0}label.ck2:has(input:checked){border-color:var(--a);background:var(--soft)}
+.plato{border-bottom:1px solid var(--line);padding:10px 0}.plato.off{opacity:.7}.plato .top{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}.plato .pr{font-weight:700;color:var(--a)}
+.plato .pq{gap:4px 16px;margin-top:4px}.plato .pq label.ck{margin:2px 0}
+.qty{display:inline-flex;align-items:center;gap:4px}.qty input{width:4.6em;text-align:center;padding:6px 4px;min-height:38px}.qty .btn{min-width:38px;padding:6px 0}
+.pe{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 10px}.agrid label.ck{margin:4px 0;font-size:15px}
+.crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.crow input[data-cn]{flex:1 1 100px;width:auto}
+@media(min-width:861px){.two.c21{grid-template-columns:1.7fr 1fr}}
+.stk{display:grid;grid-template-columns:2fr 1.2fr auto 5.5em 6.5em auto auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.stk.low .nm{border-color:var(--warn)}
+.stk label.mn{display:flex;align-items:center;gap:4px;margin:0;font-weight:500}.stk label.mn input{padding:6px;min-height:38px}
+pre.compra{white-space:pre-wrap;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}.fed{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}.fed .ph{width:96px;height:96px;border-radius:10px}
+.opr{display:grid;grid-template-columns:10em 1fr auto;gap:6px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}.mrow input[data-f=n],.mrow input[data-f=zona]{grid-column:span 2}.mrow.mhead{display:none}
+ .stk{grid-template-columns:1fr 1fr;padding:12px 0}.stk .nm{grid-column:1/-1;font-weight:700}.stk .qty{grid-column:1/-1}
+ .opr{grid-template-columns:1fr auto}.opr textarea{grid-column:1/-1;grid-row:2}}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--a);font-weight:800;font-size:12px;margin-right:2px}.chip[aria-pressed=true] .av{background:#ffffff55;color:inherit}
+ol.pasos{list-style:none;margin:12px 0 0;padding:0}ol.pasos li{position:relative;padding:4px 0 4px 26px;color:var(--mute);font-size:15px}ol.pasos li:before{content:"";position:absolute;left:4px;top:10px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}ol.pasos li.ok{color:var(--ink)}ol.pasos li.ok:before{background:var(--ok);border-color:var(--ok)}ol.pasos li.now{color:var(--ink);font-weight:700}ol.pasos li.now:before{background:var(--a);border-color:var(--a);box-shadow:0 0 0 4px var(--soft)}
+.rgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}.rc.off{opacity:.6}.dsem .chip{min-width:44px;justify-content:center;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -293,9 +333,9 @@ const PLANES={
 };
 const ORDEN_PLAN=['basico','pro','completo'];
 const FUNCIONES=[
-  ['Web profesional adaptada al móvil','basico'],['Servicios, precios y horario editables','basico'],['Botón de WhatsApp y cómo llegar','basico'],['Aviso de abierto / cerrado en directo','basico'],
-  ['Reservas online 24 h','pro'],['Agenda del día y de la semana','pro'],['Citas por teléfono, días cerrados y vacaciones','pro'],['Códigos de descuento: créalos y tus clientes los usan al reservar','pro'],
-  ['Ficha de clientes','completo'],['Recordatorio automático por email 24 h antes','completo'],['Señal por adelantado con Bizum (sin comisiones)','completo'],['Petición de reseña en Google por email','completo'],
+  ['Web profesional adaptada al móvil','basico'],['Todo editable por ti: textos, fotos, opiniones, servicios o carta, precios y horario','basico'],['Botón de WhatsApp y cómo llegar','basico'],['Aviso de abierto / cerrado en directo','basico'],['Vacaciones y días cerrados','basico'],['Restaurantes: carta con categorías, alérgenos y platos agotados','basico'],
+  ['Reservas online 24 h','pro'],['Agenda del día y de la semana','pro'],['Citas o reservas por teléfono','pro'],['Restaurantes: mesas reales y mesas que se juntan, sin dobles reservas','pro'],['Peluquerías: cada profesional con sus servicios y sus días; el cliente elige con quién','pro'],['Talleres: elevadores y puestos reales, datos del coche y estado de la reparación','pro'],['Códigos de descuento: créalos y tus clientes los usan al reservar','pro'],
+  ['Ficha de clientes','completo'],['Cancelaciones: el cliente cancela desde la web, motivos y quién no se presenta','completo'],['Inventario / stock con lista de la compra','completo'],['Talleres: el cliente mira online cómo va su coche y le avisamos cuando está listo','completo'],['Recordatorio automático por email 24 h antes','completo'],['Señal por adelantado con Bizum (sin comisiones)','completo'],['Petición de reseña en Google por email','completo'],
   ['Campañas por email: «te echamos de menos» y cumpleaños','completo'],['Vales, bonos y tarjeta de puntos','completo'],['Varios empleados y fichaje','completo'],['Lista de espera con aviso automático','completo'],
   ['Informe mensual por email','completo'],['Estadísticas e ingresos','completo'],['Facturas en PDF','completo'],['Exportar a Excel','completo']
 ];
@@ -365,24 +405,28 @@ function crearDB(neg,plan){
     puntos:{activo:true,porEuro:1,meta:neg==='restaurante'?150:100,premio:neg==='restaurante'?'una cena para dos':neg==='taller'?'un cambio de aceite gratis':'un tratamiento gratis'},
     bonos:neg==='restaurante'?[{id:nid(),n:'Bono 5 menús del día',ses:5,precio:60}]:neg==='taller'?[{id:nid(),n:'Bono 4 lavados',ses:4,precio:45}]:[{id:nid(),n:'Bono 5 cortes',ses:5,precio:70},{id:nid(),n:'Bono 10 cortes',ses:10,precio:130}]
   };
-  if(tiene(plan,'pro')){
+  Object.assign(db.cfg,{porque:PORQUE[neg].slice(),opiniones:OPINIONES[neg].map(([n,t])=>({n,t})),secc:{galeria:true,opiniones:true,porque:true},
+    fotos:{hero:{src:FOTOS[neg].hero,alt:FOTOS[neg].alt[0]},g:FOTOS[neg].g.map((x,i)=>({src:x,alt:FOTOS[neg].alt[i+1]}))}});
+  db.stock=stockInicial(neg);if(neg!=='restaurante'){db.cfg.rec=recInicial(neg,db.cfg.servicios);db.cfg.reglas={...REGLAS0}}db.canc={...CANC0};
+  if(neg==='restaurante'){const mi=mesasIniciales();Object.assign(db.cfg,{carta:cartaInicial(),mesas:mi.mesas,combos:mi.combos,res:{...RES0}});if(tiene(plan,'pro'))sembrarRest(db,R)}
+  if(tiene(plan,'pro')&&neg!=='restaurante'){
     const h=hoy();
     for(let i=-7;i<=4;i++){
       const f=addD(h,i),serv=db.cfg.servicios.filter(s=>s.r);
       const n=i<0?3+Math.floor(R()*4):i===0?4:1+Math.floor(R()*3);
       for(let k=0;k<n;k++){
         const s=serv[Math.floor(R()*serv.length)],sl=slotsBase(db,f,s.d);if(!sl.length)break;
-        const t=sl[Math.floor(R()*sl.length)];if(ocupacion(db,f,t,s.d)>=N.cap)continue;
+        const t=sl[Math.floor(R()*sl.length)],rr=recPara(db,s,f,t,null);if(!rr)continue;
         const nom=NOMBRES[Math.floor(R()*NOMBRES.length)],tel='6'+String(10000000+Math.floor(R()*89999999));
-        const pasada=i<0||(i===0&&t+s.d<ahoraMin());
+        const pasada=i<0||(i===0&&t+s.d<ahoraMin()),tw=neg==='taller'&&i===0&&pasada;
         const extra=N.extra?(N.extra.num?String(2+Math.floor(R()*4)):['4821 KLM','1934 HJB','7310 GTR','0582 MNP','6627 LZX'][Math.floor(R()*5)]):'';
-        db.citas.push({id:nid(),f,t,d:s.d,serv:s.n,p:s.p,nombre:nom,tel,email:nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'.')+'@ejemplo.com',extra,estado:pasada?'atendida':'pendiente',origen:R()<.7?'web':'teléfono'});
+        db.citas.push({id:nid(),f,t,d:s.d,serv:s.n,p:s.p,nombre:nom,tel,email:nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'.')+'@ejemplo.com',extra,rec:rr.id,estado:pasada&&!tw?'atendida':'pendiente',...(neg==='taller'?{estadoT:tw?ESTADOS_T[1+Math.floor(R()*5)]:pasada?'Entregado':ESTADOS_T[0],veh:{marca:['Seat León','Renault Clio','VW Golf','Toyota Yaris','Peugeot 308'][Math.floor(R()*5)],km:20000+Math.floor(R()*180000),espera:R()<.3}}:{}),origen:R()<.7?'web':'teléfono'});
         upCliente(db,nom,tel,pasada?f:null);
       }
     }
   }
   if(tiene(plan,'completo')){
-    db.citas.forEach(c=>{c.emp=db.equipo[Math.floor(R()*db.equipo.length)].n});
+    db.citas.forEach(c=>{c.emp=neg==='peluqueria'&&c.rec?recN(db,c.rec):db.equipo[Math.floor(R()*db.equipo.length)].n});
     const ma=db.citas.filter(c=>c.f===addD(hoy(),1)&&c.estado==='pendiente');
     ma.forEach(c=>mail(db,c.email,'Recordatorio: mañana a las '+hm(c.t),'Hola '+c.nombre.split(' ')[0]+', te recordamos tu cita de mañana a las '+hm(c.t)+' en '+db.cfg.nombre+'. Si no puedes venir, contesta a este email.','Recordatorio',true));
     db.citas.filter(c=>c.f===addD(hoy(),-1)&&c.estado==='atendida').slice(0,3).forEach(c=>mail(db,c.email,'¿Qué tal tu visita?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? Son 30 segundos: '+db.auto.resenaUrl,'Reseña',true));
@@ -501,29 +545,32 @@ const OPINIONES={
   peluqueria:[['Marta S.','Reservo en dos segundos y nunca espero. El corte, de diez.'],['Álex R.','La mejor barbería del barrio, y encima te recuerdan la cita.'],['Nuria L.','Me asesoraron con el color y salí encantada.']],
   restaurante:[['Paco T.','El arroz del señoret, espectacular. Reservamos online y la mesa estaba lista.'],['Silvia N.','Producto de mercado de verdad y un trato muy cercano.'],['Jorge A.','Fuimos a cenar con niños y todo perfecto. Repetiremos.']]
 };
-function foto(id,w,alt,cls='',extra=''){const u=`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=`;
+function foto(id,w,alt,cls='',extra=''){if(/^(https?:|data:|blob:)/.test(String(id)))return `<div class="ph ${cls}" ${extra}><img src="${esc(id)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()"></div>`;const u=`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=`;
   return `<div class="ph ${cls}" ${extra}><img src="${u+w}" srcset="${u+Math.round(w/2)} ${Math.round(w/2)}w, ${u+w} ${w}w" sizes="(max-width:700px) 100vw, ${w}px" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()"></div>`}
 const ESTRELLAS='<span class="stars" aria-label="5 de 5">★★★★★</span>';
 
+const PORQUE={taller:['Presupuesto antes de tocar nada','Te avisamos cuando tu coche esté listo','Garantía en todas las reparaciones'],peluqueria:['Productos profesionales sin sulfatos','Asesoramiento de color gratuito','Puntualidad: sin esperas'],restaurante:['Producto de mercado cada mañana','Terraza y comedor interior','Opciones sin gluten y vegetarianas']};
 function pintarWeb(){
-  const db=getDB(),N=NEGOCIOS[S.neg],C=db.cfg,pro=tiene(S.plan,'pro'),full=tiene(S.plan,'completo'),e=estado(db),w=parse(hoy()).getDay();
-  const F=FOTOS[S.neg],O=OPINIONES[S.neg];
+  const db=getDB(),N=NEGOCIOS[S.neg],C=db.cfg,pro=tiene(S.plan,'pro'),full=tiene(S.plan,'completo'),e=estado(db),w=parse(hoy()).getDay(),rest=esRest();
+  const F=C.fotos,SC=C.secc,G=F.g.filter(g=>g.src),O=C.opiniones.filter(o=>o.t&&o.n).map(o=>[o.n,o.t]);
+  const verG=SC.galeria&&G.length>0,verO=SC.opiniones&&O.length>0,porque=SC.porque?C.porque.filter(Boolean):[];
+  const tServ=C.tituloServ||N.tituloServ;
   const wa='https://wa.me/34'+C.telefono.replace(/\D/g,'');
   const grupos=[];for(const d of[1,2,3,4,5,6,0]){const k=(C.horario[d]||[]).join(' · ').replace(/-/g,'–')||'Cerrado';const l=grupos[grupos.length-1];if(l&&l.k===k)l.d.push(d);else grupos.push({k,d:[d]})}
   const nomD=d=>d.length===1?DIAS[d[0]]:d.length===2?DIAS[d[0]]+' y '+DIAS[d[1]]:DIAS[d[0]]+' a '+DIAS[d[d.length-1]];
   const est=estiloOK(),EL=estActivos();$('#site').className='site e-'+est;
-  const porque=S.neg==='taller'?['Presupuesto antes de tocar nada','Te avisamos cuando tu coche esté listo','Garantía en todas las reparaciones']:S.neg==='peluqueria'?['Productos profesionales sin sulfatos','Asesoramiento de color gratuito','Puntualidad: sin esperas']:['Producto de mercado cada mañana','Terraza y comedor interior','Opciones sin gluten y vegetarianas'];
   const servVis=C.servicios.filter(s=>s.p||s.t);
   const precio=s=>s.p?precioTxt(s):(s.r?'Reserva gratis':'');
-  const durac=s=>s.d&&S.neg!=='restaurante'?s.d+' min':'';
+  const durac=s=>s.d?s.d+' min':'';
   const ctaPrin=pro?`<a class="btn" href="#reservar">${N.reservaTxt}</a>`:`<a class="btn" href="${wa}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`;
   const ctaTel=`<a class="btn g" href="tel:${C.telefono.replace(/\s/g,'')}">Llamar ${esc(C.telefono)}</a>`;
   const pill=`<span class="pill ${e.on?'':'off'}"><i></i>${e.t}</span>`;
   const estilos=EL.length>1?`<div class="estilos"><span>🎨 Estilo</span><div class="car">${EL.map(k=>`<button type="button" data-est="${k}" aria-pressed="${k===est}" title="${ESTILOS[k].d}">${ESTILOS[k].n}</button>`).join('')}</div></div>`:'';
-  const nav=`<nav><b>${esc(C.nombre)}</b><span class="nl">${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${N.tituloServ}</a><a href="#galeria">Fotos</a><a href="#horario">Horario</a><a href="#contacto">Contacto</a></span></nav>`;
+  const nav=`<nav><b>${esc(C.nombre)}</b><span class="nl">${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${esc(tServ)}</a>${verG?'<a href="#galeria">Fotos</a>':''}<a href="#horario">Horario</a><a href="#contacto">Contacto</a></span></nav>`;
   const vale=full&&db.fid.activo?`<section class="band" style="padding-bottom:0"><div class="in vale"><strong>Club de clientes:</strong> ${esc(db.fid.bienvenida)} y, cada ${db.fid.cada} visitas, ${esc(db.fid.premio)}.${db.puntos.activo?` Además sumas ${db.puntos.porEuro} punto${db.puntos.porEuro==1?'':'s'} por cada euro: con ${db.puntos.meta} puntos, ${esc(db.puntos.premio)}.`:''}${db.bonos.length?`<br><strong>Bonos:</strong> ${db.bonos.map(b=>esc(b.n)+' por '+euros(+b.precio)).join(' · ')}.`:''}</div></section>`:'';
-  const reserva=pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0">Elige, confirma y listo. ${full?'Te enviamos la confirmación y un recordatorio por email.':''}</p>
-    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform"></form><div id="bok" aria-live="polite"></div></div></div></div></section>`:'';
+  const cancBtn=full?`<div class="row" style="margin-top:12px">${S.neg==='taller'?'<button type="button" class="btn s" id="bSg">🔧 ¿Cómo va mi coche?</button>':''}<button type="button" class="btn g s" id="bX2">¿Ya tienes ${rest?'reserva':'cita'}? Cancélala aquí</button></div>`:'';
+  const reserva=pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0">${rest?'Elige cuántos sois, el día y la hora. Te asignamos la mejor mesa libre.':'Elige, confirma y listo.'} ${full?'Te enviamos la confirmación y un recordatorio por email.':''}</p>
+    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform" novalidate></form><div id="bok" aria-live="polite"></div></div></div>${cancBtn}</div></section>`:'';
   const horTabla=`<table class="hor" style="margin-top:14px"><tbody>${grupos.map(g=>`<tr class="${g.d.includes(w)?'hoy':''}"><td style="text-transform:capitalize">${nomD(g.d)}</td><td>${esc(g.k)}</td></tr>`).join('')}</tbody></table>
     ${db.cerrados.filter(f=>f>=hoy()).length?`<p class="note">Cerrado: ${db.cerrados.filter(f=>f>=hoy()).sort().map(largo).join(', ')}.</p>`:''}`;
   const btnMapa=`<a class="btn g" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a>`;
@@ -531,100 +578,61 @@ function pintarWeb(){
     <div class="row"><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>${btnMapa}</div></div>
     <div class="note" style="align-self:end;opacity:.8">Esta es una web de demostración de <strong>códigoweb.com</strong>. ${esc(C.nombre)} es un negocio inventado y las fotos son de Unsplash.</div></div></section>`;
   const footer=`<footer class="band"><div class="in row" style="justify-content:space-between"><span>${esc(C.nombre)} · Web hecha por códigoweb.com</span><a href="#" id="fAdm">Acceso administración</a></div></footer>`;
+  const carta=cls=>`<div id="cartaBox" data-cls="${cls}">${cartaWeb(db,cls)}</div>`;
+  const ops=(tit,q='«',q2='»')=>verO?`<div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>${q}${esc(t)}${q2}</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`:'';
+  const listaPorque=porque.length?`<ul style="margin:0;padding-left:18px">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+  const horYPorque=(tit,cardH)=>porque.length?`<section class="band" id="horario"${tit}><div class="in two"><div><h2>Horario</h2>${horTabla}</div><div class="card"><h3>${cardH}</h3>${listaPorque}</div></div></section>`:`<section class="band" id="horario"${tit}><div class="in" style="max-width:720px"><h2>Horario</h2>${horTabla}</div></section>`;
   let h='';
 
-  if(est==='claro'){ /* Luminoso: portada con foto de fondo, servicios en tarjetas, galería en cuadrícula, opiniones en carrusel */
-    h=`${nav}<header class="hero hx">${foto(F.hero,1600,F.alt[0],'bg')}<div class="in"><div class="hcard">${pill}<h1 style="margin:14px 0 10px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:18px">${ctaPrin}${ctaTel}</div></div></div></header>
-    <section class="band ventajas"><div class="in"><ul>${porque.map((t,i)=>`<li><b>${['✓','★','♥'][i]}</b>${esc(t)}</li>`).join('')}</ul></div></section>
+  if(est==='claro'){
+    h=`${nav}<header class="hero hx">${foto(F.hero.src,1600,F.hero.alt,'bg')}<div class="in"><div class="hcard">${pill}<h1 style="margin:14px 0 10px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:18px">${ctaPrin}${ctaTel}</div></div></div></header>
+    ${porque.length?`<section class="band ventajas"><div class="in"><ul>${porque.map((t,i)=>`<li><b>${['✓','★','♥'][i]||'✓'}</b>${esc(t)}</li>`).join('')}</ul></div></section>`:''}
     ${vale}
-    <section class="band" id="servicios"><div class="in"><h2>${N.tituloServ}</h2><div class="sgrid">${servVis.map(s=>`<article class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(s.n)}</h3><em>${precio(s)}</em></div><p class="note" style="margin:6px 0 0">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p></article>`).join('')}</div></div></section>
+    <section class="band" id="servicios"><div class="in"><h2>${esc(tServ)}</h2>${rest?carta('menu'):`<div class="sgrid">${servVis.map(s=>`<article class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(s.n)}</h3><em>${precio(s)}</em></div><p class="note" style="margin:6px 0 0">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p></article>`).join('')}</div>`}</div></section>
     ${reserva}
-    <section class="band" id="galeria"><div class="in"><h2>Así somos</h2><div class="ggrid">${F.g.map((id,i)=>foto(id,800,F.alt[i+1])).join('')}</div></div></section>
-    <section class="band"><div class="in"><h2>Lo que dicen nuestros clientes</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>«${esc(t)}»</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
+    ${verG?`<section class="band" id="galeria"><div class="in"><h2>Así somos</h2><div class="ggrid">${G.map(g=>foto(g.src,800,g.alt)).join('')}</div></div></section>`:''}
+    ${verO?`<section class="band"><div class="in"><h2>Lo que dicen nuestros clientes</h2>${ops()}</div></section>`:''}
     <section class="band" id="horario"><div class="in two"><div class="card"><h2>Horario</h2>${horTabla}</div><div class="card"><h2>Dónde estamos</h2><p style="margin:14px 0">${esc(C.direccion)}</p>${btnMapa}</div></div></section>
     ${contacto}${footer}`;
-  } else if(est==='elegante'){ /* Elegante: portada centrada, foto panorámica, carta a dos columnas, cita destacada, mosaico */
+  } else if(est==='elegante'){
     h=`${nav}<header class="band hero"><div class="in"><p class="kicker">${esc(N.etiqueta)} · Villanueva</p>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div></header>
-    ${foto(F.hero,1800,F.alt[0],'banner')}
+    ${foto(F.hero.src,1800,F.hero.alt,'banner')}
     ${vale}
-    <section class="band" id="servicios"><div class="in"><p class="kicker">${S.neg==='restaurante'?'La carta':'Lo que hacemos'}</p><h2>${N.tituloServ}</h2><ul class="menu carta">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><i></i><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul></div></section>
-    <section class="band cita"><div class="in"><blockquote>«${esc(O[0][1])}»</blockquote><p>— ${esc(O[0][0])} ${ESTRELLAS}</p></div></section>
-    <section class="band" id="galeria"><div class="in"><p class="kicker">Galería</p><h2>Nuestro espacio</h2><div class="mosaico">${F.g.map((id,i)=>foto(id,i?700:1100,F.alt[i+1])).join('')}</div></div></section>
+    <section class="band" id="servicios"><div class="in"><p class="kicker">${rest?'La carta':'Lo que hacemos'}</p><h2>${esc(tServ)}</h2>${rest?carta('menu carta'):`<ul class="menu carta">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><i></i><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul>`}</div></section>
+    ${verO?`<section class="band cita"><div class="in"><blockquote>«${esc(O[0][1])}»</blockquote><p>— ${esc(O[0][0])} ${ESTRELLAS}</p></div></section>`:''}
+    ${verG?`<section class="band" id="galeria"><div class="in"><p class="kicker">Galería</p><h2>Nuestro espacio</h2><div class="mosaico">${G.map((g,i)=>foto(g.src,i?700:1100,g.alt)).join('')}</div></div></section>`:''}
     ${reserva}
-    <section class="band" id="horario"><div class="in" style="max-width:640px;text-align:center"><p class="kicker">Te esperamos</p><h2>Horario</h2>${horTabla}<ul class="porque">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></section>
+    <section class="band" id="horario"><div class="in" style="max-width:640px;text-align:center"><p class="kicker">Te esperamos</p><h2>Horario</h2>${horTabla}${porque.length?`<ul class="porque">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></section>
     ${contacto}${footer}`;
-  } else if(est==='atrevido'){ /* Atrevido: titular gigante, foto inclinada, cinta de servicios, bloques numerados, polaroids */
-    const cinta=servVis.map(s=>esc(s.n)).join(' ✦ ');
-    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero,900,F.alt[0],'tilt')}</div></header>
-    <div class="cinta" aria-hidden="true"><div><span>${cinta} ✦ </span><span>${cinta} ✦ </span></div></div>
+  } else if(est==='atrevido'){
+    const cinta=(rest?C.carta.platos.filter(p=>p.on&&p.n).slice(0,8).map(p=>p.n):servVis.map(s=>s.n)).map(esc).join(' ✦ ');
+    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero.src,900,F.hero.alt,'tilt')}</div></header>
+    ${cinta?`<div class="cinta" aria-hidden="true"><div><span>${cinta} ✦ </span><span>${cinta} ✦ </span></div></div>`:''}
     ${vale}
-    <section class="band" id="servicios"><div class="in"><h2>${N.tituloServ}</h2><div class="bloques">${servVis.map((s,i)=>`<article class="card"><b class="num">${pad(i+1)}</b><h3>${esc(s.n)}</h3><p class="note">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p><em>${precio(s)}</em></article>`).join('')}</div></div></section>
+    <section class="band" id="servicios"><div class="in"><h2>${esc(tServ)}</h2>${rest?carta('menu'):`<div class="bloques">${servVis.map((s,i)=>`<article class="card"><b class="num">${pad(i+1)}</b><h3>${esc(s.n)}</h3><p class="note">${esc(s.t)}${durac(s)?' · '+durac(s):''}</p><em>${precio(s)}</em></article>`).join('')}</div>`}</div></section>
     ${reserva}
-    <section class="band" id="galeria"><div class="in"><h2>Fotos</h2><div class="car polas">${F.g.map((id,i)=>`<figure>${foto(id,700,F.alt[i+1])}<figcaption>${esc(F.alt[i+1])}</figcaption></figure>`).join('')}</div></div></section>
-    <section class="band opis"><div class="in"><h2>Opiniones</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>${esc(t)}</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
-    <section class="band" id="horario"><div class="in two"><div><h2>Horario</h2>${horTabla}</div><div class="card"><h3>¿Por qué nosotros?</h3><ul style="margin:0;padding-left:18px">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>
+    ${verG?`<section class="band" id="galeria"><div class="in"><h2>Fotos</h2><div class="car polas">${G.map(g=>`<figure>${foto(g.src,700,g.alt)}<figcaption>${esc(g.alt)}</figcaption></figure>`).join('')}</div></div></section>`:''}
+    ${verO?`<section class="band opis"><div class="in"><h2>Opiniones</h2>${ops('', '', '')}</div></section>`:''}
+    ${horYPorque('','¿Por qué nosotros?')}
     ${contacto}${footer}`;
-  } else { /* Moderno: portada dividida con foto, lista de servicios, carrusel de fotos, opiniones en tarjetas */
-    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero,900,F.alt[0],'art')}</div></header>
+  } else {
+    h=`${nav}<header class="band hero"><div class="in"><div>${pill}<h1 style="margin:16px 0 12px">${esc(C.nombre)}</h1><p>${esc(C.lema)}</p><div class="row" style="margin-top:22px">${ctaPrin}${ctaTel}</div></div>${foto(F.hero.src,900,F.hero.alt,'art')}</div></header>
     ${vale}${reserva}
-    <section class="band" id="servicios" style="${pro?'padding-top:0':''}"><div class="in"><h2>${N.tituloServ}</h2>
-      <ul class="menu">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul></div></section>
-    <section class="band" id="galeria" style="padding-top:0"><div class="in"><h2>Fotos</h2><div class="car tira">${F.g.map((id,i)=>foto(id,800,F.alt[i+1])).join('')}</div></div></section>
-    <section class="band" id="horario" style="padding-top:0"><div class="in two"><div><h2>Horario</h2>${horTabla}</div>
-      <div class="card"><h3>¿Por qué elegirnos?</h3><ul style="margin:0;padding-left:18px">${porque.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>
-    <section class="band" style="padding-top:0"><div class="in"><h2>Opiniones</h2><div class="car opcar">${O.map(([n,t])=>`<figure class="card">${ESTRELLAS}<blockquote>«${esc(t)}»</blockquote><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>
+    <section class="band" id="servicios" style="${pro?'padding-top:0':''}"><div class="in"><h2>${esc(tServ)}</h2>
+      ${rest?carta('menu'):`<ul class="menu">${servVis.map(s=>`<li><strong>${esc(s.n)}</strong><em>${precio(s)}</em><span>${esc(s.t)}${durac(s)?' · '+durac(s):''}</span></li>`).join('')}</ul>`}</div></section>
+    ${verG?`<section class="band" id="galeria" style="padding-top:0"><div class="in"><h2>Fotos</h2><div class="car tira">${G.map(g=>foto(g.src,800,g.alt)).join('')}</div></div></section>`:''}
+    ${horYPorque(' style="padding-top:0"','¿Por qué elegirnos?')}
+    ${verO?`<section class="band" style="padding-top:0"><div class="in"><h2>Opiniones</h2>${ops()}</div></section>`:''}
     ${contacto}${footer}`;
   }
   $('#site').innerHTML=estilos+h;
   $('#fAdm').onclick=e=>{e.preventDefault();login()};
   $('#site').querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.estilo=b.dataset.est;try{history.replaceState(null,'',enlace(S.neg,S.plan))}catch(e){}pintarWeb();scrollTo(0,0);toast('Estilo «'+ESTILOS[S.estilo].n+'»: '+ESTILOS[S.estilo].d.toLowerCase())});
-  if(pro)pintarReserva();
+  if(rest)enlazarCarta(db);
+  const bx=$('#bX2');if(bx)bx.onclick=()=>cancelarWeb(db);const sg=$('#bSg');if(sg)sg.onclick=()=>seguimiento(db);
+  if(pro)(rest?pintarReservaRest:pintarReserva)();
 }
 
-function pintarReserva(){
-  const db=getDB(),N=NEGOCIOS[S.neg],serv=db.cfg.servicios.filter(s=>s.r);
-  if(!serv.length){$('#bk').innerHTML='<p class="note">Ahora mismo no hay servicios reservables.</p>';$('#bform').innerHTML='';return}
-  if(!B.s||!serv.some(s=>s.id===B.s))B.s=serv[0].id;
-  const s=serv.find(x=>x.id===B.s);
-  if(!B.f||!huecos(db,B.f,s.d).length){B.f=null;for(let i=0;i<21;i++){const f=addD(hoy(),i);if(huecos(db,f,s.d).length){B.f=f;break}}}
-  if(B.t!=null&&(!B.f||!huecos(db,B.f,s.d).includes(B.t)))B.t=null;
-  let dias='';for(let i=0;i<21;i++){const f=addD(hoy(),i),d=parse(f),n=huecos(db,f,s.d).length,cl=!rangos(db,f).length;
-    dias+=`<button type="button" class="chip${cl||!n?' x':''}" data-f="${f}" aria-pressed="${B.f===f}" ${!n?'disabled':''}><small>${i===0?'hoy':DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${cl?'cerrado':n?n+' libres':'completo'}</small></button>`}
-  const h=B.f?huecos(db,B.f,s.d):[];
-  const g=[['Mañana',h.filter(t=>t<840)],['Tarde',h.filter(t=>t>=840&&t<1200)],['Noche',h.filter(t=>t>=1200)]].filter(x=>x[1].length);
-  $('#bk').innerHTML=`<div class="step">1 · ${S.neg==='restaurante'?'Elige turno':'Elige servicio'}</div><div class="chips">${serv.map(x=>`<button type="button" class="chip" data-s="${x.id}" aria-pressed="${x.id===B.s}">${esc(x.n)}<small>${S.neg==='restaurante'?x.t:x.d+' min · '+precioTxt(x)}</small></button>`).join('')}</div>
-   <div class="step">2 · Elige día</div><div class="days">${dias}</div>
-   ${tiene(S.plan,'completo')&&db.auto.espera?'<p style="margin:10px 0 0"><button type="button" class="btn g s" id="bW">¿No hay hueco cuando quieres? Apúntate a la lista de espera</button></p>':''}
-   <div class="step">3 · Elige hora${B.f?' · '+largo(B.f):''}</div>${g.length?g.map(([n,l])=>`<p class="note" style="margin:6px 0">${n}</p><div class="slots">${l.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${B.t===t}">${hm(t)}</button>`).join('')}</div>`).join(''):'<p class="note">No quedan huecos ese día.</p>'}`;
-  const ok=B.f&&B.t!=null;
-  $('#bform').innerHTML=`<h3>${ok?hm(B.t)+' · '+largo(B.f):'Tu reserva'}</h3><p class="note" style="margin:0">${ok?esc(s.n)+(S.neg==='restaurante'?'':', '+s.d+' min'):'Elige día y hora.'}</p>
-   <label for="bN">Nombre</label><input id="bN" maxlength="60" autocomplete="name" required>
-   <label for="bT">Teléfono</label><input id="bT" type="tel" maxlength="20" placeholder="600 000 000" required>
-   <label for="bE">Email ${tiene(S.plan,'completo')?'(te llega la confirmación y el recordatorio)':'(opcional)'}</label><input id="bE" type="email" maxlength="80" placeholder="tu@email.com" autocomplete="email">
-   <label for="bC">Código de descuento</label><div class="row" style="flex-wrap:nowrap"><input id="bC" maxlength="20" placeholder="Si tienes uno" autocomplete="off" style="text-transform:uppercase"><button class="btn g s" type="button" id="bCa">Aplicar</button></div>
-   <p class="note" id="bCm" style="margin:6px 0 0">${ok&&s.p?'Precio: <strong>'+precioTxt(s)+'</strong>':''}</p>
-   ${N.extra?`<label for="bX">${N.extra.n}</label>${N.extra.num?`<select id="bX">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${n===2?' selected':''}>${n}</option>`).join('')}</select>`:`<input id="bX" maxlength="12" placeholder="${N.extra.ph}">`}`:''}
-   <button class="btn" type="submit" style="margin-top:14px;width:100%" ${ok?'':'disabled'}>Confirmar reserva</button><p class="note" id="bErr" style="color:var(--bad)"></p>`;
-  $('#bk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bW'){listaEspera(db,s);return}if(b.dataset.s){B.s=b.dataset.s;B.t=null}else if(b.dataset.f){B.f=b.dataset.f;B.t=null}else if(b.dataset.t){B.t=+b.dataset.t}pintarReserva();if(b.dataset.t&&innerWidth<860)$('#bform').scrollIntoView({block:'start'})};
-  $('#bCa').onclick=()=>{const[k,m]=codigoOK(db,$('#bC').value);$('#bC').value=$('#bC').value.trim().toUpperCase();
-    $('#bCm').innerHTML=k?'✅ Código <strong>'+esc(k.c)+'</strong> aplicado: '+descTxt(k)+' de descuento'+(ok&&s.p?'. Precio: <s>'+euros(s.p)+'</s> <strong>'+euros(conDesc(s.p,k))+'</strong>':''):'<span style="color:var(--bad)">'+esc(m||'Escribe un código.')+'</span>'};
-  $('#bform').onsubmit=e=>{e.preventDefault();const nom=$('#bN').value.trim(),tel=$('#bT').value.trim(),x=$('#bX')?$('#bX').value.trim():'',em=$('#bE')?$('#bE').value.trim():'';
-    const[kc,km]=codigoOK(db,$('#bC')?$('#bC').value:'');if($('#bC')&&$('#bC').value.trim()&&!kc){$('#bErr').textContent=km;return}
-    if(em&&!/\S+@\S+\.\S+/.test(em)){$('#bErr').textContent='Revisa el email.';return}
-    if(!nom){$('#bErr').textContent='Escribe tu nombre.';return}if(tel.replace(/\D/g,'').length<9){$('#bErr').textContent='Escribe un teléfono de 9 cifras.';return}
-    if(!huecos(db,B.f,s.d).includes(B.t)){$('#bErr').textContent='Ese hueco se acaba de ocupar. Elige otro.';B.t=null;pintarReserva();return}
-    const full=tiene(S.plan,'completo'),A=db.auto;
-    const c={id:nid(),f:B.f,t:B.t,d:s.d,serv:s.n,p:kc?conDesc(s.p,kc):s.p,nombre:nom,tel,email:em,extra:x,estado:'pendiente',origen:'web'};
-    if(kc){kc.usos++;c.desc=kc.c;c.pOrig=s.p}
-    if(full){c.emp=db.equipo.length?db.equipo[Math.floor(Math.random()*db.equipo.length)].n:'';if(A.senal)c.senal='pendiente'}
-    db.citas.push(c);upCliente(db,nom,tel,null);
-    const conf=full&&A.confirm&&em?mail(db,em,'Reserva confirmada: '+largo(c.f)+' a las '+hm(c.t),'Hola '+nom.split(' ')[0]+', tu reserva en '+db.cfg.nombre+' queda confirmada: '+largo(c.f)+' a las '+hm(c.t)+'.'+(A.rec24?' Te recordaremos la cita el día antes.':'')+(c.senal?' Para confirmarla, envía una señal de '+euros(+A.senalImp)+' por Bizum al '+A.bizum+'.':''),'Confirmación',true):false;
-    $('#bok').innerHTML=`<div class="ticket"><strong>Reserva ${c.senal?'apartada':'confirmada'}</strong><div class="big">${hm(c.t)}</div><div>${largo(c.f)} · ${esc(c.serv)}${S.neg==='restaurante'?' · '+esc(x)+' personas':''}${c.desc&&c.pOrig?' · '+euros(c.p)+' con el código '+esc(c.desc):''}</div></div>
-     ${c.senal?`<div class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Falta la señal</b>Envía <strong>${euros(+A.senalImp)}</strong> por Bizum al <strong>${esc(A.bizum)}</strong> con tu nombre. El negocio la marca como recibida y tu cita queda confirmada. Se descuenta del precio final.</div>`:''}
-     ${conf?`<div class="msg"><b>Email a ${esc(em)} · simulado</b>Hola ${esc(nom.split(' ')[0])}, tu reserva en ${esc(db.cfg.nombre)} queda confirmada: ${largo(c.f)} a las ${hm(c.t)}.${A.rec24?' Te recordaremos la cita el día antes.':''}</div>`:full&&!em?'<p class="note">Sin email no te llegan la confirmación ni el recordatorio.</p>':''}
-     <p class="note">Abre el <strong>panel de administración</strong> (usuario ${esc(U())}, contraseña ${esc(K())}) para ver cómo le llega esta reserva al negocio.</p>`;
-    B.t=null;pintarReserva();$('#bok').scrollIntoView({block:'nearest'})};
-}
 
 function listaEspera(db,s){
   let op='';for(let i=0;i<21;i++){const f=addD(hoy(),i);if(rangos(db,f).length)op+=`<option value="${f}">${largo(f)}</option>`}
@@ -633,6 +641,626 @@ function listaEspera(db,s){
    <p class="note" id="wErr" style="color:var(--bad);min-height:1em"></p><div class="row"><button class="btn" type="submit">Apuntarme</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`);
   m.querySelector('#wf').onsubmit=e=>{e.preventDefault();const n=$('#wN2').value.trim(),em=$('#wE2').value.trim();if(!n||!/\S+@\S+\.\S+/.test(em)){$('#wErr').textContent='Escribe tu nombre y un email válido.';return}
     db.espera.push({id:nid(),nombre:n,email:em,f:$('#wF2').value,serv:s.n,avisada:false});cerrarModal();toast('Apuntado a la lista de espera. Míralo en el panel → Lista de espera')};
+}
+
+/* ===================== RESTAURANTE: CARTA, MESAS Y RESERVAS =====================
+   Carta: categorías y platos con precio, alérgenos (los 14 obligatorios), etiquetas,
+   visible/oculto, «agotado hoy» y raciones disponibles.
+   Mesas: cada mesa con su zona y su mínimo/máximo de personas, más las combinaciones
+   de mesas que se pueden juntar. La web asigna sola la mesa más ajustada y nunca
+   da una mesa que ya está ocupada a esa hora (ni a la web ni desde el panel). */
+const ALERG=[['gluten','Gluten'],['crustaceos','Crustáceos'],['huevo','Huevo'],['pescado','Pescado'],['cacahuetes','Cacahuetes'],['soja','Soja'],['lacteos','Lácteos'],['frutos','Frutos de cáscara'],['apio','Apio'],['mostaza','Mostaza'],['sesamo','Sésamo'],['sulfitos','Sulfitos'],['altramuces','Altramuces'],['moluscos','Moluscos']];
+const ALG=Object.fromEntries(ALERG);
+const ETIQ=[['rec','⭐ Recomendado'],['veg','🌱 Vegetariano'],['vegano','🌿 Vegano'],['pic','🌶️ Picante'],['nuevo','✨ Nuevo']];
+const ETQ=Object.fromEntries(ETIQ);
+const esRest=()=>S.neg==='restaurante';
+const PREFIJOS=[['34','🇪🇸 +34'],['44','🇬🇧 +44'],['31','🇳🇱 +31'],['32','🇧🇪 +32'],['33','🇫🇷 +33'],['49','🇩🇪 +49'],['46','🇸🇪 +46'],['47','🇳🇴 +47'],['45','🇩🇰 +45'],['358','🇫🇮 +358'],['353','🇮🇪 +353'],['39','🇮🇹 +39'],['351','🇵🇹 +351'],['41','🇨🇭 +41'],['1','🇺🇸 +1']];
+
+function cartaInicial(){
+  const cats=['Para picar','Arroces','Carnes y pescados','Postres','Bebidas'].map(n=>({id:nid(),n,on:true}));
+  const P=(ci,n,t,p,alg,tags=[],stock=null)=>({id:nid(),cat:cats[ci].id,n,t,p,alg,tags,on:true,agotado:false,stock});
+  return{cats,platos:[
+    P(0,'Croquetas caseras','De jamón ibérico o de bacalao, 6 unidades',9,['gluten','huevo','lacteos','pescado'],['rec']),
+    P(0,'Ensalada de tomate de la huerta','Con ventresca, cebolla tierna y aceite de oliva virgen extra',11,['pescado']),
+    P(0,'Patatas bravas','Con nuestra salsa brava y alioli',6.5,['huevo'],['veg','pic']),
+    P(0,'Pulpo a la brasa','Sobre parmentier de patata y pimentón de la Vera',18,['moluscos','lacteos'],['nuevo']),
+    P(1,'Arroz del señoret','Todo pelado. Mínimo 2 personas, precio por persona',16,['crustaceos','pescado','moluscos'],['rec']),
+    P(1,'Arroz negro','Con sepia y alioli. Mínimo 2 personas, precio por persona',15,['moluscos','huevo','pescado']),
+    P(1,'Arroz de verduras de temporada','Mínimo 2 personas, precio por persona',14,[],['veg','vegano']),
+    P(2,'Pescado del día a la brasa','Según lonja, con verduras salteadas',19,['pescado'],[],6),
+    P(2,'Entrecot de vaca madurada','300 g, con patatas y pimientos de padrón',24,[]),
+    P(2,'Secreto ibérico','Con puré de boniato',17,['lacteos']),
+    P(3,'Tarta de queso','Horneada al momento, con frutos rojos',6,['lacteos','huevo','gluten'],['rec']),
+    P(3,'Coulant de chocolate','Con helado de vainilla',6.5,['lacteos','huevo','gluten','frutos']),
+    P(3,'Fruta de temporada','',4,[],['vegano']),
+    P(4,'Agua mineral','50 cl',2,[]),
+    P(4,'Copa de vino de la casa','Tinto, blanco o rosado D.O. Alicante',3.5,['sulfitos']),
+    P(4,'Caña','Cerveza de barril',2.5,['gluten'])
+  ]};
+}
+/* Ejemplo de Javier: 10 mesas de 2 y solo 2 de ellas se pueden juntar para 4 personas */
+function mesasIniciales(){
+  const m=[];for(let i=1;i<=10;i++)m.push({id:nid(),n:'Mesa '+i,zona:i<=6?'Sala':'Terraza',min:1,max:2,on:true});
+  return{mesas:m,combos:[{id:nid(),mesas:[m[0].id,m[1].id],min:3,max:4,on:true}]};
+}
+const RES0={durMed:90,durNoche:120,ultima:45,paso:15,maxOnline:8,antel:60,dias:30,cortesia:15,zonas:true,grupos:'¿Sois más? Llámanos y os preparamos la mesa.'};
+function stockInicial(neg){
+  const L={restaurante:[['Aceite de oliva virgen extra','Despensa',18,'litros',10],['Arroz bomba','Despensa',6,'kg',8],['Vino tinto de la casa','Bebidas',24,'botellas',12],['Cerveza (barril 30 l)','Bebidas',2,'barriles',2],['Agua mineral 50 cl','Bebidas',60,'botellas',48],['Servilletas','Sala',400,'uds',300]],
+    taller:[['Aceite 5W30','Lubricantes',40,'litros',20],['Filtros de aceite','Recambios',12,'uds',6],['Pastillas de freno (juego)','Recambios',3,'juegos',4],['Líquido de frenos','Lubricantes',5,'litros',3],['Gas A/C R134a','Climatización',2,'botellas',1]],
+    peluqueria:[['Tinte castaño 5.0','Color',6,'uds',4],['Oxidante 20 vol','Color',3,'litros',2],['Champú profesional','Lavado',2,'litros',3],['Mascarilla hidratante','Tratamiento',5,'uds',3],['Aceite para barba (venta)','Venta',8,'uds',4]]};
+  return(L[neg]||[]).map(([n,cat,cant,uni,min])=>({id:nid(),n,cat,cant,uni,min}));
+}
+
+/* ---------- Motor de mesas ---------- */
+const rDur=(db,t)=>t<17*60?db.cfg.res.durMed:db.cfg.res.durNoche;
+const rViva=c=>c.estado==='pendiente'||c.estado==='atendida';
+function rSlots(db,f){const R=db.cfg.res,r=[];for(const[a,b]of rangos(db,f)){const fin=b-R.ultima;for(let t=a;t<=fin;t+=R.paso)r.push(t)}return r}
+function rOcupadas(db,f,t,d,excl){const s=new Set();for(const c of db.citas)if(c.f===f&&c.mesas&&rViva(c)&&c.id!==excl&&t<c.t+c.d&&t+d>c.t)c.mesas.forEach(m=>s.add(m));return s}
+/* Opciones de mesa para p personas. staff=true (panel): permite sentar a menos personas que el mínimo */
+function rOpciones(db,f,t,p,zona,excl,staff){
+  const d=rDur(db,t),oc=rOcupadas(db,f,t,d,excl),M=db.cfg.mesas,by=id=>M.find(m=>m.id===id);
+  const libre=m=>m&&m.on&&!oc.has(m.id)&&(!zona||m.zona===zona),cabe=x=>p<=x.max&&(staff||p>=x.min),L=[];
+  M.forEach(m=>{if(libre(m)&&cabe(m))L.push({mesas:[m.id],cap:m.max,combo:false})});
+  db.cfg.combos.forEach(c=>{if(c.on&&c.mesas.length>1&&c.mesas.every(id=>libre(by(id)))&&cabe(c))L.push({mesas:c.mesas.slice(),cap:c.max,combo:true})});
+  return L.sort((a,b)=>(a.cap-b.cap)||(a.combo-b.combo)||(a.mesas.length-b.mesas.length));
+}
+const rAsignar=(db,f,t,p,zona,excl,staff)=>rOpciones(db,f,t,p,zona,excl,staff)[0]||null;
+function rHuecos(db,f,p,zona){const R=db.cfg.res,h=hoy();if(f<h||f>addD(h,R.dias))return[];
+  const k=Math.round((parse(f)-parse(h))/864e5),lim=ahoraMin()+R.antel-k*1440;
+  return rSlots(db,f).filter(t=>t>=lim&&rAsignar(db,f,t,p,zona))}
+function rMaxP(db){const on=id=>{const x=db.cfg.mesas.find(y=>y.id===id);return x&&x.on};let m=0;
+  db.cfg.mesas.forEach(x=>{if(x.on)m=Math.max(m,x.max)});db.cfg.combos.forEach(c=>{if(c.on&&c.mesas.length>1&&c.mesas.every(on))m=Math.max(m,c.max)});return m}
+const rZonas=db=>[...new Set(db.cfg.mesas.filter(m=>m.on).map(m=>m.zona.trim()).filter(Boolean))];
+const mesaN=(db,ids)=>(ids||[]).map(id=>(db.cfg.mesas.find(m=>m.id===id)||{n:'(mesa borrada)'}).n).join(' + ');
+const mesaZ=(db,ids)=>{const m=db.cfg.mesas.find(x=>x.id===(ids||[])[0]);return m?m.zona:''};
+const persDe=c=>c.pers||+c.extra||0;
+const telK=t=>String(t||'').replace(/\D/g,'').slice(-9);
+
+function sembrarRest(db,R){const h=hoy();
+  for(let i=-7;i<=4;i++){const f=addD(h,i),sl=rSlots(db,f);if(!sl.length)continue;
+    const n=i<0?6+Math.floor(R()*5):i===0?7:2+Math.floor(R()*4);
+    for(let k=0;k<n;k++){const t=sl[Math.floor(R()*sl.length)],r=R(),p=r<.12?1:r<.72?2:r<.88?3:4,o=rAsignar(db,f,t,p,null);if(!o)continue;
+      const nom=NOMBRES[Math.floor(R()*NOMBRES.length)],tel='6'+String(10000000+Math.floor(R()*89999999)),pasada=i<0||(i===0&&t+30<ahoraMin());
+      db.citas.push({id:nid(),f,t,d:rDur(db,t),serv:t<1020?'Comida':'Cena',p:0,nombre:nom,tel,email:nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'.')+'@ejemplo.com',
+        extra:String(p),pers:p,mesas:o.mesas,alerg:R()<.15?['Celiaquía','Sin lactosa','Frutos secos'][Math.floor(R()*3)]:'',nec:R()<.1?['Trona']:[],notas:'',estado:pasada?(R()<.08?'noshow':'atendida'):'pendiente',origen:R()<.7?'web':'teléfono'});
+      const u=db.citas[db.citas.length-1];if(R()<.07){u.estado='cancelada';u.cancPor=R()<.7?'cliente':'negocio';u.cancF=f;u.motivo=['No podemos ir','Cambio de planes','Enfermedad',''][Math.floor(R()*4)]}
+      upCliente(db,nom,tel,pasada?f:null)}}
+}
+
+/* ---------- Carta en la web ---------- */
+const agot=p=>p.agotado||p.stock===0;
+function cartaWeb(db,cls){
+  const C=db.cfg.carta,F=S.filtroAlg||[],leader=/carta/.test(cls)?'<i></i>':'';
+  const cats=C.cats.filter(c=>c.on).map(c=>({c,pl:C.platos.filter(p=>p.cat===c.id&&p.on&&p.n)})).filter(x=>x.pl.length);
+  if(!cats.length)return'<p class="note">Estamos actualizando la carta. Pregúntanos por teléfono.</p>';
+  const usados=ALERG.filter(([k])=>C.platos.some(p=>p.on&&p.alg.includes(k)));
+  return `<div class="cnav" role="navigation" aria-label="Categorías de la carta">${cats.map(x=>`<button type="button" class="chip" data-go="cat-${x.c.id}">${esc(x.c.n)}</button>`).join('')}</div>
+   ${usados.length?`<details class="algf"${F.length?' open':''}><summary>⚠️ Filtrar por alérgenos${F.length?' · '+F.length+' marcado'+(F.length>1?'s':''):''}</summary><p class="note" style="margin:4px 0 8px">Marca lo que no puedes tomar y ocultamos los platos que lo llevan.</p><div class="chips">${usados.map(([k,n])=>`<button type="button" class="chip" data-alg="${k}" aria-pressed="${F.includes(k)}">${n}</button>`).join('')}</div></details>`:''}
+   ${cats.map(x=>{const vis=x.pl.filter(p=>!p.alg.some(a=>F.includes(a))),oc=x.pl.length-vis.length;
+     return`<div class="ccat" id="cat-${x.c.id}"><h3>${esc(x.c.n)}</h3>${vis.length?`<ul class="${cls}">${vis.map(p=>`<li class="${agot(p)?'agot':''}"><strong>${esc(p.n)}${p.tags.map(t=>ETQ[t]?` <span class="ptag">${ETQ[t]}</span>`:'').join('')}</strong>${leader}<em>${agot(p)?'Agotado':euros(+p.p)}</em><span>${esc(p.t)}${!agot(p)&&p.stock!=null&&p.stock<=3?` <span class="tag warn">¡Quedan ${p.stock}!</span>`:''}${p.alg.length?`<span class="alg" aria-label="Alérgenos">${p.alg.map(a=>`<b>${ALG[a]||a}</b>`).join('')}</span>`:''}</span></li>`).join('')}</ul>`:''}${oc?`<p class="note">${oc} plato${oc>1?'s':''} oculto${oc>1?'s':''} por tu filtro de alérgenos.</p>`:''}</div>`}).join('')}
+   <p class="note" style="margin-top:18px">Alérgenos según el Reglamento (UE) 1169/2011. Si tienes alguna alergia o intolerancia, indícalo al reservar o pregunta a nuestro equipo. Precios con IVA incluido.</p>`;
+}
+function enlazarCarta(db){const cb=$('#cartaBox');if(!cb)return;
+  cb.onclick=e=>{const g=e.target.closest('[data-go]');if(g){const t=document.getElementById(g.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+    const b=e.target.closest('[data-alg]');if(!b)return;const F=S.filtroAlg=S.filtroAlg||[],i=F.indexOf(b.dataset.alg);i<0?F.push(b.dataset.alg):F.splice(i,1);cb.innerHTML=cartaWeb(db,cb.dataset.cls)}}
+
+/* ---------- Reserva de mesa en la web ---------- */
+function leerForm(ids){const o={};ids.forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
+function ponerForm(o){for(const id in o){const e=document.getElementById(id);if(e){if(e.type==='checkbox')e.checked=o[id];else e.value=o[id]}}}
+const CAMPOS_R=['bN','bP','bT','bE','bA','bTr','bCr','bAc','bO','bL'];
+function pintarReservaRest(){
+  const db=getDB(),R=db.cfg.res,maxP=Math.min(R.maxOnline,rMaxP(db)),zs=R.zonas?rZonas(db):[],full=tiene(S.plan,'completo');
+  const tel=db.cfg.telefono,telA=`<a href="tel:${esc(tel.replace(/\s/g,''))}">${esc(tel)}</a>`;
+  if(!maxP){$('#bk').innerHTML=`<p class="note">Ahora mismo no aceptamos reservas online. Llámanos al ${telA}.</p>`;$('#bform').innerHTML='';return}
+  const guard=$('#bN')?leerForm(CAMPOS_R):null;
+  if(!B.p||B.p>maxP)B.p=Math.min(2,maxP);
+  if(B.z&&!zs.includes(B.z))B.z='';const zona=zs.length>1&&B.z?B.z:null;
+  const H=f=>rHuecos(db,f,B.p,zona),nd=Math.min(R.dias,60)+1;
+  if(!B.f||!H(B.f).length){B.f=null;for(let i=0;i<nd;i++){const f=addD(hoy(),i);if(H(f).length){B.f=f;break}}}
+  const h=B.f?H(B.f):[];if(B.t!=null&&!h.includes(B.t))B.t=null;
+  let dias='';for(let i=0;i<nd;i++){const f=addD(hoy(),i),d=parse(f),n=H(f).length,cl=!rangos(db,f).length;
+    dias+=`<button type="button" class="chip${cl||!n?' x':''}" data-f="${f}" aria-pressed="${B.f===f}" ${!n?'disabled':''}><small>${i===0?'hoy':i===1?'mañana':DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${cl?'cerrado':n?'libre':'completo'}</small></button>`}
+  const g=[['Comida',h.filter(t=>t<1020)],['Cena',h.filter(t=>t>=1020)]].filter(x=>x[1].length);
+  $('#bk').innerHTML=`<div class="step">1 · ¿Cuántos sois?</div><div class="chips pers">${Array.from({length:maxP},(_,i)=>i+1).map(n=>`<button type="button" class="chip" data-p="${n}" aria-pressed="${B.p===n}" aria-label="${n} persona${n>1?'s':''}">${n}</button>`).join('')}</div>
+   <p class="note" style="margin:6px 0 0">${esc(R.grupos)} ${telA}</p>
+   ${zs.length>1?`<div class="step">2 · ¿Dónde preferís?</div><div class="chips">${[['','Me da igual']].concat(zs.map(z=>[z,z])).map(([v,n])=>`<button type="button" class="chip" data-z="${esc(v)}" aria-pressed="${(B.z||'')===v}">${esc(n)}</button>`).join('')}</div>`:''}
+   <div class="step">${zs.length>1?3:2} · Elige día</div><div class="days">${dias}</div>
+   ${full&&db.auto.espera?'<p style="margin:10px 0 0"><button type="button" class="btn g s" id="bW">¿Está todo lleno? Apúntate a la lista de espera</button></p>':''}
+   <div class="step">${zs.length>1?4:3} · Elige hora${B.f?' · '+largo(B.f):''}</div>${g.length?g.map(([n,l])=>`<p class="note" style="margin:6px 0">${n}</p><div class="slots">${l.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${B.t===t}">${hm(t)}</button>`).join('')}</div>`).join(''):`<p class="note">No quedan mesas para ${B.p} ${B.p>1?'personas':'persona'}${zona?' en '+esc(zona):''} en los próximos días. Prueba con otra zona o llámanos.</p>`}`;
+  const ok=B.f&&B.t!=null;
+  $('#bform').innerHTML=`<h3>${ok?hm(B.t)+' · '+largo(B.f):'Tus datos'}</h3><p class="note" style="margin:0">${ok?`Mesa para ${B.p} ${B.p>1?'personas':'persona'}${zona?' · '+esc(zona):''}`:'Elige primero cuántos sois, el día y la hora.'}</p>
+   <p class="note" style="margin:8px 0 0">Los campos con <i class="req">*</i> son obligatorios.</p>
+   <label for="bN">Nombre y apellidos <i class="req">*</i></label><input id="bN" maxlength="60" autocomplete="name" aria-describedby="eN"><p class="ferr" id="eN"></p>
+   <label for="bT">Teléfono móvil <i class="req">*</i></label><div class="row" style="flex-wrap:nowrap;gap:6px"><select id="bP" aria-label="Prefijo del país" style="flex:0 0 7.2em">${PREFIJOS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><input id="bT" type="tel" inputmode="tel" maxlength="20" placeholder="600 000 000" autocomplete="tel-national" aria-describedby="eT"></div><p class="ferr" id="eT"></p>
+   <label for="bE">Email ${full?'(te llega la confirmación y el recordatorio)':'<span class="note">(opcional)</span>'}</label><input id="bE" type="email" maxlength="80" placeholder="tu@email.com" autocomplete="email" aria-describedby="eE"><p class="ferr" id="eE"></p>
+   <label for="bA">Alergias o intolerancias <span class="note">(opcional)</span></label><input id="bA" maxlength="120" placeholder="Ej.: celiaquía, frutos secos…">
+   <fieldset class="ckg"><legend>¿Necesitáis algo? <span class="note">(opcional)</span></legend><label class="ck"><input type="checkbox" id="bTr"> Trona para bebé</label><label class="ck"><input type="checkbox" id="bCr"> Sitio para carrito</label><label class="ck"><input type="checkbox" id="bAc"> Acceso con silla de ruedas</label></fieldset>
+   <label for="bO">Comentarios <span class="note">(opcional)</span></label><textarea id="bO" rows="2" maxlength="300" placeholder="Celebración, cumpleaños…"></textarea>
+   <label class="ck" style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="bL" aria-describedby="eL" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Acepto que ${esc(db.cfg.nombre)} guarde mis datos solo para gestionar esta reserva. <i class="req">*</i></span></label><p class="ferr" id="eL"></p>
+   <button class="btn" type="submit" style="margin-top:10px;width:100%" ${ok?'':'disabled'}>Confirmar reserva</button><p class="ferr" id="bErr" role="alert"></p>
+   <p class="note" style="margin:8px 0 0">Te guardamos la mesa ${R.cortesia} minutos. Si no podéis venir, avisadnos para dejarla a otros.</p>`;
+  if(guard)ponerForm(guard);
+  $('#bk').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id==='bW'){listaEspera(db,{n:'Mesa para '+B.p});return}
+    if(b.dataset.p){B.p=+b.dataset.p;B.t=null}else if(b.dataset.z!=null){B.z=b.dataset.z;B.t=null}else if(b.dataset.f){B.f=b.dataset.f;B.t=null}else if(b.dataset.t){B.t=+b.dataset.t}
+    pintarReservaRest();if(b.dataset.t&&innerWidth<860)$('#bform').scrollIntoView({block:'start'})};
+  $('#bform').oninput=e=>{const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const m=document.getElementById(t.getAttribute('aria-describedby'));if(m)m.textContent=''}};
+  $('#bform').onsubmit=e=>{e.preventDefault();const v=leerForm(CAMPOS_R),err=[];
+    const marca=(id,eid,m)=>{$('#'+id).setAttribute('aria-invalid','true');$('#'+eid).textContent=m;err.push(id)};
+    ['eN','eT','eE','eL','bErr'].forEach(i=>$('#'+i).textContent='');CAMPOS_R.forEach(i=>{const x=$('#'+i);if(x)x.removeAttribute('aria-invalid')});
+    const nom=v.bN.trim().replace(/\s+/g,' '),dig=v.bT.replace(/\D/g,'');
+    if(nom.length<2)marca('bN','eN','Escribe tu nombre.');
+    if(v.bP==='34'?!/^[6789]\d{8}$/.test(dig):(dig.length<6||dig.length>14))marca('bT','eT',v.bP==='34'?'Escribe un teléfono español de 9 cifras (empieza por 6, 7, 8 o 9).':'Revisa el teléfono: entre 6 y 14 cifras, sin el prefijo.');
+    const em=v.bE.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))marca('bE','eE','Revisa el email (ejemplo: nombre@gmail.com).');
+    if(!v.bL)marca('bL','eL','Necesitamos tu permiso para guardar la reserva.');
+    if(err.length){$('#'+err[0]).focus();return}
+    if(!B.f||B.t==null){$('#bErr').textContent='Elige día y hora.';return}
+    const telC='+'+v.bP+' '+dig;
+    const dup=db.citas.find(c=>c.f===B.f&&rViva(c)&&telK(c.tel)===dig.slice(-9));
+    if(dup){$('#bErr').textContent=`Ya tienes una reserva el ${largo(B.f)} a las ${hm(dup.t)}. Si quieres cambiarla, llámanos al ${tel}.`;return}
+    const o=rAsignar(db,B.f,B.t,B.p,zona);
+    if(!o||!rHuecos(db,B.f,B.p,zona).includes(B.t)){$('#bErr').textContent='Esa hora se acaba de llenar. Elige otra, por favor.';B.t=null;pintarReservaRest();return}
+    const A=db.auto,nec=[v.bTr&&'Trona',v.bCr&&'Carrito',v.bAc&&'Silla de ruedas'].filter(Boolean);
+    const c={id:nid(),f:B.f,t:B.t,d:rDur(db,B.t),serv:B.t<1020?'Comida':'Cena',p:0,nombre:nom,tel:telC,email:em,extra:String(B.p),pers:B.p,mesas:o.mesas,alerg:v.bA.trim(),nec,notas:v.bO.trim(),estado:'pendiente',origen:'web'};
+    if(full){c.emp=db.equipo.length?db.equipo[Math.floor(Math.random()*db.equipo.length)].n:'';if(A.senal)c.senal='pendiente'}
+    db.citas.push(c);upCliente(db,nom,telC,null);
+    const conf=full&&A.confirm&&em?mail(db,em,'Reserva confirmada: '+largo(c.f)+' a las '+hm(c.t),'Hola '+nom.split(' ')[0]+', tu mesa para '+c.pers+' en '+db.cfg.nombre+' queda reservada: '+largo(c.f)+' a las '+hm(c.t)+'.'+(A.rec24?' Te lo recordaremos el día antes.':'')+(c.senal?' Para confirmarla, envía una señal de '+euros(+A.senalImp)+' por Bizum al '+A.bizum+'.':''),'Confirmación',true):false;
+    $('#bok').innerHTML=`<div class="ticket"><strong>Reserva ${c.senal?'apartada':'confirmada'}</strong><div class="big">${hm(c.t)}</div><div>${largo(c.f)} · mesa para ${c.pers} ${c.pers>1?'personas':'persona'}${mesaZ(db,c.mesas)&&rZonas(db).length>1?' · '+esc(mesaZ(db,c.mesas)):''}</div><div style="margin-top:6px;font-size:14px;opacity:.85">A nombre de ${esc(nom)} · ${esc(telC)}</div></div>
+     ${c.senal?`<div class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Falta la señal</b>Envía <strong>${euros(+A.senalImp)}</strong> por Bizum al <strong>${esc(A.bizum)}</strong> con tu nombre. Cuando el restaurante la reciba, tu reserva queda confirmada.</div>`:''}
+     ${conf?`<div class="msg"><b>Email a ${esc(em)} · simulado</b>Hola ${esc(nom.split(' ')[0])}, tu mesa para ${c.pers} en ${esc(db.cfg.nombre)} queda reservada: ${largo(c.f)} a las ${hm(c.t)}.</div>`:full&&!em?'<p class="note">Sin email no te llegan la confirmación ni el recordatorio.</p>':''}
+     <p class="note">Abre el <strong>panel de administración</strong> (usuario ${esc(U())}, contraseña ${esc(K())}) → <strong>Reservas</strong> para ver en qué mesa ha caído.</p>`;
+    B.t=null;pintarReservaRest();['bN','bT','bE','bA','bO'].forEach(i=>$('#'+i).value='');['bTr','bCr','bAc','bL'].forEach(i=>$('#'+i).checked=false);$('#bok').scrollIntoView({block:'nearest'})};
+}
+
+/* ---------- Panel: Reservas del restaurante ---------- */
+function aAgendaRest(db){
+  const f=S.pdia,d=parse(f),lun=addD(f,-((d.getDay()+6)%7)),cl=db.cerrados.includes(f),full=tiene(S.plan,'completo'),vista=S.vista||'lista';
+  const vivas=g=>citasDe(db,g).filter(rViva),pers=L=>L.reduce((s,c)=>s+persDe(c),0);
+  let wk='';for(let i=0;i<7;i++){const g=addD(lun,i),L=vivas(g);wk+=`<button type="button" class="chip" data-d="${g}" aria-pressed="${g===f}" style="text-align:center;flex:1 0 64px"><small>${DIAS[parse(g).getDay()].slice(0,3)}</small><b style="display:block;font-size:20px">${parse(g).getDate()}</b><small>${rangos(db,g).length?L.length+' res. · '+pers(L)+' p.':'cerrado'}</small></button>`}
+  const L=citasDe(db,f),sl=rSlots(db,f);
+  if(S.horaF!==f||!sl.includes(S.hora)){S.horaF=f;const n=ahoraMin();S.hora=f===hoy()?(sl.filter(t=>t<=n).pop()??sl[0]):sl[0]}
+  const vh=vivas(hoy());
+  const estTag=c=>c.estado==='atendida'?'<span class="tag ok">Han venido</span>':c.estado==='noshow'?'<span class="tag bad">No vino</span>':'';
+  const lista=`<ul class="tl">${cl?'<li><time>—</time><span class="note">Día cerrado: la web no acepta reservas.</span></li>':''}${L.length?L.map(c=>`<li class="${c.estado!=='pendiente'?'done':''}"><time>${hm(c.t)}</time><span><strong>${persDe(c)} pers. · ${esc(mesaN(db,c.mesas))}</strong> <span class="note">${esc(mesaZ(db,c.mesas))}</span> ${estTag(c)} ${c.origen==='web'?'<span class="tag">Web</span>':'<span class="tag warn">Teléfono</span>'} ${c.senal==='pendiente'?'<span class="tag warn">Señal pendiente</span>':c.senal==='ok'?'<span class="tag ok">Señal recibida</span>':''} ${full&&c.emp?'<span class="tag">'+esc(c.emp)+'</span>':''}
+      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${c.email?' · '+esc(c.email):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.alerg?`<br><span class="tag bad">⚠️ Alergia: ${esc(c.alerg)}</span>`:''}${(c.nec||[]).map(x=>' <span class="tag warn">'+esc(x)+'</span>').join('')}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}</span>
+     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Cambiar mesa</button><button class="btn ok s" type="button" data-at="${c.id}">Han venido</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin reservas este día.</span></li>':'')}</ul>`;
+  const enMesa=(m,t)=>L.find(c=>rViva(c)&&c.mesas&&c.mesas.includes(m.id)&&c.t<=t&&t<c.t+c.d);
+  const prox=(m,t)=>L.filter(c=>rViva(c)&&c.mesas&&c.mesas.includes(m.id)&&c.t>t).sort((a,b)=>a.t-b.t)[0];
+  const zonas=[...new Set(db.cfg.mesas.map(m=>m.zona||'Sin zona'))];
+  const plano=sl.length?`<div class="slots" style="margin-top:12px" id="hs">${sl.map(t=>`<button type="button" class="chip" data-h="${t}" aria-pressed="${S.hora===t}">${hm(t)}</button>`).join('')}</div>
+    <p class="note">Mesas a las <strong>${hm(S.hora)}</strong>. 🟩 libre · 🟥 ocupada · ⬜ desactivada.</p>
+    ${zonas.map(z=>`<p class="step">${esc(z)}</p><div class="mgrid">${db.cfg.mesas.filter(m=>(m.zona||'Sin zona')===z).map(m=>{const c=enMesa(m,S.hora),pr=!c&&prox(m,S.hora);
+      return`<div class="mesa ${!m.on?'off':c?'oc':''}"><b>${esc(m.n)}</b><small>${m.max} plazas</small>${!m.on?'<small>Desactivada</small>':c?`<small><strong>${esc(c.nombre)}</strong></small><small>${persDe(c)} pers. · ${hm(c.t)}–${hm(c.t+c.d)}</small>`:pr?`<small>Libre · reservada a las ${hm(pr.t)}</small>`:'<small>Libre</small>'}</div>`}).join('')}</div>`).join('')}`:'<p class="note">Este día está cerrado.</p>';
+  const maxS=Math.max(1,rMaxP(db));
+  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Reservas hoy</span><b>${vh.length}</b></div><div class="kpi"><span class="note">Comensales hoy</span><b>${pers(vh)}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div></div>
+   <div class="card" style="margin-top:16px"><div class="row"><button class="btn g s" id="dp" type="button" aria-label="Semana anterior">‹</button><div class="row car" style="flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px" id="wk">${wk}</div><button class="btn g s" id="dn" type="button" aria-label="Semana siguiente">›</button></div>
+   <div class="row" style="margin-top:14px"><h3 style="margin:0;margin-right:auto;text-transform:capitalize">${largo(f)} <span class="note" style="text-transform:none">· ${vivas(f).length} reservas · ${pers(vivas(f))} comensales</span></h3><button class="btn g s" id="dh" type="button">Hoy</button><button class="btn ${cl?'':'r'} s" id="dc" type="button">${cl?'Abrir este día':'Cerrar este día'}</button></div>
+   <div class="seg" role="tablist" style="margin-top:12px"><button type="button" data-v="lista" aria-pressed="${vista==='lista'}">📋 Lista</button><button type="button" data-v="mesas" aria-pressed="${vista==='mesas'}">🪑 Mesas</button></div>
+   <div id="rv">${vista==='mesas'?plano:lista}</div>
+   <details style="margin-top:14px" id="addR"${S.addOpen?' open':''}><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">＋ Añadir reserva por teléfono</summary>
+    <div class="row e"><div style="flex:0 1 7em"><label for="mP">Personas</label><select id="mP">${Array.from({length:maxS},(_,i)=>`<option${i+1===2?' selected':''}>${i+1}</option>`).join('')}</select></div><div style="flex:1 1 100px"><label for="mH">Hora</label><select id="mH"></select></div><div style="flex:2 1 180px"><label for="mM">Mesa</label><select id="mM"></select></div></div>
+    <div class="row e"><div style="flex:1 1 160px"><label for="mN">Nombre *</label><input id="mN" maxlength="60"></div><div style="flex:1 1 140px"><label for="mT">Teléfono</label><input id="mT" type="tel" maxlength="20"></div><div style="flex:2 1 200px"><label for="mO">Alergias / notas</label><input id="mO" maxlength="120"></div><button class="btn" type="button" id="mA">Añadir</button></div>
+    <p class="note">Solo salen las horas y mesas que están libres: no se puede dar una mesa dos veces.</p></details></div>`;
+  const opts=()=>{const p=+$('#mP').value,hs=sl.filter(t=>rAsignar(db,f,t,p,null,null,true)),prev=$('#mH').value;
+    $('#mH').innerHTML=hs.length?hs.map(t=>`<option value="${t}"${String(t)===prev?' selected':''}>${hm(t)}</option>`).join(''):'<option value="">Sin mesas libres</option>';mesasOpt()};
+  const mesasOpt=()=>{const p=+$('#mP').value,t=$('#mH').value;const O=t===''?[]:rOpciones(db,f,+t,p,null,null,true);
+    $('#mM').innerHTML=O.length?`<option value="auto">Automática (${esc(mesaN(db,O[0].mesas))})</option>`+O.map((o,i)=>`<option value="${i}">${esc(mesaN(db,o.mesas))} · ${o.cap} plazas · ${esc(mesaZ(db,o.mesas))}</option>`).join(''):'<option value="">—</option>'};
+  if(sl.length)opts();$('#mP').onchange=opts;$('#mH').onchange=mesasOpt;
+  $('#addR').ontoggle=e=>{S.addOpen=e.target.open};
+  $('#wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.pdia=b.dataset.d;aAgendaRest(db)}};
+  $('#dp').onclick=()=>{S.pdia=addD(f,-7);aAgendaRest(db)};$('#dn').onclick=()=>{S.pdia=addD(f,7);aAgendaRest(db)};$('#dh').onclick=()=>{S.pdia=hoy();aAgendaRest(db)};
+  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas ese día');aAgendaRest(db)};
+  $('#aBody').querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.vista=b.dataset.v;aAgendaRest(db)}};
+  const hs=$('#hs');if(hs)hs.onclick=e=>{const b=e.target.closest('[data-h]');if(b){S.hora=+b.dataset.h;aAgendaRest(db)}};
+  $('#rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.at||b.dataset.ca||b.dataset.se||b.dataset.ns||b.dataset.mv||b.dataset.un;const c=db.citas.find(x=>x.id===id);if(!c)return;const A=db.auto;
+    if(b.dataset.mv)return cambiarMesa(db,c);
+    if(b.dataset.se){c.senal='ok';toast('Señal recibida: reserva confirmada')}
+    else if(b.dataset.at){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f);const r=full&&A.resena&&c.email?mail(db,c.email,'¿Qué tal la comida?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? '+A.resenaUrl,'Reseña'):false;toast('Marcada: han venido'+(r?'. Se le pide una reseña por email (simulado)':''))}
+    else if(b.dataset.ns){c.estado='noshow';toast('Marcada como «no vino»: la mesa queda libre')}
+    else if(b.dataset.un){const oc=rOcupadas(db,c.f,c.t,c.d,c.id);if(c.mesas.some(m=>oc.has(m))){toast('Su mesa ya está dada a otra reserva. Cámbiala de mesa después de deshacer.');c.estado='pendiente';return cambiarMesa(db,c)}c.estado='pendiente';toast('Deshecho')}
+    else{c.estado='cancelada';c.cancPor='negocio';c.cancF=hoy();const w=avisarEspera(db,c);
+      toast(w?'Cancelada. Aviso enviado a '+w.nombre+' (lista de espera)':'Reserva cancelada: la mesa vuelve a estar libre en la web')}
+    aAgendaRest(db)};
+  $('#mA').onclick=()=>{const p=+$('#mP').value,t=$('#mH').value,nom=$('#mN').value.trim(),tel=$('#mT').value.trim(),sel=$('#mM').value;
+    if(t===''){toast('No hay mesas libres para '+p+' personas este día');return}if(!nom){toast('Escribe el nombre');$('#mN').focus();return}
+    const O=rOpciones(db,f,+t,p,null,null,true),o=sel==='auto'?O[0]:O[+sel];if(!o){toast('Esa mesa ya no está libre. Elige otra.');return opts()}
+    if(tel&&db.citas.some(c=>c.f===f&&rViva(c)&&telK(c.tel)===telK(tel))){toast('Ese teléfono ya tiene reserva este día');return}
+    db.citas.push({id:nid(),f,t:+t,d:rDur(db,+t),serv:+t<1020?'Comida':'Cena',p:0,nombre:nom,tel,email:'',extra:String(p),pers:p,mesas:o.mesas,alerg:'',nec:[],notas:$('#mO').value.trim(),estado:'pendiente',origen:'teléfono'});
+    upCliente(db,nom,tel,null);toast('Reserva añadida en '+mesaN(db,o.mesas));aAgendaRest(db)};
+}
+function cambiarMesa(db,c){const O=rOpciones(db,c.f,c.t,persDe(c),null,c.id,true).filter(o=>o.mesas.join()!==c.mesas.join());
+  const m=modal(`<h3>Cambiar de mesa</h3><p class="note" style="margin:0">${esc(c.nombre)} · ${persDe(c)} pers. · ${largo(c.f)} a las ${hm(c.t)}. Ahora: <strong>${esc(mesaN(db,c.mesas))}</strong>.</p>
+   ${O.length?`<form id="cmf"><div style="margin-top:10px">${O.map((o,i)=>`<label class="ck"><input type="radio" name="cm" value="${i}"${i?'':' checked'}> ${esc(mesaN(db,o.mesas))} <span class="note">· ${o.cap} plazas · ${esc(mesaZ(db,o.mesas))}</span></label>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn" type="submit">Cambiar</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`:`<p>No hay otra mesa libre a esa hora para ${persDe(c)} personas.</p><button class="btn g" type="button" data-close>Cerrar</button>`}`);
+  const fm=m.querySelector('#cmf');if(fm)fm.onsubmit=e=>{e.preventDefault();const o=O[+fm.querySelector('input:checked').value];
+    if(!rOpciones(db,c.f,c.t,persDe(c),null,c.id,true).some(x=>x.mesas.join()===o.mesas.join())){toast('Esa mesa se acaba de ocupar');cerrarModal();return}
+    c.mesas=o.mesas;cerrarModal();toast('Cambiada a '+mesaN(db,o.mesas));aAgendaRest(db)};
+}
+
+/* ---------- Panel: Mesas ---------- */
+function aMesas(db){const M=db.cfg.mesas,R=db.cfg.res;
+  const futuras=id=>db.citas.filter(c=>c.mesas&&c.mesas.includes(id)&&c.f>=hoy()&&c.estado==='pendiente').length;
+  const zonas=[...new Set(M.map(m=>m.zona).filter(Boolean))];
+  const kp=()=>{const act=M.filter(m=>m.on);$('#mK').innerHTML=`<div class="kpi"><span class="note">Mesas activas</span><b>${act.length}</b><span class="note">de ${M.length}</span></div><div class="kpi"><span class="note">Plazas</span><b>${act.reduce((s,m)=>s+m.max,0)}</b><span class="note">sentados a la vez</span></div><div class="kpi"><span class="note">Grupo más grande online</span><b>${Math.min(R.maxOnline,rMaxP(db))}</b><span class="note">personas por reserva</span></div>`};
+  const fila=m=>`<div class="mrow" data-id="${m.id}"><input data-f="n" value="${esc(m.n)}" maxlength="20" aria-label="Nombre de la mesa"><input data-f="zona" list="zl" value="${esc(m.zona)}" maxlength="30" aria-label="Zona"><label class="mm"><span class="note">Mín.</span><input data-f="min" type="number" min="1" max="30" value="${m.min}" aria-label="Mínimo de personas"></label><label class="mm"><span class="note">Máx.</span><input data-f="max" type="number" min="1" max="30" value="${m.max}" aria-label="Máximo de personas"></label><label class="ck" style="margin:0"><input type="checkbox" data-f="on" ${m.on?'checked':''}> Activa</label><button class="btn r s" type="button" data-del aria-label="Quitar ${esc(m.n)}">Quitar</button></div>`;
+  const opt=(v,L)=>L.map(([k,n])=>`<option value="${k}"${+k===+v?' selected':''}>${n}</option>`).join('');
+  $('#aBody').innerHTML=`<div class="kpis" id="mK"></div>
+   <div class="card" style="margin-top:16px"><h3>Cómo se reparten las mesas</h3><p class="note" style="margin:0">Cuando alguien reserva, la web elige sola la mesa más ajustada: una mesa de 2 para 2 personas y las mesas juntas solo para grupos. Una mesa ocupada no se da a otra reserva que coincida en hora, ni desde la web ni desde el panel. Si no queda ninguna mesa que encaje, esa hora sale como completa.</p></div>
+   <div class="card" style="margin-top:16px"><h3>Tus mesas</h3><div id="ms">${M.map(fila).join('')}</div><datalist id="zl">${zonas.map(z=>`<option value="${esc(z)}">`).join('')}</datalist>
+    <p class="note">Mín. y máx. = cuántas personas se pueden sentar en esa mesa sola. Desactiva una mesa si un día no la montas.</p>
+    <div class="row e" style="margin-top:10px"><div style="flex:0 0 5.5em"><label for="nM">Añadir</label><input id="nM" type="number" min="1" max="50" value="1"></div><div style="flex:0 0 7em"><label for="nC">mesas de</label><input id="nC" type="number" min="1" max="30" value="2"></div><div style="flex:1 1 140px"><label for="nZ">personas, en</label><input id="nZ" list="zl" maxlength="30" value="${esc(zonas[0]||'Sala')}"></div><button class="btn" id="nA" type="button">Añadir mesas</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Mesas que se pueden juntar</h3><p class="note" style="margin:0">Solo se juntan las combinaciones que pongas aquí. Ejemplo: Mesa 1 + Mesa 2 para 3 o 4 personas.</p>
+    <div id="cbs">${db.cfg.combos.length?db.cfg.combos.map(c=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line);gap:8px 12px${c.on?'':';opacity:.55'}"><div style="flex:1 1 200px"><strong>${esc(mesaN(db,c.mesas))}</strong><br><span class="note">De ${c.min} a ${c.max} personas${c.mesas.some(id=>!(M.find(m=>m.id===id)||{}).on)?' · <span style="color:var(--warn)">alguna mesa está desactivada</span>':''}</span></div><label class="ck" style="margin:0"><input type="checkbox" data-ct="${c.id}" ${c.on?'checked':''}> Activa</label><button class="btn r s" type="button" data-cd="${c.id}">Quitar</button></div>`).join(''):'<p class="note">Ninguna: cada mesa se reserva sola.</p>'}</div>
+    <p class="step">Nueva combinación · marca las mesas que se juntan</p><div class="chips" id="cbSel">${M.map(m=>`<label class="chip ck2"><input type="checkbox" value="${m.id}"> ${esc(m.n)} <small>${esc(m.zona)} · ${m.max} p.</small></label>`).join('')}</div>
+    <div class="row e" style="margin-top:6px"><div style="flex:0 0 6em"><label for="cbMin">De</label><input id="cbMin" type="number" min="1" max="60" value="3"></div><div style="flex:0 0 8em"><label for="cbMax">a (personas)</label><input id="cbMax" type="number" min="1" max="60" value="4"></div><button class="btn" id="cbA" type="button">Crear combinación</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Reglas de las reservas online</h3><div class="rgrid">
+    <div><label for="rDm">Tiempo de mesa a mediodía</label><select id="rDm">${opt(R.durMed,[[60,'1 h'],[75,'1 h 15 min'],[90,'1 h 30 min'],[105,'1 h 45 min'],[120,'2 h'],[150,'2 h 30 min'],[180,'3 h']])}</select></div>
+    <div><label for="rDn">Tiempo de mesa por la noche</label><select id="rDn">${opt(R.durNoche,[[60,'1 h'],[75,'1 h 15 min'],[90,'1 h 30 min'],[105,'1 h 45 min'],[120,'2 h'],[150,'2 h 30 min'],[180,'3 h']])}</select></div>
+    <div><label for="rU">Última reserva</label><select id="rU">${opt(R.ultima,[[0,'Hasta la hora de cierre'],[30,'30 min antes de cerrar'],[45,'45 min antes de cerrar'],[60,'1 h antes de cerrar'],[90,'1 h 30 min antes'],[120,'2 h antes de cerrar']])}</select></div>
+    <div><label for="rP">Horas que se ofrecen</label><select id="rP">${opt(R.paso,[[15,'Cada 15 min'],[30,'Cada 30 min'],[60,'Cada hora']])}</select></div>
+    <div><label for="rMx">Máximo de personas por reserva online</label><input id="rMx" type="number" min="1" max="50" value="${R.maxOnline}"></div>
+    <div><label for="rA">Antelación mínima</label><select id="rA">${opt(R.antel,[[0,'Sin mínimo'],[30,'30 min'],[60,'1 hora'],[120,'2 horas'],[180,'3 horas'],[360,'6 horas'],[720,'12 horas'],[1440,'1 día']])}</select></div>
+    <div><label for="rDi">Se puede reservar con</label><select id="rDi">${opt(R.dias,[[7,'1 semana de antelación'],[14,'2 semanas'],[30,'1 mes'],[60,'2 meses']])}</select></div>
+    <div><label for="rC">Mesa guardada si llegan tarde</label><select id="rC">${opt(R.cortesia,[[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']])}</select></div></div>
+    <label class="ck" style="margin-top:12px"><input type="checkbox" id="rZ" ${R.zonas?'checked':''}> El cliente puede elegir zona (${zonas.map(esc).join(', ')||'sin zonas'})</label>
+    <label for="rG">Texto para grupos grandes</label><input id="rG" maxlength="120" value="${esc(R.grupos)}">
+    <button class="btn" id="rS" type="button" style="margin-top:14px">Guardar reglas</button></div>`;
+  kp();
+  $('#ms').onchange=e=>{const i=e.target,r=i.closest('.mrow'),m=M.find(x=>x.id===r.dataset.id),k=i.dataset.f;if(!m||!k)return;
+    if(k==='on'){m.on=i.checked;const n=futuras(m.id);toast(m.on?m.n+' activada':m.n+' desactivada'+(n?`: sus ${n} reservas próximas se mantienen`:': ya no se ofrece en la web'));return aMesas(db)}
+    if(k==='n'){const v=i.value.trim();if(!v||M.some(x=>x!==m&&x.n.toLowerCase()===v.toLowerCase())){toast(v?'Ya hay una mesa con ese nombre':'El nombre no puede quedar vacío');i.value=m.n;return}m.n=v}
+    if(k==='zona'){m.zona=i.value.trim()||'Sala';i.value=m.zona}
+    if(k==='min'||k==='max'){const v=Math.round(+i.value);const mn=k==='min'?v:m.min,mx=k==='max'?v:m.max;if(!(v>=1&&v<=30)||mn>mx){toast(mn>mx?'El mínimo no puede ser mayor que el máximo':'Pon un número entre 1 y 30');i.value=m[k];return}m[k]=v}
+    toast('Guardado');kp()};
+  $('#ms').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const m=M.find(x=>x.id===b.closest('.mrow').dataset.id),n=futuras(m.id);
+    if(n){toast(`${m.n} tiene ${n} reserva${n>1?'s':''} próxima${n>1?'s':''}. Cámbiala${n>1?'s':''} de mesa en Reservas o desactívala.`);return}
+    if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='¿Seguro?';setTimeout(()=>{if(b.isConnected){b.dataset.conf='';b.textContent='Quitar'}},3000);return}
+    const antes=db.cfg.combos.length;db.cfg.mesas=M.filter(x=>x!==m);db.cfg.combos=db.cfg.combos.filter(c=>!c.mesas.includes(m.id));
+    toast(m.n+' quitada'+(antes>db.cfg.combos.length?' (y su combinación)':''));aMesas(db)};
+  $('#nA').onclick=()=>{const n=Math.round(+$('#nM').value),c=Math.round(+$('#nC').value),z=$('#nZ').value.trim()||'Sala';
+    if(!(n>=1&&n<=50)||!(c>=1&&c<=30)){toast('Revisa cuántas mesas y de cuántas personas');return}
+    let k=M.reduce((a,m)=>Math.max(a,+(m.n.match(/(\d+)\s*$/)||[0,0])[1]),0);
+    for(let i=0;i<n;i++){let nm;do{nm='Mesa '+(++k)}while(M.some(m=>m.n===nm));M.push({id:nid(),n:nm,zona:z,min:1,max:c,on:true})}
+    toast(n+(n>1?' mesas añadidas':' mesa añadida'));aMesas(db)};
+  const sel=()=>[...document.querySelectorAll('#cbSel input:checked')].map(i=>i.value);
+  $('#cbSel').onchange=()=>{const s=sel().map(id=>M.find(m=>m.id===id));if(s.length<2)return;const mx=s.reduce((a,m)=>a+m.max,0),big=Math.max(...s.map(m=>m.max));$('#cbMax').value=mx;$('#cbMin').value=Math.min(mx,big+1)};
+  $('#cbA').onclick=()=>{const s=sel(),mn=Math.round(+$('#cbMin').value),mx=Math.round(+$('#cbMax').value);
+    if(s.length<2){toast('Marca al menos 2 mesas');return}if(!(mn>=1&&mx>=mn&&mx<=60)){toast('Revisa el mínimo y el máximo de personas');return}
+    const k=s.slice().sort().join();if(db.cfg.combos.some(c=>c.mesas.slice().sort().join()===k)){toast('Esa combinación ya existe');return}
+    db.cfg.combos.push({id:nid(),mesas:s,min:mn,max:mx,on:true});toast('Combinación creada: '+mesaN(db,s));aMesas(db)};
+  $('#cbs').onclick=e=>{const b=e.target.closest('[data-cd]');if(b){db.cfg.combos=db.cfg.combos.filter(c=>c.id!==b.dataset.cd);toast('Combinación quitada');aMesas(db)}};
+  $('#cbs').onchange=e=>{const i=e.target.closest('[data-ct]');if(i){const c=db.cfg.combos.find(x=>x.id===i.dataset.ct);c.on=i.checked;toast(c.on?'Combinación activada':'Combinación desactivada');aMesas(db)}};
+  $('#rS').onclick=()=>{const mx=Math.round(+$('#rMx').value);if(!(mx>=1&&mx<=50)){toast('El máximo de personas debe estar entre 1 y 50');return}
+    Object.assign(R,{durMed:+$('#rDm').value,durNoche:+$('#rDn').value,ultima:+$('#rU').value,paso:+$('#rP').value,maxOnline:mx,antel:+$('#rA').value,dias:+$('#rDi').value,cortesia:+$('#rC').value,zonas:$('#rZ').checked,grupos:$('#rG').value.trim()||RES0.grupos});
+    toast('Reglas guardadas: la web ya las usa');aMesas(db)};
+}
+
+/* ---------- Panel: Carta ---------- */
+function aCarta(db){const C=db.cfg.carta;
+  const catOpt=v=>C.cats.map(c=>`<option value="${c.id}"${c.id===v?' selected':''}>${esc(c.n)}</option>`).join('');
+  const kpis=()=>{const on=C.platos.filter(p=>p.on);$('#cK').innerHTML=`<div class="kpi"><span class="note">Platos en la carta</span><b>${on.length}</b></div><div class="kpi"><span class="note">Agotados ahora</span><b style="color:${on.some(agot)?'var(--warn)':'inherit'}">${on.filter(agot).length}</b></div><div class="kpi"><span class="note">Ocultos</span><b>${C.platos.length-on.length}</b></div>`};
+  const editor=p=>`<div class="pe"><div class="row e"><div style="flex:2 1 200px"><label for="peN">Nombre del plato <i class="req">*</i></label><input id="peN" maxlength="60" value="${esc(p.n)}"></div><div style="flex:1 1 90px"><label for="peP">Precio (€) <i class="req">*</i></label><input id="peP" type="number" min="0" max="9999" step="0.1" inputmode="decimal" value="${p.p}"></div><div style="flex:1 1 150px"><label for="peC">Categoría</label><select id="peC">${catOpt(p.cat)}</select></div></div>
+    <label for="peT">Descripción</label><textarea id="peT" rows="2" maxlength="160" placeholder="Ingredientes, cantidad, para cuántas personas…">${esc(p.t)}</textarea>
+    <p class="step">Alérgenos que contiene</p><div class="agrid">${ALERG.map(([k,n])=>`<label class="ck"><input type="checkbox" data-a="${k}" ${p.alg.includes(k)?'checked':''}> ${n}</label>`).join('')}</div>
+    <p class="step">Etiquetas</p><div class="agrid">${ETIQ.map(([k,n])=>`<label class="ck"><input type="checkbox" data-g="${k}" ${p.tags.includes(k)?'checked':''}> ${n}</label>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-sv>Guardar plato</button><button class="btn g" type="button" data-dup>Duplicar</button><button class="btn r" type="button" data-del>Quitar plato</button></div><p class="ferr" id="peE" role="alert"></p></div>`;
+  const fila=p=>`<div class="plato${p.on?'':' off'}" data-id="${p.id}"><div class="top"><div><strong>${esc(p.n)}</strong> <span class="pr">${euros(+p.p)}</span> ${!p.on?'<span class="tag">Oculto</span>':''} ${agot(p)?'<span class="tag bad">Agotado</span>':''} ${p.stock!=null&&!agot(p)?`<span class="tag ${p.stock<=3?'warn':'ok'}">${p.stock} raciones</span>`:''}<br><span class="note">${p.alg.length?'Alérgenos: '+p.alg.map(a=>ALG[a]).join(', '):'Sin alérgenos marcados'}</span></div><button class="btn g s" type="button" data-ed>${S.edP===p.id?'Cerrar':'Editar'}</button></div>
+    <div class="row pq"><label class="ck"><input type="checkbox" data-on ${p.on?'checked':''}> Visible en la carta</label><label class="ck"><input type="checkbox" data-ag ${p.agotado?'checked':''}> Agotado hoy</label><span class="qty"><span class="note">Raciones</span><button class="btn g s" type="button" data-m="-1" aria-label="Una ración menos">−</button><input type="number" min="0" max="999" data-st value="${p.stock??''}" placeholder="∞" title="Vacío = sin límite" aria-label="Raciones disponibles de ${esc(p.n)}"><button class="btn g s" type="button" data-m="1" aria-label="Una ración más">+</button></span></div>
+    ${S.edP===p.id?editor(p):''}</div>`;
+  const lista=()=>{const q=(S.cq||'').toLowerCase().trim(),fc=S.cc||'';
+    const grupos=C.cats.filter(c=>!fc||c.id===fc).map(c=>({c,L:C.platos.filter(p=>p.cat===c.id&&(!q||(p.n+' '+p.t).toLowerCase().includes(q)))})).filter(g=>g.L.length||!q);
+    const sin=C.platos.filter(p=>!C.cats.some(c=>c.id===p.cat));
+    $('#pl').innerHTML=(grupos.length?grupos.map(g=>`<p class="step" style="margin-top:18px">${esc(g.c.n)}${g.c.on?'':' · <span style="color:var(--warn)">categoría oculta</span>'}</p>${g.L.length?g.L.map(fila).join(''):'<p class="note">Sin platos.</p>'}`).join(''):'<p class="note">No hay platos que coincidan.</p>')+(sin.length?'<p class="step">Sin categoría</p>'+sin.map(fila).join(''):'');
+    kpis()};
+  const cats=()=>{$('#cats').innerHTML=C.cats.map((c,i)=>`<div class="crow" data-c="${c.id}"><button class="btn g s" type="button" data-up ${i?'':'disabled'} aria-label="Subir ${esc(c.n)}">▲</button><button class="btn g s" type="button" data-dn ${i<C.cats.length-1?'':'disabled'} aria-label="Bajar ${esc(c.n)}">▼</button><input value="${esc(c.n)}" maxlength="40" data-cn aria-label="Nombre de la categoría"><label class="ck" style="margin:0"><input type="checkbox" data-con ${c.on?'checked':''}> Visible</label><span class="note">${C.platos.filter(p=>p.cat===c.id).length} platos</span><button class="btn r s" type="button" data-cdel aria-label="Quitar ${esc(c.n)}">✕</button></div>`).join('')||'<p class="note">Sin categorías.</p>';
+    const s=$('#cc');if(s){const v=S.cc||'';s.innerHTML='<option value="">Todas las categorías</option>'+catOpt(v)}};
+  $('#aBody').innerHTML=`<div class="kpis" id="cK"></div>
+   <div class="two c21" style="margin-top:16px"><div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">Platos</h3><button class="btn s" type="button" id="pNew">＋ Añadir plato</button></div>
+     <div class="row" style="margin-top:10px"><input id="cq" type="search" placeholder="Buscar plato" value="${esc(S.cq||'')}" style="flex:1 1 160px" aria-label="Buscar plato"><select id="cc" style="flex:1 1 150px" aria-label="Filtrar por categoría"></select></div>
+     <div id="pl"></div>
+     <button class="btn g s" type="button" id="pRes" style="margin-top:14px">☀️ Nuevo día: quitar todos los «agotado»</button></div>
+    <div><div class="card"><h3>Categorías</h3><p class="note" style="margin:0">El orden de aquí es el orden de la carta en la web. Oculta una categoría para quitar todos sus platos de golpe (por ejemplo, el menú del día los fines de semana).</p><div id="cats"></div>
+     <div class="row e" style="margin-top:10px"><div style="flex:1"><label for="cN">Nueva categoría</label><input id="cN" maxlength="40" placeholder="Menú del día"></div><button class="btn" type="button" id="cA">Añadir</button></div></div>
+     <div class="card" style="margin-top:16px"><h3>Cómo funciona</h3><ul class="note" style="margin:0;padding-left:18px"><li><strong>Visible</strong>: el plato sale o no en la web.</li><li><strong>Agotado hoy</strong>: sigue en la carta, pero marcado como agotado.</li><li><strong>Raciones</strong>: si pones un número, al llegar a 0 sale agotado solo. Vacío = sin límite.</li><li>Los 14 alérgenos son los que obliga a informar la ley.</li></ul></div></div></div>`;
+  cats();lista();
+  $('#cq').oninput=e=>{S.cq=e.target.value;lista()};$('#cc').onchange=e=>{S.cc=e.target.value;lista()};
+  $('#pRes').onclick=()=>{let n=0;C.platos.forEach(p=>{if(p.agotado){p.agotado=false;n++}if(p.stock===0){p.stock=null;n++}});toast(n?'Listo: todos los platos vuelven a estar disponibles':'No había platos agotados');lista()};
+  $('#pNew').onclick=()=>{if(!C.cats.length){toast('Crea primero una categoría');$('#cN').focus();return}
+    const p={id:nid(),cat:S.cc||C.cats[0].id,n:'Nuevo plato',t:'',p:0,alg:[],tags:[],on:false,agotado:false,stock:null,nuevo:true};C.platos.push(p);S.edP=p.id;S.cq='';$('#cq').value='';lista();
+    const el=document.querySelector(`.plato[data-id="${p.id}"]`);if(el){el.scrollIntoView({block:'center'});$('#peN').select()}toast('Rellena los datos y pulsa «Guardar plato»')};
+  const pl=$('#pl');
+  pl.onchange=e=>{const i=e.target,p=C.platos.find(x=>x.id===(i.closest('.plato')||{}).dataset?.id);if(!p)return;
+    if(i.matches('[data-on]')){if(p.nuevo&&i.checked){i.checked=false;toast('Guarda primero el plato');return}p.on=i.checked;toast(p.on?'«'+p.n+'» ya sale en la carta':'«'+p.n+'» oculto en la web');lista()}
+    else if(i.matches('[data-ag]')){p.agotado=i.checked;if(!i.checked&&p.stock===0)p.stock=null;toast(i.checked?'«'+p.n+'» marcado como agotado':'«'+p.n+'» disponible otra vez');lista()}
+    else if(i.matches('[data-st]')){const v=i.value.trim();if(v===''){p.stock=null}else{const n=Math.round(+v);if(!(n>=0&&n<=999)){toast('Pon un número de 0 a 999, o déjalo vacío');i.value=p.stock??'';return}p.stock=n}toast(p.stock===0?'Sin raciones: sale como agotado':'Raciones guardadas');lista()}};
+  pl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=b.closest('.plato'),p=el&&C.platos.find(x=>x.id===el.dataset.id);if(!p)return;
+    if(b.dataset.ed!=null){if(S.edP===p.id&&p.nuevo){C.platos=C.platos.filter(x=>x!==p)}S.edP=S.edP===p.id?null:p.id;return lista()}
+    if(b.dataset.m){const d=+b.dataset.m;if(p.stock==null){if(d<0){toast('Sin límite de raciones. Escribe un número si quieres controlarlas.');return}p.stock=0}p.stock=Math.max(0,Math.min(999,p.stock+d));if(p.stock>0&&d>0)p.agotado=false;return lista()}
+    if(b.dataset.sv!=null){const n=$('#peN').value.trim(),pr=+String($('#peP').value).replace(',','.');
+      if(!n){$('#peE').textContent='Escribe el nombre del plato.';$('#peN').setAttribute('aria-invalid','true');$('#peN').focus();return}
+      if(!($('#peP').value!==''&&pr>=0&&pr<=9999)){$('#peE').textContent='Escribe el precio (0 si no tiene).';$('#peP').setAttribute('aria-invalid','true');$('#peP').focus();return}
+      if(C.platos.some(x=>x!==p&&x.n.toLowerCase()===n.toLowerCase()&&x.cat===$('#peC').value)){$('#peE').textContent='Ya hay un plato con ese nombre en esa categoría.';return}
+      Object.assign(p,{n,p:Math.round(pr*100)/100,cat:$('#peC').value,t:$('#peT').value.trim(),alg:[...el.querySelectorAll('[data-a]:checked')].map(x=>x.dataset.a),tags:[...el.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g)});
+      if(p.nuevo){delete p.nuevo;p.on=true}S.edP=null;toast('«'+n+'» guardado: ya sale así en la web');cats();return lista()}
+    if(b.dataset.dup!=null){if(p.nuevo){toast('Guarda primero el plato');return}const c={...p,id:nid(),n:p.n+' (copia)',alg:p.alg.slice(),tags:p.tags.slice(),on:false,nuevo:true};C.platos.splice(C.platos.indexOf(p)+1,0,c);S.edP=c.id;toast('Copia creada: cambia lo que quieras y guarda');return lista()}
+    if(b.dataset.del!=null){if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='Pulsa otra vez para quitarlo';return}C.platos=C.platos.filter(x=>x!==p);S.edP=null;toast('Plato quitado');cats();return lista()}};
+  const ce=$('#cats');
+  ce.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=C.cats.findIndex(c=>c.id===b.closest('.crow').dataset.c),c=C.cats[i];
+    if(b.dataset.up!=null&&i>0){[C.cats[i-1],C.cats[i]]=[C.cats[i],C.cats[i-1]]}
+    else if(b.dataset.dn!=null&&i<C.cats.length-1){[C.cats[i+1],C.cats[i]]=[C.cats[i],C.cats[i+1]]}
+    else if(b.dataset.cdel!=null){const n=C.platos.filter(p=>p.cat===c.id).length;if(n){toast(`«${c.n}» tiene ${n} plato${n>1?'s':''}. Muévelos o quítalos antes, u oculta la categoría.`);return}C.cats.splice(i,1);if(S.cc===c.id)S.cc='';toast('Categoría quitada')}
+    cats();lista()};
+  ce.onchange=e=>{const i=e.target,c=C.cats.find(x=>x.id===i.closest('.crow').dataset.c);if(!c)return;
+    if(i.matches('[data-con]')){c.on=i.checked;toast(c.on?'«'+c.n+'» visible en la web':'«'+c.n+'» oculta en la web')}
+    else if(i.matches('[data-cn]')){const v=i.value.trim();if(!v){i.value=c.n;toast('El nombre no puede quedar vacío');return}c.n=v;toast('Categoría renombrada')}
+    cats();lista()};
+  $('#cA').onclick=()=>{const v=$('#cN').value.trim();if(!v){toast('Escribe el nombre de la categoría');return}if(C.cats.some(c=>c.n.toLowerCase()===v.toLowerCase())){toast('Esa categoría ya existe');return}C.cats.push({id:nid(),n:v,on:true});$('#cN').value='';toast('Categoría «'+v+'» añadida');cats();lista()};
+}
+
+/* ---------- Panel: Stock (todos los negocios y todos los planes) ---------- */
+function aStock(db){
+  const bajo=x=>x.cant<=x.min;
+  const fila=x=>`<div class="stk${bajo(x)?' low':''}" data-id="${x.id}"><input class="nm" data-f="n" value="${esc(x.n)}" maxlength="60" aria-label="Producto"><input data-f="cat" value="${esc(x.cat)}" maxlength="30" list="sCat" aria-label="Categoría"><span class="qty"><button class="btn g s" type="button" data-m="-1" aria-label="Uno menos">−</button><input data-f="cant" type="number" min="0" max="99999" step="any" value="${x.cant}" aria-label="Cantidad de ${esc(x.n)}"><button class="btn g s" type="button" data-m="1" aria-label="Uno más">+</button></span><input data-f="uni" value="${esc(x.uni)}" maxlength="12" aria-label="Unidad"><label class="mn"><span class="note">Mín.</span><input data-f="min" type="number" min="0" max="99999" step="any" value="${x.min}" aria-label="Mínimo de ${esc(x.n)}"></label><span>${bajo(x)?'<span class="tag warn">Pedir</span>':'<span class="tag ok">OK</span>'}</span><button class="btn r s" type="button" data-del aria-label="Quitar ${esc(x.n)}">✕</button></div>`;
+  const pintarL=()=>{const L=db.stock.filter(x=>!S.soloBajo||bajo(x)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.n.localeCompare(b.n)),nb=db.stock.filter(bajo).length;
+    $('#sK').innerHTML=`<div class="kpi"><span class="note">Productos</span><b>${db.stock.length}</b></div><div class="kpi"><span class="note">Bajo mínimo</span><b style="color:${nb?'var(--warn)':'inherit'}">${nb}</b><span class="note">hay que pedir</span></div>`;
+    $('#sL').innerHTML=L.length?L.map(fila).join(''):`<p class="note">${S.soloBajo?'Nada bajo mínimo. 👍':'Aún no hay productos. Añade el primero abajo.'}</p>`;
+    $('#sCat').innerHTML=[...new Set(db.stock.map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')};
+  $('#aBody').innerHTML=`<div class="kpis" id="sK"></div>
+   <div class="card" style="margin-top:16px"><div class="row"><h3 style="margin:0;margin-right:auto">Tu stock</h3><label class="ck" style="margin:0"><input type="checkbox" id="sB" ${S.soloBajo?'checked':''}> Ver solo lo que hay que pedir</label></div>
+    <p class="note" style="margin:6px 0 0">Producto · categoría · cantidad · unidad · mínimo. Cuando la cantidad llega al mínimo, sale «Pedir».</p><datalist id="sCat"></datalist>
+    <div id="sL"></div>
+    <div class="row e" style="margin-top:12px"><div style="flex:2 1 180px"><label for="sN">Nuevo producto</label><input id="sN" maxlength="60" placeholder="Ej.: ${esRest()?'Harina':S.neg==='taller'?'Bujías':'Laca'}"></div><div style="flex:1 1 110px"><label for="sC">Categoría</label><input id="sC" maxlength="30" list="sCat"></div><div style="flex:0 1 6em"><label for="sQ">Cantidad</label><input id="sQ" type="number" min="0" value="0"></div><div style="flex:0 1 6em"><label for="sU">Unidad</label><input id="sU" maxlength="12" value="uds"></div><div style="flex:0 1 6em"><label for="sM">Mínimo</label><input id="sM" type="number" min="0" value="1"></div><button class="btn" type="button" id="sA">Añadir</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Lista de la compra</h3><p class="note" style="margin:0">Con lo que está bajo mínimo. Cópiala o mándala por WhatsApp a tu proveedor.</p><pre id="sP" class="compra"></pre><div class="row"><button class="btn g" type="button" id="sCp">Copiar</button><a class="btn" id="sW" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div>`;
+  const compra=()=>{const L=db.stock.filter(bajo),t=L.length?'Pedido de '+db.cfg.nombre+':\n'+L.map(x=>`- ${x.n}: ${Math.max(1,Math.ceil(x.min*2-x.cant))} ${x.uni}`).join('\n'):'';$('#sP').textContent=t||'No hace falta pedir nada.';$('#sW').href='https://wa.me/?text='+encodeURIComponent(t);$('#sW').toggleAttribute('hidden',!t)};
+  const todo=()=>{pintarL();compra()};todo();
+  $('#sB').onchange=e=>{S.soloBajo=e.target.checked;pintarL()};
+  $('#sL').onchange=e=>{const i=e.target,x=db.stock.find(s=>s.id===i.closest('.stk').dataset.id),k=i.dataset.f;if(!x||!k)return;
+    if(k==='n'){const v=i.value.trim();if(!v){i.value=x.n;toast('El nombre no puede quedar vacío');return}x.n=v}
+    else if(k==='cant'||k==='min'){const v=+i.value;if(i.value===''||!(v>=0&&v<=99999)){i.value=x[k];toast('Pon un número de 0 en adelante');return}x[k]=Math.round(v*100)/100}
+    else x[k]=i.value.trim();toast('Guardado');todo()};
+  $('#sL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=db.stock.find(s=>s.id===b.closest('.stk').dataset.id);if(!x)return;
+    if(b.dataset.m){x.cant=Math.max(0,Math.round((x.cant+ +b.dataset.m)*100)/100);return todo()}
+    if(b.dataset.del!=null){if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='¿Seguro?';return}db.stock=db.stock.filter(s=>s!==x);toast('Quitado');todo()}};
+  $('#sA').onclick=()=>{const n=$('#sN').value.trim(),q=+$('#sQ').value,m=+$('#sM').value;if(!n){toast('Escribe el producto');$('#sN').focus();return}
+    if(!(q>=0)||!(m>=0)){toast('Revisa la cantidad y el mínimo');return}if(db.stock.some(x=>x.n.toLowerCase()===n.toLowerCase())){toast('Ese producto ya está en la lista');return}
+    db.stock.push({id:nid(),n,cat:$('#sC').value.trim()||'General',cant:q,uni:$('#sU').value.trim()||'uds',min:m});$('#sN').value='';toast('«'+n+'» añadido');todo()};
+  $('#sCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#sP').textContent);toast('Lista copiada')}catch(e){toast('No se ha podido copiar: selecciónala y cópiala a mano')}};
+}
+
+/* ---------- Plan Completo: cancelaciones y clientes que no se presentan ---------- */
+const CANC0={online:true,plazo:120};
+const noShows=(db,tel)=>{const k=telK(tel);return k?db.citas.filter(c=>c.estado==='noshow'&&telK(c.tel)===k).length:0};
+function avisarEspera(db,c){const w=tiene(S.plan,'completo')&&db.auto.espera?db.espera.find(x=>x.f===c.f&&!x.avisada):null;
+  if(w&&mail(db,w.email,'¡Se ha liberado un hueco!','Hola '+w.nombre.split(' ')[0]+', se ha liberado un hueco el '+largo(c.f)+' a las '+hm(c.t)+' en '+db.cfg.nombre+'. Resérvalo antes que nadie desde la web.','Lista de espera',true)){w.avisada=true;return w}return null}
+/* El cliente cancela su reserva desde la web (plan Completo) */
+function cancelarWeb(db){const P=db.canc,rest=esRest();
+  if(!P.online){modal(`<h3>Cancelar una reserva</h3><p>Para cancelar, llámanos al <a href="tel:${esc(db.cfg.telefono.replace(/\s/g,''))}">${esc(db.cfg.telefono)}</a>.</p><button class="btn g" type="button" data-close>Cerrar</button>`);return}
+  const m=modal(`<h3>Cancelar mi reserva</h3><p class="note" style="margin:0">Escribe el teléfono con el que reservaste. Se puede cancelar online hasta ${P.plazo>=60?(P.plazo/60)+' h':P.plazo+' min'} antes.</p>
+   <form id="xf"><label for="xT">Teléfono de la reserva</label><input id="xT" type="tel" inputmode="tel" maxlength="20" placeholder="600 000 000">
+   <p class="ferr" id="xE" role="alert"></p><div id="xL"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit">Buscar mi reserva</button><button class="btn g" type="button" data-close>Cerrar</button></div></form>`);
+  const f=m.querySelector('#xf');f.onsubmit=e=>{e.preventDefault();const k=telK($('#xT').value),now=ahoraMin(),h=hoy();$('#xE').textContent='';
+    if(k.length<6){$('#xE').textContent='Escribe el teléfono completo.';return}
+    const L=db.citas.filter(c=>c.estado==='pendiente'&&telK(c.tel)===k&&(c.f>h||(c.f===h&&c.t>now))).sort((a,b)=>(a.f+pad(a.t)).localeCompare(b.f+pad(b.t)));
+    if(!L.length){$('#xL').innerHTML='<p class="note">No encontramos reservas próximas con ese teléfono. Si crees que es un error, llámanos al '+esc(db.cfg.telefono)+'.</p>';return}
+    const queda=c=>Math.round((parse(c.f)-parse(h))/864e5)*1440+c.t-now;
+    $('#xL').innerHTML=L.map(c=>`<div class="card" style="margin-top:10px;padding:12px"><strong>${largo(c.f)} · ${hm(c.t)}</strong><br><span class="note">${rest?'Mesa para '+persDe(c):esc(c.serv)} · a nombre de ${esc(c.nombre.split(' ')[0])}</span>
+      ${queda(c)<P.plazo?`<p class="note" style="color:var(--warn);margin:6px 0 0">Ya no se puede cancelar online. Llámanos al ${esc(db.cfg.telefono)}.</p>`:`<label for="xM-${c.id}">Motivo (opcional)</label><select id="xM-${c.id}"><option value="">Prefiero no decirlo</option><option>No podemos ir</option><option>Cambio de planes</option><option>Enfermedad</option><option>He reservado otro día</option></select><button class="btn r s" type="button" data-xc="${c.id}" style="margin-top:8px">Cancelar esta reserva</button>`}</div>`).join('')};
+  m.querySelector('#xL').onclick=e=>{const b=e.target.closest('[data-xc]');if(!b)return;const c=db.citas.find(x=>x.id===b.dataset.xc);if(!c||c.estado!=='pendiente')return;
+    c.estado='cancelada';c.cancPor='cliente';c.cancF=hoy();c.motivo=$('#xM-'+c.id).value;
+    if(c.email)mail(db,c.email,'Reserva cancelada','Hola '+c.nombre.split(' ')[0]+', hemos cancelado tu reserva del '+largo(c.f)+' a las '+hm(c.t)+'. ¡Esperamos verte pronto!','Cancelación',true);
+    const w=avisarEspera(db,c);
+    m.querySelector('.card').innerHTML=`<h3>Reserva cancelada</h3><p>Hemos cancelado tu reserva del ${largo(c.f)} a las ${hm(c.t)}. Gracias por avisar: así otra persona puede aprovechar ${rest?'la mesa':'el hueco'}.</p>${w?'<p class="note">Se ha avisado por email (simulado) a la primera persona de la lista de espera.</p>':''}<p class="note">En el panel → <strong>Cancelaciones</strong> lo ves con su motivo.</p><button class="btn" type="button" data-close>Cerrar</button>`;
+    if(!S.adm)(rest?pintarReservaRest:pintarReserva)()};
+}
+function aCancel(db){const P=db.canc,h=hoy(),ini=addD(h,-30),rest=esRest();
+  const L=db.citas.filter(c=>(c.estado==='cancelada'||c.estado==='noshow')&&c.f>=ini).sort((a,b)=>(b.f+pad(b.t)).localeCompare(a.f+pad(a.t)));
+  const tot=db.citas.filter(c=>c.f>=ini&&c.f<=h).length,nC=L.filter(c=>c.estado==='cancelada').length,nN=L.filter(c=>c.estado==='noshow').length;
+  const rep={};db.citas.filter(c=>c.estado==='noshow').forEach(c=>{const k=telK(c.tel);if(!k)return;(rep[k]=rep[k]||{n:c.nombre,tel:c.tel,x:0}).x++});const R=Object.values(rep).sort((a,b)=>b.x-a.x);
+  const quien=c=>c.estado==='noshow'?'<span class="tag bad">No vino</span>':c.cancPor==='cliente'?'<span class="tag">Canceló el cliente (web)</span>':'<span class="tag warn">Cancelada desde el panel</span>';
+  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Cancelaciones · 30 días</span><b>${nC}</b></div>${rest?`<div class="kpi"><span class="note">No se presentaron · 30 días</span><b style="color:${nN?'var(--bad)':'inherit'}">${nN}</b></div>`:''}<div class="kpi"><span class="note">Sobre el total</span><b>${tot?Math.round((nC+nN)/tot*100):0} %</b><span class="note">de ${tot} ${rest?'reservas':'citas'}</span></div><div class="kpi"><span class="note">Avisos a lista de espera</span><b>${db.espera.filter(w=>w.avisada).length}</b><span class="note">huecos recuperados</span></div></div>
+   <div class="two" style="margin-top:16px"><div class="card"><h3>Últimas cancelaciones${rest?' y no presentados':''}</h3>${L.length?`<ul class="tl">${L.slice(0,30).map(c=>`<li><time style="font-size:15px">${corto(c.f)}<br>${hm(c.t)}</time><span><strong>${esc(c.nombre)}</strong> ${quien(c)}<br><span class="note">${rest?persDe(c)+' pers. · ':esc(c.serv)+' · '}${esc(c.tel)}${c.motivo?' · Motivo: '+esc(c.motivo):''}</span></span></li>`).join('')}</ul>`:'<p class="note">Ninguna en los últimos 30 días. 👏</p>'}</div>
+    <div><div class="card"><h3>Política de cancelación</h3><label class="ck"><input type="checkbox" id="cO" ${P.online?'checked':''}> Los clientes pueden cancelar solos desde la web</label>
+     <label for="cP">Hasta cuánto antes</label><select id="cP">${[[30,'30 min antes'],[60,'1 hora antes'],[120,'2 horas antes'],[240,'4 horas antes'],[720,'12 horas antes'],[1440,'24 horas antes'],[2880,'48 horas antes']].map(([v,n])=>`<option value="${v}"${v===P.plazo?' selected':''}>${n}</option>`).join('')}</select>
+     <button class="btn" type="button" id="cS" style="margin-top:12px">Guardar</button><p class="note">Al cancelar, el hueco queda libre al momento en la web${db.auto.espera?' y se avisa a la lista de espera':''}. Después de ese plazo, la web pide que llamen.</p></div>
+     ${rest?`<div class="card" style="margin-top:16px"><h3>Clientes que no se presentan</h3>${R.length?`<table><tbody>${R.map(r=>`<tr><td><strong>${esc(r.n)}</strong><br><span class="note">${esc(r.tel)}</span></td><td style="text-align:right"><span class="tag ${r.x>1?'bad':'warn'}">${r.x} ${r.x>1?'veces':'vez'}</span></td></tr>`).join('')}</tbody></table><p class="note">Cuando vuelven a reservar, en Reservas les sale un aviso ⚠️. Puedes pedirles señal por Bizum (Emails automáticos → Señal).</p>`:'<p class="note">Nadie. Marca «No vino» en Reservas cuando alguien no aparezca.</p>'}</div>`:''}</div></div>`;
+  $('#cS').onclick=()=>{P.online=$('#cO').checked;P.plazo=+$('#cP').value;toast('Política de cancelación guardada: la web ya la aplica');aCancel(db)};
+}
+
+/* ===================== PELUQUERÍA Y TALLER: PROFESIONALES / ELEVADORES =====================
+   Como Booksy o Fresha (peluquería) y los programas de gestión de talleres: cada recurso
+   (profesional, o elevador/puesto del taller) tiene sus servicios y sus días. Una cita ocupa
+   un recurso concreto, así que nunca se dan dos citas al mismo recurso a la vez. */
+const REC_TXT={peluqueria:{tab:'Profesionales',uno:'Profesional',elegir:true,nuevo:'Nombre del profesional'},taller:{tab:'Elevadores',uno:'Elevador o puesto',elegir:false,nuevo:'Elevador 3'}};
+const REGLAS0={buf:0,antel:60,dias:21};
+const ESTADOS_T=['Cita confirmada','Coche recibido','En diagnosis','Esperando piezas','En reparación','Listo para recoger','Entregado'];
+const DCORTO=['D','L','M','X','J','V','S'];
+function recInicial(neg,serv){const all=serv.map(s=>s.id),id=L=>{const r=serv.filter(s=>L.includes(s.n)).map(s=>s.id);return r.length?r:all};
+  if(neg==='peluqueria')return[{id:nid(),n:'Nuria',on:true,dias:[2,3,4,5,6],serv:all},{id:nid(),n:'Dani',on:true,dias:[2,3,4,5],serv:id(['Corte hombre','Arreglo de barba','Corte mujer','Peinado'])},{id:nid(),n:'Sara',on:true,dias:[3,4,5,6],serv:id(['Corte mujer','Color','Mechas','Peinado'])}];
+  return[{id:nid(),n:'Elevador 1',on:true,dias:[1,2,3,4,5],serv:id(['Cambio de aceite y filtros','Revisión pre-ITV','Frenos','Neumáticos','Aire acondicionado'])},{id:nid(),n:'Elevador 2',on:true,dias:[1,2,3,4,5],serv:id(['Cambio de aceite y filtros','Frenos','Neumáticos'])},{id:nid(),n:'Puesto de diagnosis',on:true,dias:[1,2,3,4,5],serv:id(['Diagnosis electrónica','Revisión pre-ITV','Aire acondicionado'])}];
+}
+const recs=db=>db.cfg.rec||[];
+const activa=c=>c.estado!=='cancelada'&&c.estado!=='noshow';
+const recN=(db,id)=>(recs(db).find(r=>r.id===id)||{n:''}).n;
+function aptos(db,s,f){const w=parse(f).getDay();return recs(db).filter(r=>r.on&&r.serv.includes(s.id)&&r.dias.includes(w))}
+function libreR(db,r,f,t,d,excl){const b=db.cfg.reglas.buf;return!db.citas.some(c=>c.f===f&&c.rec===r.id&&activa(c)&&c.id!==excl&&t<c.t+c.d+b&&t+d+b>c.t)}
+function recOpc(db,s,f,t,pref,excl){const carga=r=>db.citas.filter(c=>c.f===f&&c.rec===r.id&&activa(c)).length;
+  return aptos(db,s,f).filter(r=>(!pref||r.id===pref)&&libreR(db,r,f,t,s.d,excl)).sort((a,b)=>carga(a)-carga(b))}
+const recPara=(db,s,f,t,pref,excl)=>recOpc(db,s,f,t,pref,excl)[0]||null;
+function huecosS(db,f,s,pref,staff){const R=db.cfg.reglas,h=hoy();if(!staff&&(f<h||f>addD(h,R.dias)))return[];
+  const k=Math.round((parse(f)-parse(h))/864e5),lim=staff?-1e9:ahoraMin()+R.antel-k*1440;
+  return slotsBase(db,f,s.d).filter(t=>t>=lim&&recPara(db,s,f,t,pref))}
+const matK=m=>String(m||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+const CAMPOS_G=['bN','bP','bT','bE','bC','bM','bMa','bKm','bSi','bDe','bEs','bPv','bO','bL'];
+function pintarReserva(){
+  if(esRest())return pintarReservaRest();
+  const db=getDB(),N=NEGOCIOS[S.neg],RT=REC_TXT[S.neg],serv=db.cfg.servicios.filter(s=>s.r),full=tiene(S.plan,'completo'),taller=S.neg==='taller',R=db.cfg.reglas;
+  if(!serv.length){$('#bk').innerHTML='<p class="note">Ahora mismo no hay servicios reservables.</p>';$('#bform').innerHTML='';return}
+  const guard=$('#bN')?leerForm(CAMPOS_G):null;
+  if(!B.s||!serv.some(s=>s.id===B.s))B.s=serv[0].id;const s=serv.find(x=>x.id===B.s);
+  const quien=RT.elegir?recs(db).filter(r=>r.on&&r.serv.includes(s.id)):[];if(B.r&&!quien.some(r=>r.id===B.r))B.r=null;const pref=RT.elegir?B.r:null;
+  const H=f=>huecosS(db,f,s,pref),nd=Math.min(R.dias,60)+1;
+  if(!B.f||!H(B.f).length){B.f=null;for(let i=0;i<nd;i++){const f=addD(hoy(),i);if(H(f).length){B.f=f;break}}}
+  const h=B.f?H(B.f):[];if(B.t!=null&&!h.includes(B.t))B.t=null;
+  let dias='';for(let i=0;i<nd;i++){const f=addD(hoy(),i),d=parse(f),n=H(f).length,cl=!rangos(db,f).length;
+    dias+=`<button type="button" class="chip${cl||!n?' x':''}" data-f="${f}" aria-pressed="${B.f===f}" ${!n?'disabled':''}><small>${i===0?'hoy':i===1?'mañana':DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${cl?'cerrado':n?n+' libres':'completo'}</small></button>`}
+  const g=[['Mañana',h.filter(t=>t<840)],['Tarde',h.filter(t=>t>=840)]].filter(x=>x[1].length);
+  let k=1;const paso=()=>k++;
+  $('#bk').innerHTML=`<div class="step">${paso()} · Elige servicio</div><div class="chips">${serv.map(x=>`<button type="button" class="chip" data-s="${x.id}" aria-pressed="${x.id===B.s}">${esc(x.n)}<small>${x.d} min · ${precioTxt(x)}</small></button>`).join('')}</div>
+   ${quien.length>1?`<div class="step">${paso()} · ¿Con quién?</div><div class="chips">${[{id:'',n:'Me da igual'}].concat(quien).map(r=>`<button type="button" class="chip" data-r="${r.id}" aria-pressed="${(B.r||'')===r.id}">${r.id?'<span class="av">'+esc(r.n[0])+'</span> ':''}${esc(r.n)}${r.id?`<small>${r.dias.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>DCORTO[d]).join(' ')}</small>`:'<small>el primero libre</small>'}</button>`).join('')}</div>`:''}
+   <div class="step">${paso()} · Elige día</div><div class="days">${dias}</div>
+   ${full&&db.auto.espera?'<p style="margin:10px 0 0"><button type="button" class="btn g s" id="bW">¿No hay hueco cuando quieres? Apúntate a la lista de espera</button></p>':''}
+   <div class="step">${paso()} · Elige hora${B.f?' · '+largo(B.f):''}</div>${g.length?g.map(([n,l])=>`<p class="note" style="margin:6px 0">${n}</p><div class="slots">${l.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${B.t===t}">${hm(t)}</button>`).join('')}</div>`).join(''):`<p class="note">No quedan huecos${pref?' con '+esc(recN(db,pref))+'. Prueba con «Me da igual»':''} en los próximos días.</p>`}`;
+  const ok=B.f&&B.t!=null,color=/color|mecha|tinte|balayage/i.test(s.n);
+  const rr=ok?recPara(db,s,B.f,B.t,pref):null;
+  $('#bform').innerHTML=`<h3>${ok?hm(B.t)+' · '+largo(B.f):'Tus datos'}</h3><p class="note" style="margin:0">${ok?esc(s.n)+', '+s.d+' min'+(RT.elegir&&rr?' · con '+esc(rr.n):''):'Elige el servicio, el día y la hora.'}</p>
+   <p class="note" style="margin:8px 0 0">Los campos con <i class="req">*</i> son obligatorios.</p>
+   <label for="bN">Nombre y apellidos <i class="req">*</i></label><input id="bN" maxlength="60" autocomplete="name" aria-describedby="eN"><p class="ferr" id="eN"></p>
+   <label for="bT">Teléfono móvil <i class="req">*</i></label><div class="row" style="flex-wrap:nowrap;gap:6px"><select id="bP" aria-label="Prefijo del país" style="flex:0 0 7.2em">${PREFIJOS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><input id="bT" type="tel" inputmode="tel" maxlength="20" placeholder="600 000 000" autocomplete="tel-national" aria-describedby="eT"></div><p class="ferr" id="eT"></p>
+   <label for="bE">Email ${full?'(te llega la confirmación y el recordatorio)':'<span class="note">(opcional)</span>'}</label><input id="bE" type="email" maxlength="80" placeholder="tu@email.com" autocomplete="email" aria-describedby="eE"><p class="ferr" id="eE"></p>
+   ${taller?`<div class="row e" style="gap:0 10px"><div style="flex:1 1 130px"><label for="bM">Matrícula <i class="req">*</i></label><input id="bM" maxlength="12" placeholder="1234 ABC" style="text-transform:uppercase" autocomplete="off" aria-describedby="eM"></div><div style="flex:2 1 160px"><label for="bMa">Marca y modelo</label><input id="bMa" maxlength="40" placeholder="Seat León 2018"></div><div style="flex:1 1 100px"><label for="bKm">Kilómetros</label><input id="bKm" type="number" inputmode="numeric" min="0" max="2000000" placeholder="85000"></div></div><p class="ferr" id="eM"></p>
+   <label for="bSi">¿Qué le pasa o qué necesitas? <span class="note">(opcional)</span></label><textarea id="bSi" rows="2" maxlength="300" placeholder="Ruido al frenar, testigo encendido…"></textarea>
+   <fieldset class="ckg"><legend>Mientras lo revisamos</legend><label class="ck"><input type="radio" name="bQ" id="bDe" checked> Dejo el coche y lo recojo cuando me aviséis</label><label class="ck"><input type="radio" name="bQ" id="bEs"> Espero en el taller</label></fieldset>`
+   :`<label class="ck" style="margin-top:12px"><input type="checkbox" id="bPv"> Es mi primera vez aquí</label>
+   <label for="bO">Notas para tu profesional <span class="note">(opcional)</span></label><textarea id="bO" rows="2" maxlength="300" placeholder="Largo del pelo, color actual, alergias…"></textarea>
+   ${color?'<p class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Prueba de alergia</b>Si es tu primera vez con tinte o hace más de 6 meses del último, pásate 48 h antes para hacer la prueba (es gratis y tarda 5 minutos).</p>':''}`}
+   <label for="bC">Código de descuento <span class="note">(opcional)</span></label><div class="row" style="flex-wrap:nowrap"><input id="bC" maxlength="20" placeholder="Si tienes uno" autocomplete="off" style="text-transform:uppercase"><button class="btn g s" type="button" id="bCa">Aplicar</button></div>
+   <p class="note" id="bCm" style="margin:6px 0 0">${ok&&s.p?'Precio: <strong>'+precioTxt(s)+'</strong>':''}</p>
+   <label class="ck" style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="bL" aria-describedby="eL" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Acepto que ${esc(db.cfg.nombre)} guarde mis datos solo para gestionar esta cita. <i class="req">*</i></span></label><p class="ferr" id="eL"></p>
+   <button class="btn" type="submit" style="margin-top:10px;width:100%" ${ok?'':'disabled'}>Confirmar cita</button><p class="ferr" id="bErr" role="alert"></p>`;
+  if(guard)ponerForm(guard);
+  $('#bk').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id==='bW'){listaEspera(db,s);return}
+    if(b.dataset.s){B.s=b.dataset.s;B.t=null}else if(b.dataset.r!=null){B.r=b.dataset.r||null;B.t=null}else if(b.dataset.f){B.f=b.dataset.f;B.t=null}else if(b.dataset.t){B.t=+b.dataset.t}
+    pintarReserva();if(b.dataset.t&&innerWidth<860)$('#bform').scrollIntoView({block:'start'})};
+  $('#bform').oninput=e=>{const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const m=document.getElementById(t.getAttribute('aria-describedby'));if(m)m.textContent=''}};
+  $('#bCa').onclick=()=>{const[kc,m]=codigoOK(db,$('#bC').value);$('#bC').value=$('#bC').value.trim().toUpperCase();
+    $('#bCm').innerHTML=kc?'✅ Código <strong>'+esc(kc.c)+'</strong> aplicado: '+descTxt(kc)+' de descuento'+(ok&&s.p?'. Precio: <s>'+euros(s.p)+'</s> <strong>'+euros(conDesc(s.p,kc))+'</strong>':''):'<span style="color:var(--bad)">'+esc(m||'Escribe un código.')+'</span>'};
+  $('#bform').onsubmit=e=>{e.preventDefault();const v=leerForm(CAMPOS_G),err=[];
+    const marca=(id,eid,m)=>{$('#'+id).setAttribute('aria-invalid','true');$('#'+eid).textContent=m;err.push(id)};
+    ['eN','eT','eE','eL','bErr'].concat(taller?['eM']:[]).forEach(i=>$('#'+i).textContent='');CAMPOS_G.forEach(i=>{const x=$('#'+i);if(x)x.removeAttribute('aria-invalid')});
+    const nom=v.bN.trim().replace(/\s+/g,' '),dig=v.bT.replace(/\D/g,'');
+    if(nom.length<2)marca('bN','eN','Escribe tu nombre.');
+    if(v.bP==='34'?!/^[6789]\d{8}$/.test(dig):(dig.length<6||dig.length>14))marca('bT','eT',v.bP==='34'?'Escribe un teléfono español de 9 cifras (empieza por 6, 7, 8 o 9).':'Revisa el teléfono: entre 6 y 14 cifras, sin el prefijo.');
+    const em=v.bE.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))marca('bE','eE','Revisa el email (ejemplo: nombre@gmail.com).');
+    const mat=taller?matK(v.bM):'';if(taller&&(mat.length<4||mat.length>10))marca('bM','eM','Escribe la matrícula (ejemplo: 1234 ABC).');
+    if(!v.bL)marca('bL','eL','Necesitamos tu permiso para guardar la cita.');
+    if(err.length){$('#'+err[0]).focus();return}
+    const[kc,km]=codigoOK(db,v.bC);if(v.bC.trim()&&!kc){$('#bErr').textContent=km;$('#bC').focus();return}
+    if(!B.f||B.t==null){$('#bErr').textContent='Elige día y hora.';return}
+    const telC='+'+v.bP+' '+dig,dup=db.citas.find(c=>c.f===B.f&&activa(c)&&telK(c.tel)===dig.slice(-9)&&B.t<c.t+c.d&&B.t+s.d>c.t);
+    if(dup){$('#bErr').textContent=`Ya tienes una cita a esa hora (${hm(dup.t)}, ${dup.serv}). Si quieres cambiarla, llámanos al ${db.cfg.telefono}.`;return}
+    const r=recPara(db,s,B.f,B.t,pref);if(!r||!huecosS(db,B.f,s,pref).includes(B.t)){$('#bErr').textContent='Ese hueco se acaba de ocupar. Elige otro, por favor.';B.t=null;pintarReserva();return}
+    const A=db.auto,matF=taller?mat.replace(/^(\d{4})([A-Z]{3})$/,'$1 $2'):'';
+    const c={id:nid(),f:B.f,t:B.t,d:s.d,serv:s.n,p:kc?conDesc(s.p,kc):s.p,nombre:nom,tel:telC,email:em,extra:matF,rec:r.id,notas:taller?v.bSi.trim():v.bO.trim(),estado:'pendiente',origen:'web'};
+    if(taller){c.veh={marca:v.bMa.trim(),km:v.bKm?Math.round(+v.bKm):'',espera:v.bEs};c.estadoT=ESTADOS_T[0]}else c.primera=v.bPv;
+    if(kc){kc.usos++;c.desc=kc.c;c.pOrig=s.p}
+    if(full){c.emp=S.neg==='peluqueria'?r.n:(db.equipo.length?db.equipo[Math.floor(Math.random()*db.equipo.length)].n:'');if(A.senal)c.senal='pendiente'}
+    db.citas.push(c);upCliente(db,nom,telC,null);
+    const conf=full&&A.confirm&&em?mail(db,em,'Cita confirmada: '+largo(c.f)+' a las '+hm(c.t),'Hola '+nom.split(' ')[0]+', tu cita en '+db.cfg.nombre+' queda confirmada: '+c.serv+', '+largo(c.f)+' a las '+hm(c.t)+(RT.elegir?' con '+r.n:'')+'.'+(A.rec24?' Te la recordaremos el día antes.':'')+(c.senal?' Para confirmarla, envía una señal de '+euros(+A.senalImp)+' por Bizum al '+A.bizum+'.':''),'Confirmación',true):false;
+    $('#bok').innerHTML=`<div class="ticket"><strong>Cita ${c.senal?'apartada':'confirmada'}</strong><div class="big">${hm(c.t)}</div><div>${largo(c.f)} · ${esc(c.serv)}${RT.elegir?' · con '+esc(r.n):''}${taller?' · '+esc(matF):''}${c.desc&&c.pOrig?' · '+euros(c.p)+' con el código '+esc(c.desc):''}</div></div>
+     ${c.senal?`<div class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Falta la señal</b>Envía <strong>${euros(+A.senalImp)}</strong> por Bizum al <strong>${esc(A.bizum)}</strong> con tu nombre. El negocio la marca como recibida y tu cita queda confirmada. Se descuenta del precio final.</div>`:''}
+     ${conf?`<div class="msg"><b>Email a ${esc(em)} · simulado</b>Hola ${esc(nom.split(' ')[0])}, tu cita en ${esc(db.cfg.nombre)} queda confirmada: ${largo(c.f)} a las ${hm(c.t)}.</div>`:full&&!em?'<p class="note">Sin email no te llegan la confirmación ni el recordatorio.</p>':''}
+     ${taller&&full?'<p class="note">Puedes ver cómo va tu coche con el botón «¿Cómo va mi coche?», con tu matrícula y tu teléfono.</p>':''}
+     <p class="note">Abre el <strong>panel de administración</strong> (usuario ${esc(U())}, contraseña ${esc(K())}) para ver cómo le llega esta cita al negocio.</p>`;
+    B.t=null;pintarReserva();['bN','bT','bE','bC','bM','bMa','bKm','bSi','bO'].forEach(i=>{const x=$('#'+i);if(x)x.value=''});['bL','bPv'].forEach(i=>{const x=$('#'+i);if(x)x.checked=false});$('#bok').scrollIntoView({block:'nearest'})};
+}
+
+/* Seguimiento del coche (taller, plan Completo) */
+function seguimiento(db){
+  const m=modal(`<h3>¿Cómo va mi coche?</h3><p class="note" style="margin:0">Escribe la matrícula y el teléfono con el que pediste la cita.</p>
+   <form id="sgf"><label for="sgM">Matrícula</label><input id="sgM" maxlength="12" placeholder="1234 ABC" style="text-transform:uppercase"><label for="sgT">Teléfono</label><input id="sgT" type="tel" maxlength="20" placeholder="600 000 000">
+   <p class="ferr" id="sgE" role="alert"></p><div id="sgR"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit">Ver estado</button><button class="btn g" type="button" data-close>Cerrar</button></div></form>`);
+  m.querySelector('#sgf').onsubmit=e=>{e.preventDefault();const mk=matK($('#sgM').value),tk=telK($('#sgT').value);$('#sgE').textContent='';$('#sgR').innerHTML='';
+    if(mk.length<4||tk.length<6){$('#sgE').textContent='Escribe la matrícula y el teléfono.';return}
+    const c=db.citas.filter(x=>matK(x.extra)===mk&&telK(x.tel)===tk&&x.estado!=='cancelada').sort((a,b)=>(b.f+pad(b.t)).localeCompare(a.f+pad(a.t)))[0];
+    if(!c){$('#sgE').textContent='No encontramos ninguna cita con esa matrícula y ese teléfono.';return}
+    const i=Math.max(0,ESTADOS_T.indexOf(c.estadoT||ESTADOS_T[0]));
+    $('#sgR').innerHTML=`<div class="card" style="margin-top:10px;padding:14px"><strong>${esc(c.extra)} · ${esc(c.serv)}</strong><br><span class="note">Cita: ${largo(c.f)} a las ${hm(c.t)}</span><ol class="pasos">${ESTADOS_T.map((x,j)=>`<li class="${j<i?'ok':j===i?'now':''}">${x}</li>`).join('')}</ol>${i===5?'<p class="msg"><b>¡Listo!</b>Puedes pasar a recogerlo en horario de apertura.</p>':''}</div>`};
+}
+
+/* ---------- Panel: Agenda (peluquería y taller) ---------- */
+function aAgenda(db){
+  const f=S.pdia,d=parse(f),lun=addD(f,-((d.getDay()+6)%7)),cl=db.cerrados.includes(f),serv=db.cfg.servicios.filter(s=>s.r),N=NEGOCIOS[S.neg],RT=REC_TXT[S.neg],taller=S.neg==='taller';
+  let wk='';for(let i=0;i<7;i++){const g=addD(lun,i),n=citasDe(db,g).filter(activa).length;wk+=`<button type="button" class="chip" data-d="${g}" aria-pressed="${g===f}" style="text-align:center;flex:1 0 58px"><small>${DIAS[parse(g).getDay()].slice(0,3)}</small><b style="display:block;font-size:20px">${parse(g).getDate()}</b><small>${rangos(db,g).length?n+(n===1?' cita':' citas'):'cerrado'}</small></button>`}
+  if(S.fr&&!recs(db).some(r=>r.id===S.fr))S.fr='';
+  const L=citasDe(db,f).filter(c=>!S.fr||c.rec===S.fr),full=tiene(S.plan,'completo');
+  const estTag=c=>c.estado==='atendida'?'<span class="tag ok">Atendida</span>':c.estado==='noshow'?'<span class="tag bad">No vino</span>':'';
+  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Citas hoy</span><b>${citasDe(db,hoy()).filter(activa).length}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div>${taller?`<div class="kpi"><span class="note">Coches listos para recoger</span><b>${db.citas.filter(c=>c.estadoT==='Listo para recoger').length}</b></div>`:''}</div>
+   <div class="card" style="margin-top:16px"><div class="row"><button class="btn g s" id="dp" type="button" aria-label="Semana anterior">‹</button><div class="row car" style="flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px" id="wk">${wk}</div><button class="btn g s" id="dn" type="button" aria-label="Semana siguiente">›</button></div>
+   <div class="row" style="margin-top:14px"><h3 style="margin:0;margin-right:auto;text-transform:capitalize">${largo(f)}</h3><button class="btn g s" id="dh" type="button">Hoy</button><button class="btn ${cl?'':'r'} s" id="dc" type="button">${cl?'Abrir este día':'Cerrar este día'}</button></div>
+   <div class="chips" id="fr" style="margin-top:10px">${[{id:'',n:'Todos'}].concat(recs(db)).map(r=>`<button type="button" class="chip" data-fr="${r.id}" aria-pressed="${(S.fr||'')===r.id}" style="min-height:38px;padding:6px 12px">${esc(r.n)}${r.id?` <small style="display:inline">${citasDe(db,f).filter(c=>c.rec===r.id&&activa(c)).length}</small>`:''}</button>`).join('')}</div>
+   <ul class="tl">${cl?'<li><time>—</time><span class="note">Día cerrado: la web no acepta reservas.</span></li>':''}${L.length?L.map(c=>`<li class="${c.estado!=='pendiente'?'done':''}"><time>${hm(c.t)}</time><span><strong>${esc(c.serv)}</strong> <span class="tag">${RT.elegir?'💇 ':'🔧 '}${esc(recN(db,c.rec)||'—')}</span> ${estTag(c)} ${c.origen==='web'?'<span class="tag">Web</span>':'<span class="tag warn">Teléfono</span>'} ${c.desc?'<span class="tag">🏷️ '+esc(c.desc)+'</span>':''} ${c.senal==='pendiente'?'<span class="tag warn">Señal pendiente</span>':c.senal==='ok'?'<span class="tag ok">Señal recibida</span>':''} ${c.primera?'<span class="tag ok">Primera vez</span>':''}
+      <br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${taller&&c.extra?' · <strong>'+esc(c.extra)+'</strong>':''}${c.veh&&c.veh.marca?' · '+esc(c.veh.marca):''}${c.veh&&c.veh.km?' · '+Number(c.veh.km).toLocaleString('es-ES')+' km':''}${c.veh?(c.veh.espera?' · <strong>espera en el taller</strong>':' · deja el coche'):''}</span>${c.estado==='pendiente'&&noShows(db,c.tel)?` <span class="tag bad">⚠️ No vino ${noShows(db,c.tel)} ${noShows(db,c.tel)>1?'veces':'vez'}</span>`:''}${c.notas?`<br><span class="note">💬 ${esc(c.notas)}</span>`:''}
+      ${taller&&c.estado!=='cancelada'?`<br><label class="note" style="display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-weight:600">Estado <select data-es="${c.id}" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px">${ESTADOS_T.map(x=>`<option${x===(c.estadoT||ESTADOS_T[0])?' selected':''}>${x}</option>`).join('')}</select></label>`:''}</span>
+     <span class="row">${c.estado==='pendiente'?`${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}<button class="btn g s" type="button" data-mv="${c.id}">Cambiar ${RT.elegir?'profesional':'puesto'}</button><button class="btn ok s" type="button" data-at="${c.id}">Atendida</button>${f<=hoy()?`<button class="btn g s" type="button" data-ns="${c.id}">No vino</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button>`:`<button class="btn g s" type="button" data-un="${c.id}">Deshacer</button>`}</span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin citas este día.</span></li>':'')}</ul>
+   <details style="margin-top:14px" id="addR"${S.addOpen?' open':''}><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">＋ Añadir cita por teléfono</summary>
+    <div class="row e"><div style="flex:1 1 180px"><label for="mS">Servicio</label><select id="mS">${serv.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select></div><div style="flex:1 1 150px"><label for="mR">${RT.uno}</label><select id="mR"></select></div><div style="flex:1 1 100px"><label for="mH">Hora</label><select id="mH"></select></div></div>
+    <div class="row e"><div style="flex:1 1 160px"><label for="mN">Nombre *</label><input id="mN" maxlength="60"></div><div style="flex:1 1 140px"><label for="mT">Teléfono</label><input id="mT" type="tel" maxlength="20"></div>${N.extra?`<div style="flex:1 1 110px"><label for="mX">${N.extra.n}</label><input id="mX" maxlength="12" placeholder="${N.extra.ph}"></div>`:''}<button class="btn" type="button" id="mA">Añadir</button></div>
+    <p class="note">Solo salen las horas libres de ese ${RT.uno.toLowerCase()}: nunca se dan dos citas a la vez.</p></details></div>`;
+  const sv=()=>serv.find(x=>x.id===$('#mS').value);
+  const recOpt=()=>{const s=sv();const A=s?aptos(db,s,f):[];const prev=$('#mR').value;$('#mR').innerHTML=`<option value="">Automático</option>`+A.map(r=>`<option value="${r.id}"${r.id===prev?' selected':''}>${esc(r.n)}</option>`).join('');horas()};
+  const horas=()=>{const s=sv(),h=s?huecosS(db,f,s,$('#mR').value||null,true):[];$('#mH').innerHTML=h.length?h.map(t=>`<option value="${t}">${hm(t)}</option>`).join(''):'<option value="">Sin huecos</option>'};
+  if(serv.length)recOpt();$('#mS').onchange=recOpt;$('#mR').onchange=horas;
+  $('#addR').ontoggle=e=>{S.addOpen=e.target.open};
+  $('#fr').onclick=e=>{const b=e.target.closest('[data-fr]');if(b){S.fr=b.dataset.fr;aAgenda(db)}};
+  $('#wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.pdia=b.dataset.d;aAgenda(db)}};
+  $('#dp').onclick=()=>{S.pdia=addD(f,-7);aAgenda(db)};$('#dn').onclick=()=>{S.pdia=addD(f,7);aAgenda(db)};$('#dh').onclick=()=>{S.pdia=hoy();aAgenda(db)};
+  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas');aAgenda(db)};
+  const tl=$('#aBody').querySelector('.tl');
+  tl.onchange=e=>{const s=e.target.closest('[data-es]');if(!s)return;const c=db.citas.find(x=>x.id===s.dataset.es);if(!c)return;c.estadoT=s.value;
+    if(s.value==='Listo para recoger'){const ok=full&&c.email&&mail(db,c.email,'Tu coche está listo','Hola '+c.nombre.split(' ')[0]+', tu coche ('+c.extra+') ya está listo en '+db.cfg.nombre+'. Puedes pasar a recogerlo.','Coche listo');toast(ok?'Aviso enviado al cliente por email (simulado)':'Estado: listo para recoger')}
+    else if(s.value==='Entregado'){if(c.estado==='pendiente'){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f)}toast('Coche entregado: cita atendida')}else toast('Estado: '+s.value.toLowerCase());aAgenda(db)};
+  tl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=db.citas.find(x=>x.id===(b.dataset.at||b.dataset.ca||b.dataset.se||b.dataset.ns||b.dataset.mv||b.dataset.un));if(!c)return;const A=db.auto;
+    if(b.dataset.mv)return cambiarRec(db,c);
+    if(b.dataset.se){c.senal='ok';toast('Señal marcada como recibida: cita confirmada')}
+    else if(b.dataset.at){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f);if(taller)c.estadoT='Entregado';
+      const r=full&&A.resena&&c.email?mail(db,c.email,'¿Qué tal tu visita?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? '+A.resenaUrl,'Reseña'):false;
+      toast(full?'Atendida: se suma la visita'+(r?' y se le pide una reseña por email (simulado)':''):'Cita marcada como atendida')}
+    else if(b.dataset.ns){c.estado='noshow';toast('Marcada como «no vino»: el hueco queda libre')}
+    else if(b.dataset.un){const s={id:null,d:c.d};const ocup=db.citas.some(x=>x!==c&&x.f===c.f&&x.rec===c.rec&&activa(x)&&c.t<x.t+x.d&&x.t<c.t+c.d);c.estado='pendiente';if(ocup){toast('Ese hueco ya está dado a otra cita: elige otro '+RT.uno.toLowerCase());return cambiarRec(db,c)}toast('Deshecho')}
+    else{c.estado='cancelada';c.cancPor='negocio';c.cancF=hoy();const w=avisarEspera(db,c);toast(w?'Cancelada. Aviso enviado por email a '+w.nombre+' (lista de espera)':'Cita cancelada: el hueco vuelve a estar libre en la web')}
+    aAgenda(db)};
+  $('#mA').onclick=()=>{const s=sv(),t=$('#mH').value,nom=$('#mN').value.trim(),tel=$('#mT').value.trim();
+    if(!s||t===''){toast('No hay huecos libres para ese servicio');return}if(!nom){toast('Escribe el nombre');$('#mN').focus();return}
+    const r=recPara(db,s,f,+t,$('#mR').value||null);if(!r){toast('Ese hueco ya no está libre');return horas()}
+    db.citas.push({id:nid(),f,t:+t,d:s.d,serv:s.n,p:s.p,nombre:nom,tel,extra:$('#mX')?$('#mX').value.trim().toUpperCase():'',rec:r.id,estado:'pendiente',origen:'teléfono',...(taller?{estadoT:ESTADOS_T[0],veh:{marca:'',km:'',espera:false}}:{}),...(full&&S.neg==='peluqueria'?{emp:r.n}:{})});
+    upCliente(db,nom,tel,null);toast('Cita añadida con '+r.n);aAgenda(db)};
+}
+function cambiarRec(db,c){const RT=REC_TXT[S.neg],s={id:(db.cfg.servicios.find(x=>x.n===c.serv)||{}).id,d:c.d};
+  const O=(s.id?recOpc(db,s,c.f,c.t,null,c.id):recs(db).filter(r=>r.on&&libreR(db,r,c.f,c.t,c.d,c.id))).filter(r=>r.id!==c.rec||!db.citas.some(x=>x!==c&&x.f===c.f&&x.rec===c.rec&&activa(x)&&c.t<x.t+x.d&&x.t<c.t+c.d));
+  const m=modal(`<h3>Cambiar ${RT.uno.toLowerCase()}</h3><p class="note" style="margin:0">${esc(c.nombre)} · ${esc(c.serv)} · ${largo(c.f)} a las ${hm(c.t)}. Ahora: <strong>${esc(recN(db,c.rec)||'—')}</strong>.</p>
+   ${O.length?`<form id="crf"><div style="margin-top:10px">${O.map((r,i)=>`<label class="ck"><input type="radio" name="cr" value="${r.id}"${i?'':' checked'}> ${esc(r.n)}</label>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" type="submit">Cambiar</button><button class="btn g" type="button" data-close>Cancelar</button></div></form>`:`<p>No hay otro ${RT.uno.toLowerCase()} libre a esa hora que haga este servicio.</p><button class="btn g" type="button" data-close>Cerrar</button>`}`);
+  const fm=m.querySelector('#crf');if(fm)fm.onsubmit=e=>{e.preventDefault();const r=recs(db).find(x=>x.id===fm.querySelector('input:checked').value);
+    if(!libreR(db,r,c.f,c.t,c.d,c.id)){toast('Se acaba de ocupar');cerrarModal();return}c.rec=r.id;if(c.emp&&S.neg==='peluqueria')c.emp=r.n;cerrarModal();toast('Cambiado a '+r.n);aAgenda(db)};
+}
+
+/* ---------- Panel: Profesionales / Elevadores ---------- */
+function aRec(db){const RT=REC_TXT[S.neg],L=recs(db),serv=db.cfg.servicios.filter(s=>s.r),R=db.cfg.reglas,taller=S.neg==='taller';
+  const fut=id=>db.citas.filter(c=>c.rec===id&&c.f>=hoy()&&c.estado==='pendiente').length;
+  const nadie=serv.filter(s=>!L.some(r=>r.on&&r.serv.includes(s.id)));
+  const opt=(v,A)=>A.map(([k,n])=>`<option value="${k}"${+k===+v?' selected':''}>${n}</option>`).join('');
+  $('#aBody').innerHTML=`<div class="card"><h3>Cómo funciona</h3><p class="note" style="margin:0">${taller?'Cada elevador o puesto atiende un coche cada vez. Marca qué trabajos se pueden hacer en cada uno y qué días está disponible: la web solo ofrece las horas en que hay un puesto libre que sirva para ese trabajo.':'Cada profesional atiende a un cliente cada vez. Marca qué servicios hace y qué días trabaja: el cliente puede elegir con quién, o «Me da igual» y se le da el primero libre.'} Nunca se dan dos citas al mismo ${RT.uno.toLowerCase()} a la vez.</p>
+    ${nadie.length?`<p class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Ojo</b>Nadie hace: ${nadie.map(s=>esc(s.n)).join(', ')}. Esos servicios no se pueden reservar online.</p>`:''}</div>
+   <div class="rgrid2" id="rl">${L.map(r=>`<div class="card rc${r.on?'':' off'}" data-id="${r.id}"><div class="row"><input data-f="n" value="${esc(r.n)}" maxlength="30" aria-label="Nombre" style="flex:1 1 140px;font-weight:700"><label class="ck" style="margin:0"><input type="checkbox" data-f="on" ${r.on?'checked':''}> Activo</label></div>
+     <p class="step">${taller?'Días disponible':'Días que trabaja'}</p><div class="chips dsem">${[1,2,3,4,5,6,0].map(w=>`<label class="chip ck2" title="${DIAS[w]}"><input type="checkbox" data-d="${w}" ${r.dias.includes(w)?'checked':''}> ${DCORTO[w]}</label>`).join('')}</div>
+     <p class="step">${taller?'Trabajos que se hacen aquí':'Servicios que hace'}</p><div class="agrid">${serv.map(s=>`<label class="ck"><input type="checkbox" data-s="${s.id}" ${r.serv.includes(s.id)?'checked':''}> ${esc(s.n)}</label>`).join('')}</div>
+     <div class="row" style="margin-top:8px"><span class="note" style="margin-right:auto">${fut(r.id)} citas próximas</span><button class="btn r s" type="button" data-del>Quitar</button></div></div>`).join('')}</div>
+   <div class="card" style="margin-top:16px"><div class="row e"><div style="flex:1 1 200px"><label for="rN">Añadir ${RT.uno.toLowerCase()}</label><input id="rN" maxlength="30" placeholder="${RT.nuevo}"></div><button class="btn" id="rA" type="button">Añadir</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Reglas de las citas online</h3><div class="rgrid">
+    <div><label for="gB">Tiempo entre citas</label><select id="gB">${opt(R.buf,[[0,'Sin margen'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min']])}</select></div>
+    <div><label for="gA">Antelación mínima</label><select id="gA">${opt(R.antel,[[0,'Sin mínimo'],[30,'30 min'],[60,'1 hora'],[120,'2 horas'],[240,'4 horas'],[1440,'1 día']])}</select></div>
+    <div><label for="gD">Se puede reservar con</label><select id="gD">${opt(R.dias,[[7,'1 semana'],[14,'2 semanas'],[21,'3 semanas'],[30,'1 mes'],[60,'2 meses']])}</select></div></div>
+    <p class="note">«Tiempo entre citas» deja un margen para ${taller?'sacar el coche y limpiar el puesto':'limpiar y preparar el puesto'} entre un cliente y el siguiente.</p><button class="btn" id="gS" type="button">Guardar reglas</button></div>`;
+  $('#rl').onchange=e=>{const i=e.target,c=i.closest('.rc'),r=L.find(x=>x.id===c.dataset.id);if(!r)return;
+    if(i.dataset.f==='on'){r.on=i.checked;const n=fut(r.id);toast(r.on?r.n+' activo':r.n+' desactivado'+(n?`: sus ${n} citas próximas se mantienen`:''));return aRec(db)}
+    if(i.dataset.f==='n'){const v=i.value.trim();if(!v){i.value=r.n;toast('El nombre no puede quedar vacío');return}r.n=v;toast('Guardado');return}
+    if(i.dataset.d!=null){const w=+i.dataset.d;r.dias=i.checked?[...new Set(r.dias.concat(w))]:r.dias.filter(x=>x!==w);toast('Días guardados');return}
+    if(i.dataset.s){r.serv=i.checked?[...new Set(r.serv.concat(i.dataset.s))]:r.serv.filter(x=>x!==i.dataset.s);toast('Guardado');return aRec(db)}};
+  $('#rl').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=L.find(x=>x.id===b.closest('.rc').dataset.id),n=fut(r.id);
+    if(n){toast(`${r.n} tiene ${n} cita${n>1?'s':''} próxima${n>1?'s':''}. Cámbialas en la Agenda o desactívalo.`);return}
+    if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='¿Seguro?';return}db.cfg.rec=L.filter(x=>x!==r);toast(r.n+' quitado');aRec(db)};
+  $('#rA').onclick=()=>{const v=$('#rN').value.trim();if(!v){toast('Escribe el nombre');return}if(L.some(r=>r.n.toLowerCase()===v.toLowerCase())){toast('Ya existe');return}
+    L.push({id:nid(),n:v,on:true,dias:[1,2,3,4,5,6].filter(w=>(db.cfg.horario[w]||[]).length),serv:serv.map(s=>s.id)});toast(v+' añadido: marca sus días y servicios');aRec(db)};
+  $('#gS').onclick=()=>{Object.assign(R,{buf:+$('#gB').value,antel:+$('#gA').value,dias:+$('#gD').value});toast('Reglas guardadas: la web ya las usa')};
 }
 
 /* ===================== LOGIN DE PRUEBA ===================== */
@@ -648,11 +1276,15 @@ function login(){
 }
 
 /* ===================== PANEL DE ADMINISTRACIÓN ===================== */
-const TABS=[
-  ['resumen','Resumen','basico'],['agenda','Agenda','pro'],['web','Mi web','basico'],['servicios','Servicios y precios','basico'],['horario','Horario','basico'],['cerrados','Días cerrados','pro'],['descuentos','Códigos de descuento','pro'],
-  ['clientes','Clientes','completo'],['avisos','Emails automáticos','completo'],['fid','Puntos, bonos y vales','completo'],['espera','Lista de espera','completo'],['equipo','Equipo y fichaje','completo'],['stats','Estadísticas','completo'],['facturas','Facturas','completo'],['excel','Exportar a Excel','completo']
-];
+function TABSF(){const r=esRest();return[
+  ['resumen','Resumen','basico'],['agenda',r?'Reservas':'Agenda','pro'],...(r?[['mesas','Mesas','pro']]:[['rec',REC_TXT[S.neg].tab,'pro']]),['web','Mi web','basico'],['servicios',r?'Carta':'Servicios y precios','basico'],['horario','Horario','basico'],['cerrados','Días cerrados','basico'],...(r?[]:[['descuentos','Códigos de descuento','pro']]),
+  ['clientes','Clientes','completo'],['cancel','Cancelaciones','completo'],['stock',r?'Inventario':'Stock','completo'],['avisos','Emails automáticos','completo'],['fid','Puntos, bonos y vales','completo'],['espera','Lista de espera','completo'],['equipo','Equipo y fichaje','completo'],['stats','Estadísticas','completo'],['facturas','Facturas','completo'],['excel','Exportar a Excel','completo']
+]}
 const LOCK={
+  rec:['👥','Profesionales, elevadores y puestos','Cada profesional (o elevador del taller) con sus servicios y sus días. El cliente elige con quién y nunca se dan dos citas a la vez al mismo.'],
+  mesas:['🪑','Mesas reales y combinaciones','Pon tus mesas, cuántas personas caben en cada una y cuáles se pueden juntar. La web asigna la mesa sola y nunca da la misma mesa dos veces.'],
+  cancel:['↩️','Cancelaciones','Tus clientes cancelan solos desde la web (con el plazo que tú pongas), ves los motivos y quién no se presenta, y el hueco se ofrece al momento a la lista de espera.'],
+  stock:['📦','Inventario y stock','Lleva la cuenta de lo que tienes en el almacén, con aviso cuando algo baja del mínimo y lista de la compra para mandar a tu proveedor por WhatsApp.'],
   agenda:['📅','Agenda y reservas online','Tus clientes reservan solos las 24 horas y tú ves todas las citas aquí, con el día y la semana a la vista.'],
   cerrados:['🏖️','Días cerrados y vacaciones','Cierra un día o una semana y la web deja de aceptar reservas al momento.'],
   clientes:['👥','Ficha de clientes','Cada cliente con su teléfono, sus visitas y su última cita, sin libretas.'],
@@ -671,17 +1303,17 @@ function pintarAdmin(){
   const db=getDB();if(!S.tab)S.tab=tiene(S.plan,'pro')?'agenda':'resumen';
   $('#admin').innerHTML=`<div class="abar"><div class="in"><div class="row ahead"><h2 style="font-size:24px;margin-right:auto">Panel · ${esc(db.cfg.nombre)}</h2><span class="tag">Plan ${PLANES[S.plan].n}</span><button class="btn g s" id="aOut" type="button">Salir</button></div>
    <div class="demo-warn"><strong>Modo demostración.</strong> Cambia lo que quieras<span class="lg"> y mira el resultado en la web. Al recargar la página o abrir el enlace, todo vuelve a estar como al principio</span>: no se guarda nada.</div>
-   <div class="tabsw"><div class="tabs" role="tablist">${TABS.map(([k,n,min])=>`<button type="button" role="tab" data-tab="${k}" class="${S.tab===k?'on':''} ${tiene(S.plan,min)?'':'lock'}" aria-selected="${S.tab===k}">${tiene(S.plan,min)?'':'🔒 '}${n}</button>`).join('')}</div></div></div></div>
+   <div class="tabsw"><div class="tabs" role="tablist">${TABSF().map(([k,n,min])=>`<button type="button" role="tab" data-tab="${k}" class="${S.tab===k?'on':''} ${tiene(S.plan,min)?'':'lock'}" aria-selected="${S.tab===k}">${tiene(S.plan,min)?'':'🔒 '}${n}</button>`).join('')}</div></div></div></div>
    <section class="band" style="padding-top:24px"><div class="in" id="aBody"></div></section>`;
   $('#aOut').onclick=()=>{S.adm=false;pintar();scrollTo(0,0)};
   {const tb=$('#admin .tabs'),on=tb.querySelector('.on');if(on)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2;
    const fade=()=>{tb.parentNode.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.parentNode.classList.toggle('ini',tb.scrollLeft<=4)};tb.onscroll=fade;fade()}
   $('#admin .tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;pintarAdmin()}};
-  const min=TABS.find(t=>t[0]===S.tab)[2];
+  if(!TABSF().some(t=>t[0]===S.tab))S.tab=tiene(S.plan,'pro')?'agenda':'resumen';const min=TABSF().find(t=>t[0]===S.tab)[2];
   if(!tiene(S.plan,min)){const L=LOCK[S.tab],sig=min;
     $('#aBody').innerHTML=`<div class="card lockcard"><div class="ic">${L[0]}</div><h3 style="font-size:24px">${L[1]}</h3><p style="max-width:32em;margin:8px auto 18px;color:var(--mute)">${L[2]}</p><p>Incluido en el plan <strong>${PLANES[sig].n}</strong> (${PLANES[sig].precio}).</p><button class="btn" type="button" id="up">Ver la demo del plan ${PLANES[sig].n}</button></div>`;
     $('#up').onclick=()=>{const t=S.tab;irA(S.neg,sig);S.adm=true;S.tab=t;pintar()};return}
-  ({resumen:aResumen,agenda:aAgenda,web:aWeb,servicios:aServicios,horario:aHorario,cerrados:aCerrados,descuentos:aDescuentos,clientes:aClientes,fid:aFid,avisos:aAvisos,espera:aEspera,equipo:aEquipo,stats:aStats,facturas:aFacturas,excel:aExcel})[S.tab](db);
+  ({resumen:aResumen,agenda:esRest()?aAgendaRest:aAgenda,mesas:aMesas,rec:aRec,cancel:aCancel,stock:aStock,web:aWeb,servicios:esRest()?aCarta:aServicios,horario:aHorario,cerrados:aCerrados,descuentos:aDescuentos,clientes:aClientes,fid:aFid,avisos:aAvisos,espera:aEspera,equipo:aEquipo,stats:aStats,facturas:aFacturas,excel:aExcel})[S.tab](db);
 }
 const citasDe=(db,f)=>db.citas.filter(c=>c.f===f&&c.estado!=='cancelada').sort((a,b)=>a.t-b.t);
 const nPend=db=>db.citas.filter(c=>c.estado==='pendiente'&&c.f>=hoy()).length;
@@ -689,49 +1321,39 @@ const nPend=db=>db.citas.filter(c=>c.estado==='pendiente'&&c.f>=hoy()).length;
 function aResumen(db){
   const e=estado(db);
   $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Estado ahora</span><b style="font-size:20px;color:${e.on?'var(--ok)':'var(--bad)'}">${e.on?'Abierto':'Cerrado'}</b><span class="note">${e.t}</span></div>
-   <div class="kpi"><span class="note">${NEGOCIOS[S.neg].tituloServ}</span><b>${db.cfg.servicios.length}</b><span class="note">publicados en la web</span></div>
+   <div class="kpi"><span class="note">${esRest()?'Platos en la carta':NEGOCIOS[S.neg].tituloServ}</span><b>${esRest()?db.cfg.carta.platos.filter(p=>p.on).length:db.cfg.servicios.length}</b><span class="note">publicados en la web</span></div>
    <div class="kpi"><span class="note">Teléfono en la web</span><b style="font-size:20px">${esc(db.cfg.telefono)}</b></div></div>
-   <div class="card" style="margin-top:16px"><h3>Con el plan ${PLANES.basico.n} puedes</h3><ul style="margin:0;padding-left:18px"><li>Cambiar el nombre, la frase de portada, el teléfono y la dirección en <strong>Mi web</strong>.</li><li>Añadir, quitar y cambiar precios en <strong>Servicios y precios</strong>.</li><li>Cambiar tu horario: la web dice sola si estás abierto o cerrado.</li></ul>
+   <div class="card" style="margin-top:16px"><h3>Con el plan ${PLANES.basico.n} puedes</h3><ul style="margin:0;padding-left:18px"><li>Cambiar textos, fotos, opiniones y lo que se ve en <strong>Mi web</strong>.</li><li>${esRest()?'Llevar tu <strong>Carta</strong>: categorías, platos, precios, alérgenos, ocultar platos o marcarlos como agotados.':'Añadir, quitar y cambiar precios en <strong>Servicios y precios</strong>.'}</li><li>Cambiar tu horario y cerrar días de vacaciones: la web dice sola si estás abierto o cerrado.</li></ul><p class="note">Todo lo cambias tú, sin depender de nadie.</p>
    <p class="note">Las pestañas con 🔒 son de los planes superiores. Pulsa una para ver qué ofrecen.</p></div>`;
 }
 
-function aAgenda(db){
-  const f=S.pdia,d=parse(f),lun=addD(f,-((d.getDay()+6)%7)),cl=db.cerrados.includes(f),serv=db.cfg.servicios.filter(s=>s.r),N=NEGOCIOS[S.neg];
-  let wk='';for(let i=0;i<7;i++){const g=addD(lun,i),n=citasDe(db,g).length;wk+=`<button type="button" class="chip" data-d="${g}" aria-pressed="${g===f}" style="text-align:center;flex:1 0 58px"><small>${DIAS[parse(g).getDay()].slice(0,3)}</small><b style="display:block;font-size:20px">${parse(g).getDate()}</b><small>${rangos(db,g).length?n+' citas':'cerrado'}</small></button>`}
-  const L=citasDe(db,f),full=tiene(S.plan,'completo');
-  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Citas hoy</span><b>${citasDe(db,hoy()).length}</b></div><div class="kpi"><span class="note">Pendientes desde hoy</span><b>${nPend(db)}</b></div><div class="kpi"><span class="note">Reservadas por la web</span><b>${db.citas.filter(c=>c.origen==='web'&&c.estado!=='cancelada').length}</b><span class="note">sin coger el teléfono</span></div></div>
-   <div class="card" style="margin-top:16px"><div class="row"><button class="btn g s" id="dp" type="button" aria-label="Semana anterior">‹</button><div class="row car" style="flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px" id="wk">${wk}</div><button class="btn g s" id="dn" type="button" aria-label="Semana siguiente">›</button></div>
-   <div class="row" style="margin-top:14px"><h3 style="margin:0;margin-right:auto;text-transform:capitalize">${largo(f)}</h3><button class="btn g s" id="dh" type="button">Hoy</button><button class="btn ${cl?'':'r'} s" id="dc" type="button">${cl?'Abrir este día':'Cerrar este día'}</button></div>
-   <ul class="tl">${cl?'<li><time>—</time><span class="note">Día cerrado: la web no acepta reservas.</span></li>':''}${L.length?L.map(c=>`<li class="${c.estado==='atendida'?'done':''}"><time>${hm(c.t)}</time><span><strong>${esc(c.serv)}</strong> ${c.estado==='atendida'?'<span class="tag ok">Atendida</span>':''} ${c.origen==='web'?'<span class="tag">Web</span>':'<span class="tag warn">Teléfono</span>'} ${c.desc?'<span class="tag">🏷️ '+esc(c.desc)+'</span>':''} ${c.senal==='pendiente'?'<span class="tag warn">Señal pendiente</span>':c.senal==='ok'?'<span class="tag ok">Señal recibida</span>':''} ${full&&c.emp?'<span class="tag">'+esc(c.emp)+'</span>':''}<br><span class="note">${esc(c.nombre)} · ${esc(c.tel)}${c.extra?' · '+(N.extra.num?esc(c.extra)+' pers.':esc(c.extra)):''}</span></span>
-     <span class="row">${c.senal==='pendiente'?`<button class="btn g s" type="button" data-se="${c.id}">Señal recibida</button>`:''}${c.estado!=='atendida'?`<button class="btn ok s" type="button" data-at="${c.id}">Atendida</button>`:''}<button class="btn r s" type="button" data-ca="${c.id}">Cancelar</button></span></li>`).join(''):(!cl?'<li><time>—</time><span class="note">Sin citas este día.</span></li>':'')}</ul>
-   <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">Añadir cita por teléfono</summary>
-    <div class="row e"><div style="flex:1 1 180px"><label for="mS">${S.neg==='restaurante'?'Turno':'Servicio'}</label><select id="mS">${serv.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select></div><div style="flex:1 1 100px"><label for="mH">Hora</label><select id="mH"></select></div></div>
-    <div class="row e"><div style="flex:1 1 160px"><label for="mN">Nombre</label><input id="mN" maxlength="60"></div><div style="flex:1 1 140px"><label for="mT">Teléfono</label><input id="mT" type="tel" maxlength="20"></div>${N.extra?`<div style="flex:1 1 110px"><label for="mX">${N.extra.n}</label><input id="mX" maxlength="12" placeholder="${N.extra.ph}"></div>`:''}<button class="btn" type="button" id="mA">Añadir</button></div></details></div>`;
-  const horas=()=>{const s=serv.find(x=>x.id===$('#mS').value);const cap=N.cap;const h=s?slotsBase(db,f,s.d).filter(t=>ocupacion(db,f,t,s.d)<cap):[];$('#mH').innerHTML=h.length?h.map(t=>`<option value="${t}">${hm(t)}</option>`).join(''):'<option value="">Sin huecos</option>'};
-  if(serv.length)horas();$('#mS').onchange=horas;
-  $('#wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.pdia=b.dataset.d;aAgenda(db)}};
-  $('#dp').onclick=()=>{S.pdia=addD(f,-7);aAgenda(db)};$('#dn').onclick=()=>{S.pdia=addD(f,7);aAgenda(db)};$('#dh').onclick=()=>{S.pdia=hoy();aAgenda(db)};
-  $('#dc').onclick=()=>{db.cerrados=cl?db.cerrados.filter(x=>x!==f):db.cerrados.concat(f);toast(cl?'Día abierto de nuevo':'Día cerrado: la web ya no acepta reservas');aAgenda(db)};
-  $('#aBody').querySelector('.tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=db.citas.find(x=>x.id===(b.dataset.at||b.dataset.ca||b.dataset.se));if(!c)return;const A=db.auto;
-    if(b.dataset.se){c.senal='ok';toast('Señal marcada como recibida: cita confirmada')}
-    else if(b.dataset.at){c.estado='atendida';upCliente(db,c.nombre,c.tel,c.f);
-      const r=full&&A.resena&&c.email?mail(db,c.email,'¿Qué tal tu visita?','Gracias por venir a '+db.cfg.nombre+'. Si te gustó, ¿nos dejas una reseña en Google? '+A.resenaUrl,'Reseña'):false;
-      toast(full?'Atendida: se suma la visita'+(r?' y se le pide una reseña por email (simulado)':''):'Cita marcada como atendida')}
-    else{c.estado='cancelada';const w=full&&A.espera?db.espera.find(x=>x.f===c.f&&!x.avisada):null;
-      if(w&&mail(db,w.email,'¡Se ha liberado un hueco!','Hola '+w.nombre.split(' ')[0]+', se ha liberado un hueco el '+largo(c.f)+' a las '+hm(c.t)+' en '+db.cfg.nombre+'. Resérvalo antes que nadie desde la web.','Lista de espera')){w.avisada=true;toast('Cancelada. Aviso enviado por email a '+w.nombre+' (lista de espera)')}
-      else toast('Cita cancelada: el hueco vuelve a estar libre en la web')}aAgenda(db)};
-  $('#mA').onclick=()=>{const s=serv.find(x=>x.id===$('#mS').value),t=$('#mH').value,nom=$('#mN').value.trim(),tel=$('#mT').value.trim();
-    if(!s||t===''||!nom){toast('Elige hora y escribe el nombre');return}
-    db.citas.push({id:nid(),f,t:+t,d:s.d,serv:s.n,p:s.p,nombre:nom,tel,extra:$('#mX')?$('#mX').value.trim():'',estado:'pendiente',origen:'teléfono'});upCliente(db,nom,tel,null);toast('Cita añadida');aAgenda(db)};
-}
-
-function aWeb(db){const C=db.cfg;
-  $('#aBody').innerHTML=`<div class="card" style="max-width:640px"><h3>Datos de tu web</h3><p class="note" style="margin:0">Cambia un texto y pulsa Guardar: lo verás al momento en la web.</p>
+function aWeb(db){const C=db.cfg,N=NEGOCIOS[S.neg],SC=C.secc;
+  const fotoEd=(k,i,f)=>`<div class="fed" data-k="${k}" data-i="${i}">${foto(f.src,300,f.alt)}<div><strong>${k==='hero'?'Foto de portada':'Galería · foto '+(i+1)}</strong><input data-alt value="${esc(f.alt)}" maxlength="80" aria-label="Qué se ve en la foto" placeholder="Qué se ve en la foto" style="margin-top:6px"><div class="row" style="margin-top:6px;gap:6px"><label class="btn g s" style="margin:0">Cambiar foto<input type="file" accept="image/*" data-file hidden></label>${k==='g'?'<button class="btn r s" type="button" data-fdel>Quitar</button>':''}</div></div></div>`;
+  $('#aBody').innerHTML=`<div class="two"><div class="card"><h3>Datos de tu web</h3><p class="note" style="margin:0">Cambia un texto y pulsa Guardar: lo verás al momento en la web.</p>
    <label for="wN">Nombre del negocio</label><input id="wN" maxlength="40" value="${esc(C.nombre)}"><label for="wL">Frase de portada</label><textarea id="wL" rows="3" maxlength="200">${esc(C.lema)}</textarea>
    <label for="wT">Teléfono y WhatsApp</label><input id="wT" maxlength="20" value="${esc(C.telefono)}"><label for="wD">Dirección</label><input id="wD" maxlength="90" value="${esc(C.direccion)}">
-   <div class="row" style="margin-top:14px"><button class="btn" id="wS" type="button">Guardar</button><button class="btn g" id="wV" type="button">Ver la web</button></div></div>`;
-  $('#wS').onclick=()=>{const n=$('#wN').value.trim();if(!n){toast('El nombre no puede quedar vacío');return}C.nombre=n;C.lema=$('#wL').value.trim();C.telefono=$('#wT').value.trim()||C.telefono;C.direccion=$('#wD').value.trim()||C.direccion;toast('Guardado. Pulsa «Ver la web» para verlo');pintarAdmin()};
+   <label for="wS2">Título de la sección de ${esRest()?'la carta':'servicios'}</label><input id="wS2" maxlength="40" value="${esc(C.tituloServ||N.tituloServ)}">
+   <div class="row" style="margin-top:14px"><button class="btn" id="wS" type="button">Guardar</button><button class="btn g" id="wV" type="button">Ver la web</button></div></div>
+   <div class="card"><h3>Qué se ve en tu web</h3><label class="ck"><input type="checkbox" id="sG" ${SC.galeria?'checked':''}> Galería de fotos</label><label class="ck"><input type="checkbox" id="sO" ${SC.opiniones?'checked':''}> Opiniones de clientes</label><label class="ck"><input type="checkbox" id="sP" ${SC.porque?'checked':''}> «Por qué elegirnos»</label>
+    <p class="step">Por qué elegirnos (hasta 3 frases)</p>${[0,1,2].map(i=>`<input id="wP${i}" maxlength="70" value="${esc(C.porque[i]||'')}" aria-label="Frase ${i+1}" style="margin-bottom:6px">`).join('')}
+    <button class="btn" id="wSec" type="button" style="margin-top:8px">Guardar</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Fotos</h3><p class="note" style="margin:0">Sube fotos desde el móvil o el ordenador (JPG o PNG, máximo 5 MB). Se ven al momento en la web.</p><div class="fgrid" id="fts">${fotoEd('hero',0,C.fotos.hero)}${C.fotos.g.map((g,i)=>fotoEd('g',i,g)).join('')}</div>
+    ${C.fotos.g.length<6?'<label class="btn g" style="margin-top:12px">＋ Añadir foto a la galería<input type="file" accept="image/*" id="fNew" hidden></label>':'<p class="note">Máximo 6 fotos en la galería.</p>'}</div>
+   <div class="card" style="margin-top:16px"><h3>Opiniones de clientes</h3><p class="note" style="margin:0">Copia aquí tus mejores reseñas de Google.</p><div id="ops">${C.opiniones.map((o,i)=>`<div class="opr" data-i="${i}"><input data-on value="${esc(o.n)}" maxlength="40" placeholder="Nombre" aria-label="Nombre de quien opina"><textarea data-ot rows="2" maxlength="240" placeholder="Lo que dijo" aria-label="Opinión">${esc(o.t)}</textarea><button class="btn r s" type="button" data-od aria-label="Quitar opinión">✕</button></div>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn g" id="oA" type="button">＋ Añadir opinión</button><button class="btn" id="oS" type="button">Guardar opiniones</button></div></div>`;
+  const leerOps=()=>[...document.querySelectorAll('#ops .opr')].map(r=>({n:r.querySelector('[data-on]').value.trim(),t:r.querySelector('[data-ot]').value.trim()}));
+  $('#wS').onclick=()=>{const n=$('#wN').value.trim();if(!n){toast('El nombre no puede quedar vacío');return}C.nombre=n;C.lema=$('#wL').value.trim();C.telefono=$('#wT').value.trim()||C.telefono;C.direccion=$('#wD').value.trim()||C.direccion;C.tituloServ=$('#wS2').value.trim()||N.tituloServ;toast('Guardado. Pulsa «Ver la web» para verlo');pintarAdmin()};
   $('#wV').onclick=()=>{S.adm=false;pintar();scrollTo(0,0)};
+  $('#wSec').onclick=()=>{Object.assign(SC,{galeria:$('#sG').checked,opiniones:$('#sO').checked,porque:$('#sP').checked});C.porque=[0,1,2].map(i=>$('#wP'+i).value.trim()).filter(Boolean);toast('Guardado: la web ya lo muestra así');aWeb(db)};
+  $('#oA').onclick=()=>{C.opiniones=leerOps();C.opiniones.push({n:'',t:''});aWeb(db);const l=document.querySelector('#ops .opr:last-child input');if(l)l.focus()};
+  $('#ops').onclick=e=>{const b=e.target.closest('[data-od]');if(!b)return;C.opiniones=leerOps();C.opiniones.splice(+b.closest('.opr').dataset.i,1);toast('Opinión quitada');aWeb(db)};
+  $('#oS').onclick=()=>{const L=leerOps();if(L.some(o=>(o.n&&!o.t)||(!o.n&&o.t))){toast('Cada opinión necesita nombre y texto');return}C.opiniones=L.filter(o=>o.n&&o.t);toast('Opiniones guardadas');aWeb(db)};
+  const leer=(file,cb)=>{if(!file)return;if(!/^image\//.test(file.type)){toast('Eso no es una imagen');return}if(file.size>5*1024*1024){toast('La foto pesa más de 5 MB. Prueba con otra más pequeña.');return}const r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>toast('No se ha podido leer la foto');r.readAsDataURL(file)};
+  $('#fts').onchange=e=>{const i=e.target,fd=i.closest('.fed');if(!fd)return;const f=fd.dataset.k==='hero'?C.fotos.hero:C.fotos.g[+fd.dataset.i];
+    if(i.matches('[data-alt]')){f.alt=i.value.trim();toast('Descripción guardada');return}
+    if(i.matches('[data-file]'))leer(i.files[0],src=>{f.src=src;toast('Foto cambiada: ya sale en la web');aWeb(db)})};
+  $('#fts').onclick=e=>{const b=e.target.closest('[data-fdel]');if(!b)return;C.fotos.g.splice(+b.closest('.fed').dataset.i,1);toast('Foto quitada');aWeb(db)};
+  const fn=$('#fNew');if(fn)fn.onchange=()=>leer(fn.files[0],src=>{C.fotos.g.push({src,alt:'Foto de '+C.nombre});SC.galeria=true;toast('Foto añadida a la galería');aWeb(db)});
 }
 
 function aServicios(db){const pro=tiene(S.plan,'pro'),rest=S.neg==='restaurante';
@@ -742,7 +1364,7 @@ function aServicios(db){const pro=tiene(S.plan,'pro'),rest=S.neg==='restaurante'
   $('#sA').onclick=()=>{$('#eds').insertAdjacentHTML('beforeend',fila({id:nid(),n:'',t:'',p:0,d:30,r:pro&&!rest}));$('#eds .ed:last-child input').focus()};
   $('#eds').onclick=e=>{if(e.target.closest('[data-del]'))e.target.closest('.ed').remove()};
   $('#sS').onclick=()=>{const L=[...document.querySelectorAll('#eds .ed')].map(r=>{const i=r.querySelectorAll('input');const old=db.cfg.servicios.find(x=>x.id===r.dataset.id);return{id:r.dataset.id,n:i[0].value.trim(),p:Math.max(0,+i[1].value||0),d:Math.max(0,Math.round(+i[2].value||0)),r:i[3].checked,t:i[4].value.trim(),desde:old?old.desde:false}}).filter(s=>s.n);
-    if(L.some(s=>s.r&&s.d<5)){toast('Los servicios reservables necesitan al menos 5 minutos');return}if(!L.length){toast('Deja al menos un servicio');return}db.cfg.servicios=L;toast('Servicios guardados');aServicios(db)};
+    if(L.some(s=>s.r&&s.d<5)){toast('Los servicios reservables necesitan al menos 5 minutos');return}if(!L.length){toast('Deja al menos un servicio');return}const viejos=db.cfg.servicios.map(x=>x.id);db.cfg.servicios=L;const nuevos=L.filter(x=>!viejos.includes(x.id)).map(x=>x.id);if(nuevos.length)recs(db).forEach(r=>r.serv.push(...nuevos));toast(nuevos.length&&recs(db).length?'Servicios guardados. Los nuevos los puede hacer todo el equipo: ajústalo en '+REC_TXT[S.neg].tab:'Servicios guardados');aServicios(db)};
 }
 
 function aHorario(db){const H=db.cfg.horario;
@@ -916,7 +1538,7 @@ function aExcel(db){
   const bajar=(nombre,filas)=>{const csv='﻿'+filas.map(r=>r.map(v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');
     try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();toast('Descargado: '+nombre)}catch(e){toast('Tu navegador no permite descargas aquí')}};
   const N=NEGOCIOS[S.neg];
-  $('#eC').onclick=()=>bajar('citas.csv',[['Fecha','Hora','Servicio','Cliente','Teléfono',N.extra?N.extra.n:'Extra','Precio (€)','Estado','Origen']].concat(db.citas.slice().sort((a,b)=>(a.f+pad(a.t)).localeCompare(b.f+pad(b.t))).map(c=>[c.f,hm(c.t),c.serv,c.nombre,c.tel,c.extra,String(c.p).replace('.',','),c.estado,c.origen])));
+  $('#eC').onclick=()=>bajar(esRest()?'reservas.csv':'citas.csv',[['Fecha','Hora',esRest()?'Turno':'Servicio','Cliente','Teléfono',N.extra?N.extra.n:'Extra'].concat(esRest()?['Mesa','Alergias','Notas']:['Precio (€)',(REC_TXT[S.neg]||{}).uno||''],['Estado','Origen'])].concat(db.citas.slice().sort((a,b)=>(a.f+pad(a.t)).localeCompare(b.f+pad(b.t))).map(c=>[c.f,hm(c.t),c.serv,c.nombre,c.tel,c.extra].concat(esRest()?[mesaN(db,c.mesas),c.alerg||'',[...(c.nec||[]),c.notas||''].filter(Boolean).join('. ')]:[String(c.p).replace('.',','),recN(db,c.rec)],[c.estado==='noshow'?'no vino':c.estado,c.origen]))));
   $('#eL').onclick=()=>bajar('clientes.csv',[['Cliente','Teléfono','Visitas','Última visita','Vales canjeados']].concat(Object.values(db.clientes).map(c=>[c.nombre,c.tel,c.visitas,c.ultima,c.canjeados])));
   $('#eF').onclick=()=>bajar('facturas.csv',[['Número','Fecha','Cliente','Concepto','Base (€)','IVA (€)','Total (€)']].concat(db.facturas.map(f=>[f.num,f.fecha,f.cli,f.con,f.base,f.iva,f.total].map(v=>typeof v==='number'?String(v).replace('.',','):v))));
 }
@@ -956,7 +1578,7 @@ function aplicarSheets(j){
   (j.negocios||[]).forEach(r=>{const N=NEGOCIOS[txt(r.negocio).toLowerCase()];if(!N)return;for(const c of['nombre','lema','telefono','direccion'])if(txt(r[c]))N[c]=txt(r[c])});
   const sv={};(j.servicios||[]).forEach(r=>{const k=txt(r.negocio).toLowerCase();if(!NEGOCIOS[k]||!txt(r.nombre))return;
     const si=v=>/^(s[ií]|true|1|x)$/i.test(txt(v));(sv[k]=sv[k]||[]).push([txt(r.nombre),txt(r.descripcion),+String(r.precio).replace(',','.')||0,Math.round(+r.minutos||0),si(r.reservable)?1:0,si(r.desde)?1:0])});
-  for(const k in sv)NEGOCIOS[k].servicios=sv[k];
+  for(const k in sv)if(k!=='restaurante')NEGOCIOS[k].servicios=sv[k]; /* la carta del restaurante se gestiona en su panel (pestaña Carta) */
   const dn=v=>{const t=txt(v).toLowerCase();const i=DIAS.indexOf(t);return i>=0?i:(/^[0-6]$/.test(t)?+t:-1)};
   const hor={};(j.horario||[]).forEach(r=>{const k=txt(r.negocio).toLowerCase(),d=dn(r.dia);if(!NEGOCIOS[k]||d<0)return;
     const H=hor[k]=hor[k]||{0:[],1:[],2:[],3:[],4:[],5:[],6:[]};for(const t of[r.tramo1,r.tramo2]){const m=txt(t).replace(/\s/g,'').match(/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);if(m)H[d].push(pad(+m[1])+':'+m[2]+'-'+pad(+m[3])+':'+m[4])}});
