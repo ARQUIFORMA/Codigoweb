@@ -673,6 +673,16 @@ function loadTr(lg){
   return fetch(sheetUrl() + "?accion=tr&lang=" + lg + "&t=" + Date.now()).then(function(r){ return r.json(); })
     .then(function(j){ TR_BUSY[lg] = 0; if (j && j.tr) { setAuto(lg, j.tr); TR_PEND[lg] = j.pend || 0; return true; } return false; }, function(){ TR_BUSY[lg] = 0; return false; });
 }
+/* Al entrar en el panel, si la web tiene frases nuevas (p. ej. una sección nueva), se mandan solas a traducir */
+var TR_SYNCED = false;
+function syncTextos(){
+  if (TR_SYNCED || !WEB || !isAdmin || !TOKEN || !sheetOn()) return; TR_SYNCED = true;
+  var tx = collectStrings(DATA), sig = String(tx.length) + ":" + tx.join("|").length, old = null;
+  try { old = localStorage.getItem("jw-tr-sig"); } catch(e){}
+  if (old === sig) return;
+  api("textos", {textos:tx, idiomas:langsOn().filter(function(x){ return x !== "es"; }), fijos:[DATA.settings.brand, DATA.settings.owner, DATA.settings.domain].filter(Boolean)})
+    .then(function(j){ if (j && j.ok) { try { localStorage.setItem("jw-tr-sig", sig); } catch(e){} TR_PEND = {}; AUTO = {}; } }).catch(function(){});
+}
 function setLang(lg){
   if (langsOn().indexOf(lg) < 0) return;
   lang = lg; try { localStorage.setItem("jw-lang", lang); } catch(e){}
@@ -1245,7 +1255,7 @@ function doLogin(){
   loginBusy = true; loginErr = ""; render();
   api("login", {clave:pw}).then(function(j){
     loginBusy = false;
-    if (j && j.ok) { TOKEN = j.token; sheetLink = j.hoja || ""; saveTok(); isAdmin = true; tab = "home"; editing = null; flash = dirty() ? {text:"Has vuelto a entrar. Tus cambios sin guardar siguen aquí."} : null; render(); loadLeads(); return; }
+    if (j && j.ok) { TOKEN = j.token; sheetLink = j.hoja || ""; saveTok(); isAdmin = true; tab = "home"; editing = null; setTimeout(syncTextos, 1500); flash = dirty() ? {text:"Has vuelto a entrar. Tus cambios sin guardar siguen aquí."} : null; render(); loadLeads(); return; }
     loginErr = !j ? "No se pudo entrar." : j.error === "clave" ? "Contraseña incorrecta." + (j.quedan <= 3 ? " Te quedan " + j.quedan + " intentos antes de un bloqueo de 15 minutos." : "")
       : j.error === "bloqueado" ? "Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar."
       : j.error === "sinclave" ? "Aún no has puesto contraseña. Abre tu hoja de Google → menú «Panel de mi web» → «Poner o cambiar contraseña»."
@@ -1639,7 +1649,7 @@ if (WEB) {
     var lg0 = lang, hide = lg0 !== "es" && lg0 !== "en" && !AUTO[lg0];
     if (hide) { app.style.opacity = "0"; setTimeout(function(){ app.style.opacity = ""; }, 1800); }
     fetch(sheetUrl() + "?accion=config" + (lg0 !== "es" ? "&lang=" + lg0 : "") + "&t=" + Date.now()).then(function(r){ return r.json(); }).then(function(j){ var ch = applyRemote(j); if (j && j.tr && lg0 !== "es") { setAuto(lg0, j.tr); TR_PEND[lg0] = j.pend || 0; ch = true; } if (ch && !(adminOpen && dirty())) render(); }).catch(function(){}).then(function(){ app.style.opacity = ""; });
-    if (TOKEN) api("comprobar").then(function(j){ if (j && j.ok && adminOpen) loadLeads(); }).catch(function(){});
+    if (TOKEN) api("comprobar").then(function(j){ if (j && j.ok) { if (adminOpen) loadLeads(); setTimeout(syncTextos, 1500); } }).catch(function(){});
   }
 }
 (async function(){
