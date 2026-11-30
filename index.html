@@ -1086,9 +1086,9 @@ function langsTab(d){
   if (!WEB) st = 'Aquí, dentro de Claude, no se ven las traducciones de Google: solo en tu web publicada. Sí puedes escribir correcciones.';
   else if (!sheetOn()) st = 'Conecta tu hoja de Google para que se traduzca sola.';
   else if (!au) { st = 'Cargando traducciones…'; if (!TR_BUSY[lg]) setTimeout(function(){ loadTr(lg).then(function(){ if (adminOpen && tab === 'langs') render(); }); }, 0); }
-  else st = TR_PEND[lg] ? 'Faltan ' + TR_PEND[lg] + ' frases por traducir. Se hacen solas en unos minutos.' : 'Todo traducido.';
+  else st = !Object.keys(au).length && !TR_PEND[lg] ? 'Aún no hay nada traducido. Pulsa «Traducir ahora».' : TR_PEND[lg] ? 'Faltan ' + TR_PEND[lg] + ' frases por traducir. Se hacen solas en unos minutos.' : 'Todo traducido.';
   h += '<div class="edit"><h3>Revisar y corregir traducciones</h3><div class="tabs" style="margin:0 0 10px">' + LANGS.slice(2).map(function(l){ return '<button class="tab" type="button" data-trlang="' + l[0] + '" aria-selected="' + (lg===l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div>'
-    + '<p class="note">' + esc(st) + (WEB && sheetOn() && au && TR_PEND[lg] ? ' <button class="btn btn-ghost btn-sm" type="button" data-act="trnow">Traducir ahora</button>' : '') + '</p>'
+    + '<p class="note">' + esc(st) + (WEB && sheetOn() && au ? ' <button class="btn btn-ghost btn-sm" type="button" data-act="trnow">Traducir ahora</button>' : '') + '</p>'
     + '<p class="note">Debajo de cada frase en español está su traducción al ' + esc(nm) + '. Si una no te gusta, escríbela bien y pulsa «Guardar cambios». Vacía = la de Google. Las frases nuevas aparecen aquí después de guardar.</p>'
     + '<label>Buscar<input id="trq" placeholder="Escribe una palabra en español o en ' + esc(nm) + '"></label><div id="trrows" style="display:grid;gap:14px;margin-top:14px">'
     + TR_LIST.map(function(s, i){ var a = au && au[s] && au[s] !== "~" ? au[s] : ""; return '<label class="trrow" data-tri="' + i + '"><small>' + esc(s) + '</small>' + (s.length > 70 ? '<textarea data-trfix="' + i + '" placeholder="' + esc(a || 'Sin traducir todavía') + '">' + esc(man[s] || "") + '</textarea>' : '<input data-trfix="' + i + '" value="' + esc(man[s] || "") + '" placeholder="' + esc(a || 'Sin traducir todavía') + '">') + '</label>'; }).join('')
@@ -1484,7 +1484,17 @@ app.addEventListener("click", function(ev){
   if (a === "odel-yes") { d.offers = d.offers.filter(function(o){return o.id!==el.dataset.id;}); confirmDel = null; }
   if (a === "titem-add") { var X = ensureTexts(), arr0 = X[el.dataset.key], tpl = arr0.length ? arr0[0].map(function(v){ return Array.isArray(v) ? [] : (el.dataset.key === "feats" && v === arr0[0][0] ? v : ""); }) : ["",""]; arr0.push(tpl); }
   if (a === "titem-del") { ensureTexts()[el.dataset.key].splice(+el.dataset.i, 1); }
-  if (a === "trnow") { el.disabled = true; el.textContent = "Traduciendo…"; api("traducir").then(function(j){ TR_PEND[trLang] = j && j.pend || 0; AUTO = {}; flash = j && j.ok ? {text: j.pend ? "Traducción en marcha. Faltan " + j.pend + " frases; seguirá sola." + (j.cuota ? " Google ha llegado a su límite de hoy." : "") : "Todo traducido."} : {err:true, text:(j && j.error) || "No se pudo traducir ahora."}; render(); }).catch(function(e){ if (e && e.msg) { flash = {err:true, text:e.msg}; render(); } }); return; }
+  if (a === "trnow") {
+    if (dirty()) { flash = {text:"Primero pulsa «Guardar cambios»: al guardar también se traduce."}; render(); return; }
+    el.disabled = true; el.textContent = "Traduciendo… (hasta 1 minuto)";
+    var trTx2 = collectStrings(DATA);
+    api("guardarConfig", {config:DATA, textos:trTx2, idiomas:langsOn().filter(function(x){ return x !== "es"; }), fijos:[DATA.settings.brand, DATA.settings.owner, DATA.settings.domain].filter(Boolean)}).then(function(j){
+      if (j && j.ok) { DATA._upd = j.upd; try { localStorage.setItem("jw-cfg", JSON.stringify({config:DATA})); } catch(e){} }
+      clearAuto(); TR_PEND[trLang] = j && j.pend || 0;
+      flash = j && j.ok ? {text: j.trError ? "No se pudo traducir: " + j.trError : j.pend ? "Traducción en marcha. Faltan " + j.pend + " frases; seguirá sola en unos minutos." + (j.cuota ? " Google ha llegado a su límite de hoy." : "") : "Todo traducido."} : {err:true, text:(j && j.error) || "No se pudo traducir ahora."};
+      render(); if (lang !== "es") loadTr(lang);
+    }).catch(function(e){ if (e && e.msg) { flash = {err:true, text:e.msg}; render(); } });
+    return; }
   if (a === "treset") { var dd = D(); dd.texts = dd.texts || {}; dd.texts[editLang] = JSON.parse(JSON.stringify(DEFAULT_T[editLang])); flash = {text:"Textos de fábrica restaurados en el borrador. Publica para aplicarlos."}; }
   if (a === "pup" || a === "pdown") { var pi = +el.dataset.i, pj = a === "pup" ? pi-1 : pi+1, pa = d.plans, pt = pa[pi]; pa[pi] = pa[pj]; pa[pj] = pt; }
   if (a === "up" || a === "down") { var i = +el.dataset.i, j = a === "up" ? i-1 : i+1, arr = d.projects, tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; }
