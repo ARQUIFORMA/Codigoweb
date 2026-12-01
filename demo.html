@@ -404,6 +404,92 @@ body.emp [data-lle],body.emp [data-srv]{min-height:48px;font-size:17px}
 .txg{border-top:1px solid var(--line);padding:4px 0}.txg summary{cursor:pointer;font-weight:700;min-height:42px;display:flex;align-items:center;gap:8px}
 .txr{padding:6px 0 10px}.txr .note{display:block;margin-bottom:4px;word-break:break-word}
 .fprev{font:13px/1.45 'Courier New',monospace;background:#fff;color:#000;border-radius:8px;padding:14px;text-align:center;max-width:300px;margin:0 auto 10px}
+
+/* ===== 1-dic: restaurante extra (idiomas, menú del día, recoger, QR, Hoy, cobro dividido, comandas y cocina nuevas) ===== */
+.wlang{display:inline-flex;gap:2px;margin-left:auto;border:1px solid #ffffff2e;border-radius:9px;padding:2px;flex:none}.wlang button{appearance:none;border:0;background:transparent;color:inherit;font:700 12px Inter,sans-serif;letter-spacing:.04em;padding:6px 7px;min-height:32px;border-radius:7px;cursor:pointer;opacity:.75}.wlang button[aria-pressed=true]{background:var(--a);color:#fff;opacity:1}
+#site.e-claro .wlang,#site.e-elegante .wlang{border-color:var(--line)}#site.e-elegante .wlang{margin-left:0}
+.mdia{border:1px solid color-mix(in srgb,var(--a) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--a) 12%,transparent),transparent 70%);border-radius:16px;padding:18px 20px;margin:18px 0 6px}
+.mdh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mdh h3{margin:0;font-size:22px}.mdh b{margin-left:auto;font:800 24px Manrope,sans-serif;color:var(--a)}
+.mdd{margin:6px 0 4px}.mdd span{text-transform:capitalize}.mdd span+span:before{content:" · "}.mdd .mdi{text-transform:none}
+.mdc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 22px}.mdc ul{margin:0;padding-left:18px}.mdc li{padding:2px 0}.mdc .step{margin:10px 0 4px}
+.fcarta{border:1px dashed color-mix(in srgb,var(--hl) 60%,var(--line));border-radius:16px;padding:14px 18px 4px;margin:14px 0 4px}.fcarta h3{margin:0;font-size:22px}.fcarta>.note{margin:2px 0 0}
+.rkrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.rkrow>span:first-child{display:flex;flex-direction:column}.rkrow small{color:var(--mute);font-size:13px}.rkrow.agot{opacity:.5}.rkrow .qty b{min-width:1.6em;text-align:center}
+.rkcart{list-style:none;margin:8px 0 0;padding:0}.rkcart li{display:grid;grid-template-columns:2.2em 1fr auto;gap:6px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rktot{display:flex;justify-content:space-between;font:800 18px Manrope,sans-serif;margin:10px 0 4px}
+.qrp h2{margin-top:4px}.qrp .kicker{text-align:left;font-size:14px}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.qrc{margin:0;border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;justify-items:center;gap:8px;background:var(--bg)}.qrc figcaption{display:flex;gap:10px;align-items:center;font-size:14px}.qrc a{color:var(--a);font-weight:600}
+.two.hoy2{grid-template-columns:1.1fr 1fr;align-items:start}.hcol{display:grid;gap:16px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hbtn{appearance:none;text-align:left;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--ok) 10%,var(--bg));border:2px solid color-mix(in srgb,var(--ok) 55%,transparent);border-radius:14px;padding:12px 14px;min-height:72px;cursor:pointer;transition:transform .1s}.hbtn:active{transform:scale(.97)}
+.hbtn b{display:block;font-size:15px;line-height:1.25}.hbtn small{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ok)}
+.hbtn.no{background:color-mix(in srgb,var(--bad) 10%,var(--bg));border-color:color-mix(in srgb,var(--bad) 60%,transparent)}.hbtn.no b{text-decoration:line-through;opacity:.75}.hbtn.no small{color:var(--bad)}.hbtn:disabled{opacity:.6;cursor:default}
+.mded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:620px){.mded{grid-template-columns:1fr}}
+.fcrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.fcrow>span{flex:1}.fcrow .chip{min-height:38px;padding:6px 10px}
+.cbt{margin-top:6px}.cbt td{padding:7px 4px;font-size:15px}.cbt tr.pg td{opacity:.5}.cbt tr.t td{font-weight:800;font-size:16px}
+.cbseg{display:flex;width:100%}.cbseg button{flex:1;padding:8px 6px}.cbseg button:disabled{opacity:.4;cursor:default}
+.cbpar{margin-top:10px;gap:8px}.cbpar .qty b{min-width:1.8em;text-align:center;font-size:18px}
+.cbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.cbrow .qty b{min-width:2.6em;text-align:center}
+.cbprop{align-items:center}.cbprop .chip{min-height:40px;padding:7px 12px}.cbprop input{width:6em;min-height:40px}
+.cbpay{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}.cbpay b{font:800 26px Manrope,sans-serif}.cbpay small{width:100%;color:var(--mute)}
+.senc{border-color:color-mix(in srgb,var(--a) 50%,var(--line))}
+.trp{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:6px 12px}.trp summary,.trall summary{cursor:pointer;font-weight:700;min-height:38px;display:flex;align-items:center}
+.trg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.trg input{min-height:38px;padding:6px 9px;font-size:14px}@media(max-width:560px){.trg{grid-template-columns:1fr}}
+.trall{margin-top:8px}.trrow{padding:8px 0;border-bottom:1px solid var(--line)}.trrow>span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+
+/* Comandas del camarero: negro y azul, pocos toques */
+.cmk{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.cmk .kpi{padding:10px 14px}.cmk .kpi b{font-size:26px}
+.cmlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;margin-top:16px;align-items:start}
+.cmz{margin-bottom:10px;overflow-x:auto}.cmz .seg button{white-space:nowrap}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ctile{appearance:none;font:inherit;color:var(--ink);text-align:left;position:relative;display:flex;flex-direction:column;gap:2px;min-height:96px;padding:12px;border-radius:16px;cursor:pointer;background:var(--card);border:1px solid var(--line);transition:transform .1s,border-color .15s}
+.ctile:active{transform:scale(.97)}.ctile:hover{border-color:color-mix(in srgb,var(--a) 50%,var(--line))}
+.ctile .ctn{font:800 17px Manrope,sans-serif;line-height:1.15}.ctile .ctt{font:800 20px Manrope,sans-serif;color:var(--a);margin-top:auto}.ctile .cts{font-size:12px;color:var(--mute)}.ctile .ctp{position:absolute;top:10px;right:10px;font-size:12px;color:var(--mute)}
+.ctile.lib .cts{color:var(--ok);font-weight:700}.ctile.lib .ctn{color:var(--mute)}
+.ctile.oc{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--a) 60%,transparent)}
+.ctile.listo{background:linear-gradient(160deg,color-mix(in srgb,var(--hl) 26%,var(--card)),var(--card));border:2px solid var(--hl);animation:cpul 1.8s ease-in-out infinite}.ctile.listo .cts{color:var(--hl);font-weight:800}
+.ctile.rec{border-style:dashed}.ctile[aria-pressed=true]{outline:3px solid var(--hl);outline-offset:2px}
+@keyframes cpul{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--hl) 25%,transparent)}}@media (prefers-reduced-motion:reduce){.ctile.listo{animation:none}}
+.cmhint{display:grid;place-items:center;min-height:180px;color:var(--mute);text-align:center}
+.cmd{padding:16px}.cmd-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cmd-top h3{margin:0;font-size:24px;margin-right:auto}.cmd-tot{font:800 22px Manrope,sans-serif;color:var(--a)}
+.cpax{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px}.cpax b{padding:0 6px;font-size:15px;white-space:nowrap}.cpax .btn{border:0}
+.cmd-cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:none}.cmd-cats::-webkit-scrollbar{display:none}.cmd-cats .chip{flex:none;min-height:40px;padding:7px 14px;border-radius:99px;font-weight:600}
+.cmd-cats .chip[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.cmd .pgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.pbtn{position:relative;transition:transform .1s,border-color .15s}.pbtn:active{transform:scale(.96)}.pbtn:hover:not(:disabled){border-color:var(--a)}.pbtn:disabled{opacity:.45;cursor:default}
+.pbtn .pq{position:absolute;top:-7px;right:-7px;min-width:26px;height:26px;border-radius:99px;background:var(--hl);color:#04141A;font:800 14px/26px Manrope,sans-serif;text-align:center;font-style:normal;padding:0 6px;box-shadow:0 2px 8px #0006}
+.pbtn.pmenu{border-color:color-mix(in srgb,var(--a) 60%,var(--line));background:color-mix(in srgb,var(--a) 12%,var(--bg));min-height:80px}
+.cmt{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px}
+.cmt-h{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px}.cmt-h h4{margin:0;font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.cl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.cl .qty b{min-width:1.6em;text-align:center;font-size:17px}
+.cln{flex:1 1 120px;font-weight:700}.cln small,.cenv small{display:block;font-weight:500;font-size:12.5px;color:var(--warn)}
+.cl select{width:auto;min-height:36px;padding:4px 8px}.cl input[data-nota]{flex:1 1 100%;min-height:40px}.cnb{min-width:38px}.cnb[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+.cmo{margin-top:10px;gap:8px 12px}
+.cmsend{width:100%;margin-top:12px;min-height:56px;font-size:18px;border-radius:14px;background:linear-gradient(90deg,var(--a),var(--hl));color:#04101F;box-shadow:0 6px 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.cmsend .cnum{background:#04101F;color:#fff;border-radius:99px;min-width:28px;height:28px;display:inline-grid;place-items:center;font-size:15px;padding:0 6px}
+.cmempty{text-align:center;padding:14px 0 4px;margin:0}
+.cenv{list-style:none;margin:0;padding:0}.cenv li{display:flex;flex-wrap:nowrap;gap:6px 8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.cenv li>b{min-width:2em;font-family:Manrope,sans-serif}.cenv li>span:not(.tag){flex:1 1 auto;min-width:0}.cenv .tag{white-space:nowrap}
+.cmd-pie{margin-top:14px}.cmd-pie #cmC{flex:1;min-height:54px;font-size:18px;border-radius:14px}
+@media(max-width:860px){.cmlay{grid-template-columns:1fr}.cmlay.sel .cml,.cmlay:not(.sel) .cmr{display:none}.cmlay.sel .cmd-pie{position:sticky;bottom:8px;z-index:3}.ctiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media(min-width:861px){.cmd [data-back]{display:none}}
+
+/* Cocina: tarjetas grandes, un botón por paso */
+.kbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.kcfg{margin-bottom:12px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:var(--card)}.kcfg summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}.kcfg .ksem{padding:4px 0 10px}
+.kcol{background:color-mix(in srgb,var(--card) 70%,var(--bg));border-radius:18px;padding:12px;border-top:4px solid var(--a)}.kc-prep{border-top-color:#F2B233}.kc-listo{border-top-color:var(--hl)}
+.kcol h3{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px;font-size:19px}.kcol h3 i{font-style:normal;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--soft);color:var(--a);font:800 15px Manrope,sans-serif}
+.kvac{color:var(--mute);text-align:center;padding:24px 0;margin:0;border:1px dashed var(--line);border-radius:12px}
+.kt{border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 4px 16px #0003}
+.kt header{display:flex;align-items:center;gap:8px}.ktm{font:800 21px Manrope,sans-serif;margin-right:auto;line-height:1.15}
+.kt .kmin{font:800 15px Manrope,sans-serif;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.kt.k1 .kmin{background:#F2B23333;color:#F2B233}.kt.k2 .kmin{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}.kt.k0 .kmin{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.ktags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kt ul{margin:10px 0 12px}.kt li{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:17px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.kt li:last-child{border-bottom:0}
+.kt li>b{font:800 20px Manrope,sans-serif;min-width:1.4em;color:var(--hl)}.kt li em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--warn)}
+.ktn{margin:0 0 10px;padding:7px 10px;border-radius:10px;background:#FFC2661a;color:var(--warn);font-size:14px;font-weight:600}
+.kbtns{display:flex;gap:8px}.kgo{flex:1;min-height:52px;font-size:17px;border-radius:12px}
+.kt.llevar{border-style:dashed}.kt.kesp{box-shadow:none}
+body.emp .kgo{min-height:60px;font-size:20px}
+@media(max-width:760px){.site nav:has(.wlang){flex-wrap:wrap;row-gap:6px;overflow:visible}.site nav:has(.wlang) .nl{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none}.site nav .nl::-webkit-scrollbar{display:none}.wlang button{padding:5px 6px}}
 </style>
 </head>
 <body>
@@ -500,7 +586,7 @@ const ahoraMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const euros=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 const nid=()=>Math.random().toString(36).slice(2,9);
 function rng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;try{trPanel(e)}catch(_){}document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;try{trPanel(e);trWeb(e)}catch(_){}document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const nivel=p=>ORDEN_PLAN.indexOf(p);
 const tiene=(plan,min)=>nivel(plan)>=nivel(min);
 
@@ -525,7 +611,7 @@ function crearDB(neg,plan){
   Object.assign(db.cfg,{porque:PORQUE[neg].slice(),opiniones:OPINIONES[neg].map(([n,t])=>({n,t})),secc:{galeria:true,opiniones:true,porque:true},
     fotos:{hero:{src:FOTOS[neg].hero,alt:FOTOS[neg].alt[0]},g:FOTOS[neg].g.map((x,i)=>({src:x,alt:FOTOS[neg].alt[i+1]}))}});
   db.stock=neg==='restaurante'?inventarioRest():stockInicial(neg);db.movs=[];db.comandas=[];db.tickets=[];db.ventas=[];if(neg!=='restaurante'){db.cfg.rec=recInicial(neg,db.cfg.servicios);db.cfg.reglas={...REGLAS0}}db.canc={...CANC0};
-  if(neg==='restaurante'){const mi=mesasIniciales();Object.assign(db.cfg,{carta:cartaInicial(),mesas:mi.mesas,combos:mi.combos,plano:mi.plano,res:{...RES0}});recetasIniciales(db);if(tiene(plan,'pro'))sembrarRest(db,R);if(tiene(plan,'completo'))sembrarCocina(db)}
+  if(neg==='restaurante'){const mi=mesasIniciales();Object.assign(db.cfg,{carta:cartaInicial(),mesas:mi.mesas,combos:mi.combos,plano:mi.plano,res:{...RES0}});recetasIniciales(db);if(tiene(plan,'pro'))sembrarRest(db,R);if(tiene(plan,'completo'))sembrarCocina(db);extrasRest(db,plan)}
   if(tiene(plan,'pro')&&neg!=='restaurante'){
     const h=hoy();
     for(let i=-7;i<=4;i++){
@@ -584,7 +670,7 @@ const S={neg:null,plan:null,adm:false,tab:null,pdia:hoy()};
 const B={s:null,f:null,t:null,ok:null};
 function leerURL(){const q=new URLSearchParams(location.search);let n=q.get('negocio'),p=q.get('plan');
   if(!n&&location.hash.length>1){const[a,b]=location.hash.slice(1).split('-');n=a;p=b}
-  S.neg=NEGOCIOS[n]?n:null;S.plan=PLANES[p]?p:(S.neg?'completo':null);const e=q.get('estilo');S.estilo=ESTILOS[e]?e:'moderno'}
+  S.neg=NEGOCIOS[n]?n:null;S.plan=PLANES[p]?p:(S.neg?'completo':null);const e=q.get('estilo');S.estilo=ESTILOS[e]?e:'moderno';S.qr=S.neg==='restaurante'&&q.get('qr')?q.get('qr').slice(0,40):null}
 function enlace(n,p){const e=estiloOK();return'?negocio='+n+'&plan='+p+(e!=='moderno'?'&estilo='+e:'')}
 /* Interruptores del panel de control de códigoweb.com (settings.demos en la configuración guardada en la hoja) */
 const ESTILOS={moderno:{n:'Moderno',d:'Oscuro y tecnológico'},claro:{n:'Luminoso',d:'Blanco, limpio y cercano'},elegante:{n:'Elegante',d:'Crema y letra clásica'},atrevido:{n:'Atrevido',d:'Colores fuertes y bloques'}};
@@ -606,7 +692,7 @@ function pintarNoDisp(){
   $('#hub').onclick=e=>{if(e.target.closest('#verOtras')){e.preventDefault();irA(null,null)}};
   altoBarra();
 }
-function irA(n,p){S.neg=n;S.plan=p;S.adm=false;S.emp=null;S.tab=null;S.pdia=hoy();B.s=B.f=B.t=B.ok=null;try{history.pushState(null,'',n?enlace(n,p):'?')}catch(e){}pintar();scrollTo(0,0)}
+function irA(n,p){S.qr=null;S.neg=n;S.plan=p;S.adm=false;S.emp=null;S.tab=null;S.pdia=hoy();B.s=B.f=B.t=B.ok=null;try{history.pushState(null,'',n?enlace(n,p):'?')}catch(e){}pintar();scrollTo(0,0)}
 addEventListener('popstate',()=>{leerURL();S.adm=false;S.emp=null;pintar()});
 
 function tema(){const r=document.documentElement.style;if(S.neg){const[c1,c2,c3]=NEGOCIOS[S.neg].color;r.setProperty('--a',c1);r.setProperty('--a2',c2);r.setProperty('--hl',c3);r.setProperty('--soft',c1+'1a')}else{for(const k of['--a','--a2','--hl','--soft'])r.removeProperty(k)}}
@@ -669,6 +755,7 @@ const ESTRELLAS='<span class="stars" aria-label="5 de 5">★★★★★</span>'
 const PORQUE={taller:['Presupuesto antes de tocar nada','Te avisamos cuando tu coche esté listo','Garantía en todas las reparaciones'],peluqueria:['Productos profesionales sin sulfatos','Asesoramiento de color gratuito','Puntualidad: sin esperas'],restaurante:['Producto de mercado cada mañana','Terraza y comedor interior','Opciones sin gluten y vegetarianas']};
 function pintarWeb(){
   const db=getDB(),N=NEGOCIOS[S.neg],C=db.cfg,pro=tiene(S.plan,'pro')&&feat('w_reservas'),full=feat('avisos'),e=estado(db),w=parse(hoy()).getDay(),rest=esRest();
+  if(rest&&S.qr)return pintarMesaQR(db);
   const F=C.fotos,SC=C.secc,G=F.g.filter(g=>g.src),O=C.opiniones.filter(o=>o.t&&o.n).map(o=>[o.n,o.t]);
   const verG=feat('w_galeria')&&SC.galeria&&G.length>0,verO=feat('w_opiniones')&&SC.opiniones&&O.length>0,porque=feat('w_porque')&&SC.porque?C.porque.filter(Boolean):[];
   const tServ=C.tituloServ||N.tituloServ;
@@ -683,11 +770,11 @@ function pintarWeb(){
   const ctaTel=!feat('w_llamar')?'':`<a class="btn g" href="tel:${C.telefono.replace(/\s/g,'')}">Llamar ${esc(C.telefono)}</a>`;
   const pill=!feat('w_estado')?'':`<span class="pill ${e.on?'':'off'}"><i></i>${e.t}</span>`;
   const estilos=EL.length>1?`<div class="estilos"><span>🎨 Estilo</span><div class="car">${EL.map(k=>`<button type="button" data-est="${k}" aria-pressed="${k===est}" title="${ESTILOS[k].d}">${ESTILOS[k].n}</button>`).join('')}</div></div>`:'';
-  const nav=`<nav><b>${esc(C.nombre)}</b><span class="nl">${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${esc(tServ)}</a>${verG?'<a href="#galeria">Fotos</a>':''}${feat('w_horario')?'<a href="#horario">Horario</a>':''}<a href="#contacto">Contacto</a></span></nav>`;
+  const nav=`<nav><b>${esc(C.nombre)}</b><span class="nl">${pro?'<a href="#reservar">Reservar</a>':''}<a href="#servicios">${esc(tServ)}</a>${verG?'<a href="#galeria">Fotos</a>':''}${feat('w_horario')?'<a href="#horario">Horario</a>':''}${rest&&feat('recoger')&&C.recoger&&C.recoger.on?'<a href="#recoger">Para llevar</a>':''}<a href="#contacto">Contacto</a></span>${rest?langSel():''}</nav>`;
   const vale=feat('fid')&&db.fid.activo?`<section class="band" style="padding-bottom:0"><div class="in vale"><strong>Club de clientes:</strong> ${esc(db.fid.bienvenida)} y, cada ${db.fid.cada} visitas, ${esc(db.fid.premio)}.${db.puntos.activo?` Además sumas ${db.puntos.porEuro} punto${db.puntos.porEuro==1?'':'s'} por cada euro: con ${db.puntos.meta} puntos, ${esc(db.puntos.premio)}.`:''}${db.bonos.length?`<br><strong>Bonos:</strong> ${db.bonos.map(b=>esc(b.n)+' por '+euros(+b.precio)).join(' · ')}.`:''}</div></section>`:'';
   const cancBtn=(feat('cancel')||(S.neg==='taller'&&feat('seguimiento')))?`<div class="row" style="margin-top:12px">${S.neg==='taller'&&feat('seguimiento')?'<button type="button" class="btn s" id="bSg">🔧 ¿Cómo va mi coche?</button>':''}${feat('cancel')?`<button type="button" class="btn g s" id="bX2">¿Ya tienes ${rest?'reserva':'cita'}? Cancélala aquí</button>`:''}</div>`:'';
-  const reserva=pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0">${rest?'Elige cuántos sois, el día y la hora. Te asignamos la mejor mesa libre.':'Elige, confirma y listo.'} ${full?'Te enviamos la confirmación y un recordatorio por email.':''}</p>
-    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform" novalidate></form><div id="bok" aria-live="polite"></div></div></div>${cancBtn}</div></section>`:'';
+  const reserva=(pro?`<section class="band" id="reservar"><div class="in"><h2>${N.reservaTxt}</h2><p class="note" style="margin:6px 0 0"><span>${rest?'Elige cuántos sois, el día y la hora. Te asignamos la mejor mesa libre.':'Elige, confirma y listo.'}</span> ${full?'<span>Te enviamos la confirmación y un recordatorio por email.</span>':''}</p>
+    <div class="book"><div class="card" id="bk"></div><div><form class="card" id="bform" novalidate></form><div id="bok" aria-live="polite"></div></div></div>${cancBtn}</div></section>`:'')+(rest?recogerHTML(db):'');
   const horTabla=!feat('w_horario')?'':`<table class="hor" style="margin-top:14px"><tbody>${grupos.map(g=>`<tr class="${g.d.includes(w)?'hoy':''}"><td style="text-transform:capitalize">${nomD(g.d)}</td><td>${esc(g.k)}</td></tr>`).join('')}</tbody></table>
     ${db.cerrados.filter(f=>f>=hoy()).length?`<p class="note">Cerrado: ${db.cerrados.filter(f=>f>=hoy()).sort().map(largo).join(', ')}.</p>`:''}`;
   const btnMapa=!feat('w_llegar')?'':`<a class="btn g" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.direccion)}" target="_blank" rel="noopener">Cómo llegar</a>`;
@@ -748,6 +835,7 @@ function pintarWeb(){
   if(rest)enlazarCarta(db);
   const bx=$('#bX2');if(bx)bx.onclick=()=>cancelarWeb(db);const sg=$('#bSg');if(sg)sg.onclick=()=>seguimiento(db);
   if(pro)(rest?pintarReservaRest:pintarReserva)();
+  if(rest)extrasWeb(db);
 }
 
 
@@ -769,12 +857,12 @@ const FEAT=[
   ['clientes','Ficha de clientes','completo'],['cancel','Cancelaciones online y no presentados','completo'],['comandas','Comandas del camarero (restaurante)','completo'],['cocina','Pantalla de cocina (restaurante)','completo'],
   ['stock','Inventario con recetas y descuento automático','completo'],['avisos','Emails automáticos y señal por Bizum','completo'],['fid','Puntos, bonos y vales','completo'],['espera','Lista de espera','completo'],
   ['equipo','Equipo y fichaje','completo'],['seguimiento','Seguimiento online del coche (taller)','completo'],['stats','Estadísticas','completo'],['facturas','Facturas','completo'],['excel','Exportar a Excel','completo'],
-  ['calendario','Calendario del mes en Reservas','pro'],['mapa','Plano del local con mesas que se mueven (restaurante)','pro'],['pagos','Cobro con datáfono y pago con QR (Stripe)','completo'],['tiquet','Imprimir tíquet en la impresora del local (80 mm)','completo'],['comensales','Comandas: marcar comensales de la mesa','completo'],['tiempos','Comandas: salida por tiempos, urgentes y bebidas a la barra','completo'],['anular','Comandas: quitar platos ya enviados','completo'],['semaforo','Cocina: colores por tiempo de espera (configurables)','completo'],['ventas','Exportar ventas para la caja o el gestor (Excel)','completo'],['empleados','Accesos de empleados (camarero, peluquero, mecánico) sin ver datos de la empresa','pro'],['empresa','Datos de empresa para tíquets y facturas','completo'],['tema','Tema claro / oscuro del panel','basico'],['idioma','Panel en inglés','basico'],
-  ['w_reservas','Web: reservas online','pro'],['w_estado','Web: aviso «abierto / cerrado»','basico'],['w_whatsapp','Web: botón de WhatsApp','basico'],['w_llamar','Web: botón de llamar','basico'],['w_llegar','Web: botón «Cómo llegar»','basico'],['w_mapa','Web: mapa en «Dónde estamos»','basico'],['w_llegarinfo','Web: aparcamiento, transporte y accesibilidad','basico'],['w_avisos','Web: avisos al reservar (alergias, documentación…)','basico'],['w_textos','Web: cambiar u ocultar cualquier texto','basico'],['w_horario','Web: horario','basico'],['w_galeria','Web: galería de fotos','basico'],['w_opiniones','Web: opiniones de clientes','basico'],['w_porque','Web: «por qué elegirnos»','basico'],['w_alergenos','Web: filtro de alérgenos en la carta','basico']];
+  ['calendario','Calendario del mes en Reservas','pro'],['mapa','Plano del local con mesas que se mueven (restaurante)','pro'],['pagos','Cobro con datáfono y pago con QR (Stripe)','completo'],['tiquet','Imprimir tíquet en la impresora del local (80 mm)','completo'],['comensales','Comandas: marcar comensales de la mesa','completo'],['tiempos','Comandas: salida por tiempos, urgentes y bebidas a la barra','completo'],['anular','Comandas: quitar platos ya enviados','completo'],['semaforo','Cocina: colores por tiempo de espera (configurables)','completo'],['ventas','Exportar ventas para la caja o el gestor (Excel)','completo'],['empleados','Accesos de empleados (camarero, peluquero, mecánico) sin ver datos de la empresa','pro'],['empresa','Datos de empresa para tíquets y facturas','completo'],['hoy','Pantalla «Hoy»: menú del día, fuera de carta y agotados en dos toques (restaurante)','basico'],['qrmesa','QR en cada mesa que abre la carta (restaurante)','pro'],['dividir','Cobro: dividir la cuenta, pagar cada uno lo suyo y propina (restaurante)','completo'],['recoger','Pedidos para recoger desde la web (restaurante)','completo'],['sencillo','Modo sencillo del panel (esconde lo avanzado)','basico'],['tema','Tema claro / oscuro del panel','basico'],['idioma','Panel en inglés','basico'],
+  ['w_reservas','Web: reservas online','pro'],['w_estado','Web: aviso «abierto / cerrado»','basico'],['w_whatsapp','Web: botón de WhatsApp','basico'],['w_llamar','Web: botón de llamar','basico'],['w_llegar','Web: botón «Cómo llegar»','basico'],['w_mapa','Web: mapa en «Dónde estamos»','basico'],['w_llegarinfo','Web: aparcamiento, transporte y accesibilidad','basico'],['w_avisos','Web: avisos al reservar (alergias, documentación…)','basico'],['w_textos','Web: cambiar u ocultar cualquier texto','basico'],['w_horario','Web: horario','basico'],['w_galeria','Web: galería de fotos','basico'],['w_opiniones','Web: opiniones de clientes','basico'],['w_porque','Web: «por qué elegirnos»','basico'],['w_alergenos','Web: filtro de alérgenos en la carta','basico'],['w_idiomas','Web: carta y web en inglés, alemán, neerlandés y noruego','basico']];
 const FEAT_DEF=Object.fromEntries(FEAT.map(f=>[f[0],f[2]]));
 /* Qué funciones tienen sentido en cada negocio: lo de hostelería solo sale en el restaurante y al revés */
 const NEG_R=['restaurante'],NEG_PT=['peluqueria','taller'];
-const FEAT_NEG={mesas:NEG_R,comandas:NEG_R,cocina:NEG_R,mapa:NEG_R,pagos:NEG_R,tiquet:NEG_R,comensales:NEG_R,tiempos:NEG_R,anular:NEG_R,semaforo:NEG_R,ventas:NEG_R,w_alergenos:NEG_R,rec:NEG_PT,descuentos:NEG_PT,seguimiento:['taller']};
+const FEAT_NEG={mesas:NEG_R,comandas:NEG_R,cocina:NEG_R,mapa:NEG_R,pagos:NEG_R,tiquet:NEG_R,comensales:NEG_R,tiempos:NEG_R,anular:NEG_R,semaforo:NEG_R,ventas:NEG_R,w_alergenos:NEG_R,hoy:NEG_R,qrmesa:NEG_R,dividir:NEG_R,recoger:NEG_R,w_idiomas:NEG_R,rec:NEG_PT,descuentos:NEG_PT,seguimiento:['taller']};
 const FEAT_LBL={rec:{peluqueria:'Profesionales: cada uno con sus servicios y sus días',taller:'Elevadores y puestos de trabajo'},
   stock:{restaurante:'Inventario con recetas y descuento automático',peluqueria:'Stock de productos (tintes, champús, venta)',taller:'Stock de recambios, aceites y neumáticos'},
   empleados:{restaurante:'Accesos de empleados (camareros y cocina) sin ver datos de la empresa',peluqueria:'Accesos de empleados (peluqueros) sin ver datos de la empresa',taller:'Accesos de empleados (mecánicos) sin ver datos de la empresa'}};
@@ -825,43 +913,58 @@ function cursoDe(db,platoId,cat){const p=platoId&&db.cfg.carta.platos.find(x=>x.
 const COC0={am:10,ro:20,serv:5};
 function resAhora(db,mesa){const n=ahoraMin();return db.citas.find(c=>c.f===hoy()&&rViva(c)&&c.mesas&&c.mesas.includes(mesa)&&c.t-15<=n&&n<c.t+c.d)}
 function aComandas(db){const C=db.cfg.carta,abiertas=db.comandas.filter(c=>c.abierta),TP=feat('tiempos');S.cmP=S.cmP||{};
-  const lugares=db.cfg.mesas.filter(m=>m.on).map(m=>({id:m.id,n:m.n,z:m.zona})).concat([{id:'barra',n:'Barra / para llevar',z:''}]);
+  const lugares=db.cfg.mesas.filter(m=>m.on).map(m=>({id:m.id,n:m.n,z:m.zona})).concat([{id:'barra',n:'Barra / para llevar',z:'Barra'}],(db.pedidos||[]).filter(p=>p.estado!=='recogido'&&p.f===hoy()).map(p=>({id:p.lugar,n:p.et,z:'Para recoger',rec:true})));
   if(S.cmM&&!lugares.some(l=>l.id===S.cmM))S.cmM=null;
-  const cmDe=id=>abiertas.find(c=>c.mesa===id);
-  const precioP=id=>{const p=C.platos.find(x=>x.id===id);return p?+p.p:0};
-  const total=c=>c.lineas.reduce((s,l)=>s+precioP(l.plato)*l.n,0);
-  const tk=id=>db.tickets.find(t=>t.id===id);
-  const estT={espera:'En espera',nuevo:'En cocina',prep:'Preparando',listo:'¡Listo para servir!',servido:'Servido'};
+  const cmDe=id=>abiertas.find(c=>c.mesa===id),PL=id=>C.platos.find(x=>x.id===id)||{n:'?',p:0};
+  const total=c=>r2c(c.lineas.reduce((s,l)=>s+(+PL(l.plato).p)*l.n,0)),tk=id=>db.tickets.find(t=>t.id===id);
+  const estT={espera:['En espera',''],nuevo:['En cocina','warn'],prep:['Preparando','warn'],listo:['¡Listo!','ok'],servido:['Servido',''],barra:['🍸 Barra','']};
   const paxDe=id=>{const c=cmDe(id);if(c&&c.pers)return c.pers;if(S.cmP[id])return S.cmP[id];const r=resAhora(db,id);return r?persDe(r):0};
-  const izq=`<div class="card"><h3>Mesas</h3><p class="note" style="margin:0 0 10px">Toca una mesa para tomar nota.</p><div class="mgrid">${lugares.map(l=>{const c=cmDe(l.id),listo=c&&c.lineas.some(x=>x.env&&(tk(x.env)||{}).estado==='listo');
-    return`<div class="mesa ${c?'oc':''}" role="button" tabindex="0" data-cm="${l.id}" aria-pressed="${S.cmM===l.id}" style="${S.cmM===l.id?'outline:3px solid var(--a);outline-offset:2px':''}"><b>${esc(l.n)}${feat('comensales')&&paxDe(l.id)?` <span class="note" style="font-weight:600">👥 ${paxDe(l.id)}</span>`:''}</b>${c?`<small><strong>${euros(total(c))}</strong> · ${c.lineas.reduce((s,x)=>s+x.n,0)} platos</small><small>${listo?'🔔 Hay platos listos':'Abierta a las '+c.h0}</small>`:`<small>${esc(l.z)||'&nbsp;'}</small><small>Libre</small>`}</div>`}).join('')}</div></div>`;
-  let der='<div class="card"><p class="note">Elige una mesa para empezar.</p></div>';
-  if(S.cmM){const l=lugares.find(x=>x.id===S.cmM),c=cmDe(S.cmM),pend=c?c.lineas.filter(x=>!x.env):[],env=c?c.lineas.filter(x=>x.env):[];
-    const cats=C.cats.filter(k=>k.on).map(k=>({k,pl:C.platos.filter(p=>p.cat===k.id&&p.on&&p.n)})).filter(x=>x.pl.length);
-    der=`<div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">${esc(l.n)}</h3>${c?`<span class="tag">Total ${euros(total(c))}</span>`:''}</div>
-     ${feat('comensales')?`<div class="row pax" style="margin-top:10px"><span class="note" style="font-weight:700">👥 Comensales</span>${[1,2,3,4,5,6,7,8].map(n=>`<button type="button" class="chip" data-pax="${n}" aria-pressed="${paxDe(S.cmM)===n}">${n}</button>`).join('')}<input type="number" min="1" max="99" data-paxn value="${paxDe(S.cmM)>8?paxDe(S.cmM):''}" placeholder="9+" aria-label="Más comensales" style="width:4.2em;min-height:40px;padding:6px"></div>${!c&&resAhora(db,S.cmM)?`<p class="note" style="margin:4px 0 0">Reserva de ${esc(resAhora(db,S.cmM).nombre)} a las ${hm(resAhora(db,S.cmM).t)}.</p>`:''}`:''}
-     <p class="step">Toca un plato para añadirlo</p>${cats.map(x=>`<p class="note" style="margin:10px 0 6px;font-weight:700">${esc(x.k.n)}</p><div class="pgrid">${x.pl.map(p=>{const ph=puedeHacer(db,p),no=p.agotado||p.stock===0||ph<1,q=Math.min(ph,p.stock??Infinity);
-       return`<button type="button" class="pbtn" data-add="${p.id}" ${no?'disabled':''}><b>${esc(p.n)}</b><small>${no?'Agotado':euros(+p.p)+(q<=5?' · quedan '+q:'')}</small></button>`}).join('')}</div>`).join('')}
-     <p class="step">Por enviar a cocina</p>${pend.length?`<div id="pend">${pend.map(x=>{const p=C.platos.find(y=>y.id===x.plato)||{n:'?'};return`<div class="lin" data-l="${x.id}"><span class="qty"><button class="btn g s" type="button" data-q="-1" aria-label="Uno menos">−</button><b style="min-width:1.6em;text-align:center">${x.n}</b><button class="btn g s" type="button" data-q="1" aria-label="Uno más">+</button></span><span style="flex:1 1 120px"><strong>${esc(p.n)}</strong></span>${TP&&(c.salida||'junto')==='tiempos'?`<select data-cur aria-label="Cuándo sale ${esc(p.n)}" style="width:auto;min-height:38px;padding:4px 8px">${[1,2,3,0].map(k=>`<option value="${k}"${(x.curso??cursoDe(db,x.plato))===k?' selected':''}>${CURSOS[k]}</option>`).join('')}</select>`:''}<input data-nota value="${esc(x.nota)}" maxlength="60" placeholder="Nota: sin cebolla, poco hecho…" aria-label="Nota para cocina" style="flex:2 1 160px"></div>`}).join('')}</div>
-       ${TP?`<div class="row" style="margin-top:10px;gap:8px 12px"><div class="seg" role="group" aria-label="Cómo sale a la mesa"><button type="button" data-sal="junto" aria-pressed="${(c.salida||'junto')==='junto'}">Todo junto</button><button type="button" data-sal="tiempos" aria-pressed="${c.salida==='tiempos'}">Por tiempos</button></div><label class="ck2 chip urg"><input type="checkbox" id="cmU" ${S.cmU?'checked':''}> ⚡ Urgente</label></div><p class="note" style="margin:6px 0 0">${c.salida==='tiempos'?'Sale primero el 1.º; el resto espera en cocina hasta que pulses «Marchar». Las bebidas van a la barra.':'Todo sale a la vez. Las bebidas van a la barra.'}</p>`:''}
-       <button class="btn" type="button" id="cmE" style="margin-top:10px;width:100%">🔥 Enviar a cocina (${pend.reduce((s,x)=>s+x.n,0)})</button><p class="ferr" id="cmErr" role="alert"></p>`:'<p class="note">Nada pendiente.</p>'}
-     ${env.length?`<p class="step">Ya enviado</p>${(()=>{const esp=[...new Set(env.map(x=>x.env))].map(tk).filter(t=>t&&t.estado==='espera').sort((a,b)=>(a.curso||0)-(b.curso||0));return esp.length?`<div class="row" style="gap:6px;margin-bottom:6px">${esp.map(t=>`<button class="btn s" type="button" data-mar="${t.id}">▶ Marchar ${CURSOS[t.curso]||''}</button>`).join('')}</div>`:''})()}<ul class="tl" style="margin:0">${env.map(x=>{const p=C.platos.find(y=>y.id===x.plato)||{n:'?',p:0},t=x.env==='barra'?{estado:'barra'}:tk(x.env)||{};return`<li style="grid-template-columns:3em 1fr auto" data-l="${x.id}"><time style="font-size:16px">${x.n}×</time><span>${esc(p.n)}${x.nota?' <span class="note">· '+esc(x.nota)+'</span>':''}${t.curso&&TP?' <span class="tag">'+CURSOS[t.curso]+'</span>':''}</span><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="tag ${t.estado==='listo'?'ok':t.estado==='servido'||t.estado==='barra'?'':'warn'}">${t.estado==='barra'?'🍸 Barra':estT[t.estado]||'Servido'}</span>${feat('anular')?`<button class="btn r s" type="button" data-qx aria-label="Quitar uno de ${esc(p.n)}">−1</button>`:''}</span></li>`}).join('')}</ul>`:''}
-     ${c?`<div class="row" style="margin-top:14px">${puede('cobrar')?`<button class="btn ok" type="button" id="cmC">Cobrar y cerrar · ${euros(total(c))}</button>`:'<span class="note">Pide a un compañero que cobre la mesa.</span>'}${!env.length?'<button class="btn r s" type="button" id="cmX">Borrar comanda</button>':''}</div>`:''}</div>`}
-  $('#aBody').innerHTML=`<div class="kpis"><div class="kpi"><span class="note">Mesas con comanda</span><b>${abiertas.length}</b></div><div class="kpi"><span class="note">Platos en cocina</span><b>${db.tickets.filter(t=>t.estado==='nuevo'||t.estado==='prep').reduce((s,t)=>s+t.items.reduce((a,i)=>a+i.n,0),0)}</b></div>${S.emp?'':`<div class="kpi"><span class="note">Vendido hoy</span><b>${euros(db.ventas.filter(v=>v.f===hoy()).reduce((s,v)=>s+v.total,0))}</b></div>`}</div>
-   <div class="two" style="margin-top:16px">${izq}${der}</div>`;
-  const body=$('#aBody');
-  body.onclick=e=>{const m=e.target.closest('[data-cm]');if(m){S.cmM=m.dataset.cm;aComandas(db);if(innerWidth<860){const d=body.querySelector('.two>.card:last-child');if(d)d.scrollIntoView({block:'start'})}return}
-    const b=e.target.closest('button');if(!b)return;let c=cmDe(S.cmM);
-    if(b.dataset.pax){const n=+b.dataset.pax;if(c)c.pers=n;else S.cmP[S.cmM]=n;return aComandas(db)}
+  const zonas=[...new Set(lugares.map(l=>l.z).filter(Boolean))];if(S.cmZ&&!zonas.includes(S.cmZ))S.cmZ='';
+  const tiles=`${zonas.length>1?`<div class="cmz"><div class="seg" role="group" aria-label="Zona"><button type="button" data-z="" aria-pressed="${!S.cmZ}">Todas</button>${zonas.map(z=>`<button type="button" data-z="${esc(z)}" aria-pressed="${S.cmZ===z}">${esc(z)}</button>`).join('')}</div></div>`:''}
+   <div class="ctiles">${lugares.filter(l=>!S.cmZ||l.z===S.cmZ).map(l=>{const c=cmDe(l.id),listo=c&&c.lineas.some(x=>x.env&&(tk(x.env)||{}).estado==='listo'),px=feat('comensales')&&paxDe(l.id);
+     return`<button type="button" class="ctile ${c?(listo?'listo':'oc'):'lib'}${l.rec?' rec':''}" data-cm="${l.id}" aria-pressed="${S.cmM===l.id}"><span class="ctn">${l.rec?'🥡 ':''}${esc(l.n)}</span>${c?`<span class="ctt">${euros(total(c))}</span><span class="cts">${listo?'🔔 Para servir':'Abierta a las '+c.h0}</span>${c.pagos&&c.pagos.length?'<span class="cts">Pagada en parte</span>':''}`:'<span class="cts">Libre</span>'}${px?`<span class="ctp">👥 ${px}</span>`:''}</button>`}).join('')}</div>`;
+  let der='<div class="card cmhint"><p>👈 Elige una mesa para tomar nota.</p></div>';
+  if(S.cmM){const l=lugares.find(x=>x.id===S.cmM),c=cmDe(S.cmM),pend=c?c.lineas.filter(x=>!x.env):[],env=c?c.lineas.filter(x=>x.env):[],MH=menuHoy(db);
+    const cats=C.cats.filter(k=>k.on).map(k=>({k,pl:C.platos.filter(p=>p.cat===k.id&&p.on&&p.n&&!p.menu)})).filter(x=>x.pl.length);
+    if(!S.cmCat||(S.cmCat==='menu'?!MH:!cats.some(x=>x.k.id===S.cmCat)))S.cmCat=MH?'menu':cats.length?cats[0].k.id:null;
+    const enPend=id=>pend.filter(x=>x.plato===id).reduce((s,x)=>s+x.n,0),cat=cats.find(x=>x.k.id===S.cmCat),r=!c&&resAhora(db,S.cmM);
+    const grid=S.cmCat==='menu'?`<div class="pgrid"><button type="button" class="pbtn pmenu" data-menu><b>${esc(db.cfg.menu.titulo)}</b><small>${euros(+db.cfg.menu.precio)} · elegir platos</small>${enPend('menu')?`<i class="pq">${enPend('menu')}</i>`:''}</button></div>`
+      :cat?`<div class="pgrid">${cat.pl.map(p=>{const ph=puedeHacer(db,p),no=agot(p),q=Math.min(ph,p.stock??Infinity),n=enPend(p.id);return`<button type="button" class="pbtn" data-add="${p.id}" ${no?'disabled':''}><b>${esc(p.n)}</b><small>${no?'Agotado':euros(+p.p)+(q<=5?' · quedan '+q:'')}</small>${n?`<i class="pq">${n}</i>`:''}</button>`}).join('')}</div>`:'<p class="note">La carta está vacía.</p>';
+    const nPend=pend.reduce((s,x)=>s+x.n,0);
+    const pendH=pend.length?`<div class="cmt-h"><h4>Nuevo pedido</h4></div><div id="pend">${pend.map(x=>{const p=PL(x.plato),ab=S.cmNota===x.id;
+        return`<div class="cl" data-l="${x.id}"><span class="qty"><button class="btn g s" type="button" data-q="-1" aria-label="Uno menos">−</button><b>${x.n}</b><button class="btn g s" type="button" data-q="1" aria-label="Uno más">+</button></span><span class="cln">${esc(p.n)}${x.nota&&!ab?`<small>${esc(x.nota)}</small>`:''}</span>${TP&&(c.salida||'junto')==='tiempos'?`<select data-cur aria-label="Cuándo sale ${esc(p.n)}">${[1,2,3,0].map(k=>`<option value="${k}"${(x.curso??cursoDe(db,x.plato))===k?' selected':''}>${CURSOS[k]}</option>`).join('')}</select>`:''}<button class="btn g s cnb" type="button" data-nt aria-pressed="${ab}" aria-label="Nota para cocina">✎</button>${ab?`<input data-nota value="${esc(x.nota)}" maxlength="60" placeholder="Nota: sin cebolla, poco hecho…" aria-label="Nota para cocina">`:''}</div>`}).join('')}</div>
+       ${TP?`<div class="row cmo"><div class="seg" role="group" aria-label="Cómo sale a la mesa"><button type="button" data-sal="junto" aria-pressed="${(c.salida||'junto')==='junto'}">Todo junto</button><button type="button" data-sal="tiempos" aria-pressed="${c.salida==='tiempos'}">Por tiempos</button></div><label class="ck2 chip urg"><input type="checkbox" id="cmU" ${S.cmU?'checked':''}> ⚡ Urgente</label></div><p class="note" style="margin:6px 0 0">${c.salida==='tiempos'?'Sale primero el 1.º; el resto espera en cocina hasta que pulses «Marchar». Las bebidas van a la barra.':'Todo sale a la vez. Las bebidas van a la barra.'}</p>`:''}
+       <button class="btn cmsend" type="button" id="cmE">🔥 Enviar a cocina <span class="cnum">${nPend}</span></button><p class="ferr" id="cmErr" role="alert"></p>`:`<p class="note cmempty">Toca los platos para añadirlos al pedido.</p>`;
+    const esp=[...new Set(env.map(x=>x.env))].map(tk).filter(t=>t&&t.estado==='espera').sort((a,b)=>(a.curso||0)-(b.curso||0));
+    const envH=env.length?`<div class="cmt-h"><h4>En marcha</h4></div>${esp.length?`<div class="row" style="gap:6px;margin-bottom:6px">${esp.map(t=>`<button class="btn s" type="button" data-mar="${t.id}">▶ Marchar ${CURSOS[t.curso]||''}</button>`).join('')}</div>`:''}
+      <ul class="cenv">${env.map(x=>{const p=PL(x.plato),t=x.env==='barra'?{estado:'barra'}:tk(x.env)||{estado:'servido'},[et,cl]=estT[t.estado]||estT.servido;
+        return`<li data-l="${x.id}"><b>${x.n}×</b><span>${esc(p.n)}${x.nota?`<small>${esc(x.nota)}</small>`:''}</span>${t.curso&&TP?`<span class="tag">${CURSOS[t.curso]}</span>`:''}<span class="tag ${cl}">${et}</span>${feat('anular')?`<button class="btn r s" type="button" data-qx aria-label="Quitar uno de ${esc(p.n)}">−1</button>`:''}</li>`}).join('')}</ul>`:'';
+    der=`<div class="card cmd"><div class="cmd-top"><button class="btn g s" type="button" data-back aria-label="Volver a las mesas">←<span class="lg"> Mesas</span></button><h3>${l.rec?'🥡 ':''}${esc(l.n)}</h3>${feat('comensales')&&!l.rec?`<span class="qty cpax"><button class="btn g s" type="button" data-pd="-1" aria-label="Un comensal menos">−</button><b title="Comensales">👥 ${paxDe(S.cmM)||'–'}</b><button class="btn g s" type="button" data-pd="1" aria-label="Un comensal más">+</button></span>`:''}${c?`<b class="cmd-tot">${euros(total(c))}</b>`:''}</div>
+     ${r?`<p class="note" style="margin:8px 0 0">Reserva de ${esc(r.nombre)} a las ${hm(r.t)}.</p>`:''}
+     <div class="cmd-cats" role="group" aria-label="Categorías">${MH?`<button type="button" class="chip" data-cat="menu" aria-pressed="${S.cmCat==='menu'}">⭐ ${esc(db.cfg.menu.titulo)}</button>`:''}${cats.map(x=>`<button type="button" class="chip" data-cat="${x.k.id}" aria-pressed="${S.cmCat===x.k.id}">${esc(x.k.n)}</button>`).join('')}</div>
+     ${grid}<div class="cmt">${pendH}${envH}</div>
+     ${c?`<div class="row cmd-pie">${puede('cobrar')?`<button class="btn ok" type="button" id="cmC">Cobrar · ${euros(total(c))}</button>`:'<span class="note">Pide a un compañero que cobre la mesa.</span>'}${!env.length?'<button class="btn r s" type="button" id="cmX">Borrar comanda</button>':''}</div>`:''}</div>`}
+  $('#aBody').innerHTML=`<div class="kpis cmk"><div class="kpi"><span class="note">Mesas con comanda</span><b>${abiertas.length}</b></div><div class="kpi"><span class="note">Platos en cocina</span><b>${db.tickets.filter(t=>t.estado==='nuevo'||t.estado==='prep').reduce((s,t)=>s+t.items.reduce((a,i)=>a+i.n,0),0)}</b></div>${S.emp?'':`<div class="kpi"><span class="note">Vendido hoy</span><b>${euros(db.ventas.filter(v=>v.f===hoy()).reduce((s,v)=>s+v.total,0))}</b></div>`}</div>
+   <div class="cmlay${S.cmM?' sel':''}"><div class="cml">${tiles}</div><div class="cmr">${der}</div></div>`;
+  const body=$('#aBody'),movil=()=>innerWidth<860;
+  body.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;let c=cmDe(S.cmM);
+    if(b.dataset.cm){S.cmM=b.dataset.cm;S.cmCat=null;S.cmNota=null;aComandas(db);if(movil())body.scrollIntoView({block:'start'});return}
+    if(b.dataset.back!=null){S.cmM=null;return aComandas(db)}
+    if(b.dataset.z!=null){S.cmZ=b.dataset.z;return aComandas(db)}
+    if(b.dataset.cat){S.cmCat=b.dataset.cat;return aComandas(db)}
+    if(b.dataset.pd){const n=Math.max(1,Math.min(99,(paxDe(S.cmM)||0)+ +b.dataset.pd));if(c)c.pers=n;else S.cmP[S.cmM]=n;return aComandas(db)}
+    if(b.dataset.nt!=null){const id=b.closest('[data-l]').dataset.l;S.cmNota=S.cmNota===id?null:id;aComandas(db);const i=body.querySelector(`[data-l="${id}"] [data-nota]`);if(i)i.focus();return}
     if(b.dataset.sal){c.salida=b.dataset.sal;return aComandas(db)}
     if(b.dataset.mar){const t=tk(b.dataset.mar);if(t){t.estado='nuevo';t.h=ahoraMin();toast('Marchado: '+(CURSOS[t.curso]||'')+' ya está en cocina')}return aComandas(db)}
+    const nueva=()=>{if(!c){c={id:nid(),mesa:S.cmM,abierta:true,lineas:[],h0:hm(ahoraMin()),pers:paxDe(S.cmM)||null,salida:'junto'};db.comandas.push(c)}return c};
+    if(b.dataset.menu!=null){menuPlato(db);return elegirMenu(db,nota=>{nueva();const l=c.lineas.find(x=>!x.env&&x.plato==='menu'&&x.nota===nota);if(l)l.n++;else c.lineas.push({id:nid(),plato:'menu',n:1,nota,env:null});aComandas(db)})}
     if(b.dataset.qx!=null){if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='¿Quitar 1?';setTimeout(()=>{if(b.isConnected){b.dataset.conf='';b.textContent='−1'}},3000);return}
       const l=c.lineas.find(x=>x.id===b.closest('[data-l]').dataset.l);if(!l)return;const t=l.env==='barra'?null:tk(l.env),vuelve=l.env==='barra'||!t||t.estado==='espera'||t.estado==='nuevo';
       if(vuelve)descontar(db,[{plato:l.plato,n:1}],-1,(lugares.find(x=>x.id===S.cmM)||{}).n+' (quitado)');
       if(t){const it=t.items.find(i=>i.plato===l.plato&&i.nota===l.nota&&i.n>0)||t.items.find(i=>i.plato===l.plato&&i.n>0);if(it){it.n--;if(!it.n)t.items=t.items.filter(i=>i!==it)}if(!t.items.length)db.tickets=db.tickets.filter(x=>x!==t)}
       l.n--;if(l.n<1)c.lineas=c.lineas.filter(x=>x!==l);if(!c.lineas.length)db.comandas=db.comandas.filter(x=>x!==c);
       toast(vuelve?'Quitado: no se cobra y vuelve al inventario':'Quitado de la cuenta. Ya estaba hecho: no vuelve al inventario');return aComandas(db)}
-    if(b.dataset.add){if(!c){c={id:nid(),mesa:S.cmM,abierta:true,lineas:[],h0:hm(ahoraMin()),pers:paxDe(S.cmM)||null,salida:'junto'};db.comandas.push(c)}const l=c.lineas.find(x=>!x.env&&x.plato===b.dataset.add&&!x.nota);if(l)l.n++;else c.lineas.push({id:nid(),plato:b.dataset.add,n:1,nota:'',env:null});return aComandas(db)}
+    if(b.dataset.add){nueva();const l=c.lineas.find(x=>!x.env&&x.plato===b.dataset.add&&!x.nota);if(l)l.n++;else c.lineas.push({id:nid(),plato:b.dataset.add,n:1,nota:'',env:null});return aComandas(db)}
     if(b.dataset.q){const l=c.lineas.find(x=>x.id===b.closest('[data-l]').dataset.l);l.n+= +b.dataset.q;if(l.n<1)c.lineas=c.lineas.filter(x=>x!==l);if(!c.lineas.length)db.comandas=db.comandas.filter(x=>x!==c);return aComandas(db)}
     if(b.id==='cmE'){const pend=c.lineas.filter(x=>!x.env),falta=faltaPara(db,pend);if(falta){$('#cmErr').textContent='No hay bastante: '+falta+'. Quita ese plato o marca la entrada de mercancía en Inventario.';return}
       const l=lugares.find(x=>x.id===S.cmM),urg=TP&&$('#cmU')&&$('#cmU').checked,tiempos=TP&&c.salida==='tiempos',G={};
@@ -869,29 +972,17 @@ function aComandas(db){const C=db.cfg.carta,abiertas=db.comandas.filter(c=>c.abi
       descontar(db,pend,1,l.n);let nT=0;
       Object.keys(G).map(Number).sort().forEach(k=>{const L=G[k];if(k===0){L.forEach(x=>x.env='barra');return}
         const previo=db.tickets.some(t=>t.cm===c.id&&t.curso<k&&t.estado!=='servido');
-        const t={id:nid(),cm:c.id,mesa:l.n,pers:c.pers||null,curso:tiempos?k:0,urg,items:L.map(x=>{const p=C.platos.find(y=>y.id===x.plato);return{plato:x.plato,n:x.n,nom:p?p.n:'?',nota:x.nota}}),h:ahoraMin(),estado:tiempos&&previo?'espera':'nuevo'};
+        const t={id:nid(),cm:c.id,mesa:l.n,llevar:!!l.rec,pers:c.pers||null,curso:tiempos?k:0,urg,items:L.map(x=>({plato:x.plato,n:x.n,nom:PL(x.plato).n,nota:x.nota})),h:ahoraMin(),estado:tiempos&&previo?'espera':'nuevo'};
         db.tickets.push(t);L.forEach(x=>x.env=t.id);nT++});
-      S.cmU=false;toast((nT?'Enviado a cocina':'Enviado a la barra')+(G[0]&&nT?' (bebidas a la barra)':'')+(feat('stock')&&!S.emp?' y descontado del inventario':''));if(S.emp&&puede('sala')){S.cmM=null;S.tab='sala';pintarEmp();scrollTo(0,0);return}return aComandas(db)}
+      S.cmU=false;S.cmNota=null;toast((nT?'Enviado a cocina':'Enviado a la barra')+(G[0]&&nT?' (bebidas a la barra)':'')+(feat('stock')&&!S.emp?' y descontado del inventario':''));if(S.emp&&puede('sala')){S.cmM=null;S.tab='sala';pintarEmp();scrollTo(0,0);return}return aComandas(db)}
     if(b.id==='cmX'){if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='¿Seguro?';return}db.comandas=db.comandas.filter(x=>x!==c);toast('Comanda borrada');return aComandas(db)}
-    if(b.id==='cmC'){const tot=total(c),pc=c.lineas.some(x=>!x.env);
-      const md=modal(`<h3>Cobrar ${esc(lugares.find(x=>x.id===S.cmM).n)}</h3>${pc?'<p class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Ojo</b>Hay platos sin enviar a cocina. No se cobran ni se descuentan.</p>':''}
-        <table><tbody>${c.lineas.filter(x=>x.env).map(x=>{const p=C.platos.find(y=>y.id===x.plato)||{n:'?',p:0};return`<tr><td>${x.n}× ${esc(p.n)}</td><td style="text-align:right">${euros(+p.p*x.n)}</td></tr>`}).join('')}<tr><td><strong>Total</strong></td><td style="text-align:right"><strong>${euros(c.lineas.filter(x=>x.env).reduce((s,x)=>s+precioP(x.plato)*x.n,0))}</strong></td></tr></tbody></table>
-        <p class="step">Forma de pago</p><div class="chips">${metodosCobro(db).map((m,i)=>`<label class="chip ck2"><input type="radio" name="pg" value="${m[0]}"${i?'':' checked'}> ${m[1]}</label>`).join('')}</div><div id="pgInfo"></div>
-        ${feat('tiquet')?'<label class="ck" style="margin-top:12px"><input type="checkbox" id="pgT" checked> Imprimir el tíquet al cobrar</label>':''}<div class="row" style="margin-top:14px"><button class="btn ok" type="button" id="pgOk">Cobrado: cerrar mesa</button>${feat('tiquet')?'<button class="btn g" type="button" id="pgC">🖨️ Imprimir la cuenta</button>':''}<button class="btn g" type="button" data-close>Cancelar</button></div>`);
-      const tt0=c.lineas.filter(x=>x.env).reduce((s,x)=>s+precioP(x.plato)*x.n,0),info=()=>{const v=md.querySelector('input[name=pg]:checked').value;md.querySelector('#pgInfo').innerHTML=infoCobro(db,v,tt0,lugares.find(x=>x.id===S.cmM).n)};info();
-      md.querySelectorAll('input[name=pg]').forEach(i=>i.onchange=info);
-      if(md.querySelector('#pgC'))md.querySelector('#pgC').onclick=()=>imprimirTiquet(db,{f:hoy(),h:hm(ahoraMin()),mesa:lugares.find(x=>x.id===S.cmM).n,total:tt0,metodo:'',cuenta:true,lineas:c.lineas.filter(x=>x.env).map(x=>{const p=C.platos.find(y=>y.id===x.plato)||{n:'?',p:0};return{n:p.n,q:x.n,p:+p.p}})});
-      md.querySelector('#pgOk').onclick=()=>{const tt=c.lineas.filter(x=>x.env).reduce((s,x)=>s+precioP(x.plato)*x.n,0);c.abierta=false;c.lineas=c.lineas.filter(x=>x.env);
-        const v={id:nid(),f:hoy(),h:hm(ahoraMin()),mesa:lugares.find(x=>x.id===S.cmM).n,total:tt,metodo:md.querySelector('input[name=pg]:checked').value,lineas:c.lineas.map(x=>{const p=C.platos.find(y=>y.id===x.plato)||{n:'?',p:0};return{n:p.n,q:x.n,p:+p.p}})};db.ventas.push(v);
-        if(feat('tiquet')&&md.querySelector('#pgT')&&md.querySelector('#pgT').checked)imprimirTiquet(db,v);
-        db.tickets.filter(t=>t.cm===c.id&&t.estado!=='servido').forEach(t=>t.estado='servido');cerrarModal();S.cmM=null;toast('Mesa cobrada: '+euros(tt));aComandas(db)}}};
-  if(!S.emp){if(feat('ventas')||feat('tiquet'))ventasCard(db);if(feat('pagos'))cobroCard(db)}
-  body.onchange=e=>{const i=e.target;if(i.matches('[data-paxn]')){const n=Math.round(+i.value),c=cmDe(S.cmM);if(n>=1&&n<=99){if(c)c.pers=n;else S.cmP[S.cmM]=n;aComandas(db)}return}
+    if(b.id==='cmC'){const nom=(lugares.find(x=>x.id===S.cmM)||{n:''}).n;cobrarMesa(db,c,nom,v=>{S.cmM=null;toast('Cobrado: '+euros(v.total)+(v.propina?' + '+euros(v.propina)+' de propina':''));aComandas(db)})}};
+  if(!S.emp&&!SENC()){if(feat('ventas')||feat('tiquet'))ventasCard(db);if(feat('pagos'))cobroCard(db)}
+  body.onchange=e=>{const i=e.target;
     if(i.matches('[data-cur]')){const c=cmDe(S.cmM),l=c&&c.lineas.find(x=>x.id===i.closest('[data-l]').dataset.l);if(l)l.curso=+i.value;return}
     if(i.id==='cmU'){S.cmU=i.checked;return}
     if(i.dataset.cobro!=null){const k=i.dataset.cobro,P=db.cfg.cobro;if(k==='stripe')P.stripe=i.value.trim();else{P[k]=i.checked;if(!['datafono','bizum','qr'].some(x=>P[x])){P[k]=true;i.checked=true;toast('Deja al menos una forma de cobro además del efectivo');return}}toast('Formas de cobro guardadas');return}
-    if(!i.matches('[data-nota]'))return;const c=cmDe(S.cmM),l=c&&c.lineas.find(x=>x.id===i.closest('[data-l]').dataset.l);if(l)l.nota=i.value.trim()};
-  body.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cm){e.preventDefault();e.target.click()}};
+    if(!i.matches('[data-nota]'))return;const c=cmDe(S.cmM),l=c&&c.lineas.find(x=>x.id===i.closest('[data-l]').dataset.l);if(l){l.nota=i.value.trim();S.cmNota=null;aComandas(db)}};
 }
 
 /* ---------- Cobros: datáfono del local, Bizum y pago con QR (Stripe) ---------- */
@@ -917,16 +1008,16 @@ function imprimirTiquet(db,v){const IVA=ivaDe(db),L=v.lineas||[],base=v.total/(1
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>Tíquet</title><style>@page{size:80mm auto;margin:3mm}body{width:72mm;margin:0 auto;font:12px/1.35 'Courier New',monospace;color:#000}h1{font-size:15px;text-align:center;margin:0 0 2px}p{margin:0;text-align:center}table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:1px 0;vertical-align:top}td.r{text-align:right;white-space:nowrap}hr{border:0;border-top:1px dashed #000;margin:6px 0}.t td{font-weight:bold;font-size:14px}</style></head><body>
    <h1>${e(cab[0])}</h1>${cab.slice(1).map(l=>`<p>${e(l)}</p>`).join('')}<hr><p>${v.cuenta?'CUENTA (no es tíquet de pago)':'TÍQUET DE VENTA'}</p><p>${e(corto(v.f))} ${e(v.h)} · ${e(v.mesa)}</p><hr>
    <table>${L.map(l=>`<tr><td>${l.q} x ${e(l.n)}</td><td class="r">${euros(l.q*l.p)}</td></tr>`).join('')}</table><hr>
-   <table><tr><td>Base imponible</td><td class="r">${euros(Math.round(base*100)/100)}</td></tr><tr><td>IVA ${IVA} %</td><td class="r">${euros(Math.round((v.total-base)*100)/100)}</td></tr><tr class="t"><td>TOTAL</td><td class="r">${euros(v.total)}</td></tr>${v.metodo?`<tr><td>Pago</td><td class="r">${e(v.metodo)}</td></tr>`:''}</table><hr>${F.pie?`<p>${e(F.pie)}</p>`:''}<p style="font-size:10px;margin-top:6px">Tíquet de consumo. Pide factura si la necesitas.</p></body></html>`;
+   <table><tr><td>Base imponible</td><td class="r">${euros(Math.round(base*100)/100)}</td></tr><tr><td>IVA ${IVA} %</td><td class="r">${euros(Math.round((v.total-base)*100)/100)}</td></tr><tr class="t"><td>TOTAL</td><td class="r">${euros(v.total)}</td></tr>${v.propina?`<tr><td>Propina</td><td class="r">${euros(v.propina)}</td></tr><tr><td>Total pagado</td><td class="r">${euros(r2c(v.total+v.propina))}</td></tr>`:''}${v.metodo?`<tr><td>Pago</td><td class="r">${e(v.metodo)}</td></tr>`:''}</table><hr>${F.pie?`<p>${e(F.pie)}</p>`:''}<p style="font-size:10px;margin-top:6px">Tíquet de consumo. Pide factura si la necesitas.</p></body></html>`;
   let f=document.getElementById('tqF');if(f)f.remove();f=document.createElement('iframe');f.id='tqF';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
   const d=f.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();toast('Tíquet enviado a la impresora')}catch(_){toast('Tu navegador no permite imprimir aquí')}},150)}
 function exportarVentas(db,a,z){const L=db.ventas.filter(v=>v.f>=a&&v.f<=z).sort((x,y)=>(x.f+x.h).localeCompare(y.f+y.h));if(!L.length){toast('No hay ventas en esas fechas');return}
-  const n2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',','),filas=[['Fecha','Hora','Mesa','Platos','Base (€)','IVA %','IVA (€)','Total (€)','Forma de pago']].concat(L.map(v=>{const b=v.total/(1+ivaDe(db)/100);return[v.f,v.h,v.mesa,(v.lineas||[]).map(l=>l.q+'x '+l.n).join(', '),n2(b),ivaDe(db),n2(v.total-b),n2(v.total),v.metodo]}));
+  const n2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',','),filas=[['Fecha','Hora','Mesa','Platos','Base (€)','IVA %','IVA (€)','Total (€)','Forma de pago','Propina (€)']].concat(L.map(v=>{const b=v.total/(1+ivaDe(db)/100);return[v.f,v.h,v.mesa,(v.lineas||[]).map(l=>l.q+'x '+l.n).join(', '),n2(b),ivaDe(db),n2(v.total-b),n2(v.total),v.pagos&&v.pagos.length>1?v.pagos.map(p=>p.met+' '+n2(p.imp)).join(' + '):v.metodo,n2(v.propina||0)]}));
   const csv='﻿'+filas.map(r=>r.map(v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n'),nom='ventas_'+a+(z!==a?'_a_'+z:'')+'.csv';
   try{const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));el.download=nom;document.body.appendChild(el);el.click();el.remove();toast('Descargado: '+nom)}catch(e){toast('Tu navegador no permite descargas aquí')}}
 function ventasCard(db){const H=db.ventas.filter(v=>v.f===hoy()).sort((a,b)=>b.h.localeCompare(a.h)),el=document.createElement('div');el.className='card';el.style.marginTop='16px';
-  const porM={};H.forEach(v=>{porM[v.metodo]=(porM[v.metodo]||0)+v.total});
-  el.innerHTML=`<h3>Ventas y caja</h3>${H.length?`<p class="note" style="margin:0 0 8px">Hoy: <strong>${euros(H.reduce((s,v)=>s+v.total,0))}</strong> en ${H.length} ${H.length>1?'mesas':'mesa'}${Object.keys(porM).length?' · '+Object.entries(porM).map(([m,t])=>esc(m)+' '+euros(t)).join(' · '):''}</p>
+  const porM={};H.forEach(v=>(v.pagos||[{met:v.metodo,imp:v.total}]).forEach(p=>{porM[p.met]=(porM[p.met]||0)+p.imp}));const prop=r2c(H.reduce((s,v)=>s+(v.propina||0),0));
+  el.innerHTML=`<h3>Ventas y caja</h3>${H.length?`<p class="note" style="margin:0 0 8px">Hoy: <strong>${euros(H.reduce((s,v)=>s+v.total,0))}</strong> en ${H.length} ${H.length>1?'mesas':'mesa'}${Object.keys(porM).length?' · '+Object.entries(porM).map(([m,t])=>esc(m)+' '+euros(r2c(t))).join(' · '):''}${prop?' · Propinas '+euros(prop):''}</p>
     <ul class="tl" style="margin:0">${H.slice(0,8).map(v=>`<li style="grid-template-columns:4em 1fr auto"><time style="font-size:15px">${v.h}</time><span><strong>${esc(v.mesa)}</strong> · ${euros(v.total)}<br><span class="note">${esc(v.metodo)}</span></span>${feat('tiquet')?`<button class="btn g s" type="button" data-rt="${v.id}" aria-label="Imprimir tíquet de ${esc(v.mesa)}">🖨️ Tíquet</button>`:'<span></span>'}</li>`).join('')}</ul>`:'<p class="note" style="margin:0">Aún no hay ventas hoy.</p>'}
    ${feat('ventas')?`<p class="step">Exportar para tu caja o tu gestor</p><div class="row e"><div style="flex:1 1 140px"><label for="vD">Desde</label><input id="vD" type="date" value="${hoy()}"></div><div style="flex:1 1 140px"><label for="vH">Hasta</label><input id="vH" type="date" value="${hoy()}"></div><button class="btn" type="button" id="vX">📗 Exportar ventas</button></div>
    <p class="note" style="margin:6px 0 0">Archivo de Excel (CSV) con fecha, hora, mesa, platos, base, IVA, total y forma de pago. Se importa en la mayoría de cajas (TPV) o se lo mandas a tu gestor.</p>`:''}`;
@@ -938,16 +1029,19 @@ function ventasCard(db){const H=db.ventas.filter(v=>v.f===hoy()).sort((a,b)=>b.h
 function aCocina(db){const now=ahoraMin(),mins=x=>{let m=now-x;if(m<0)m+=1440;return m},K=db.cfg.coc=db.cfg.coc||{...COC0},SEM=feat('semaforo');
   const nivel=(t,est)=>{const m=est==='listo'?mins(t.hl??t.h):mins(t.h);if(!SEM)return m>=20&&est!=='listo'?2:0;if(est==='listo')return m>=K.serv?2:0;return m>=K.ro?2:m>=K.am?1:0};
   const orden=(a,b)=>(b.urg?1:0)-(a.urg?1:0)||a.h-b.h;
-  const tarjeta=(t,est,btn,sig)=>{const m=est==='listo'?mins(t.hl??t.h):mins(t.h),nv=nivel(t,est);return`<div class="kt k${nv}${t.urg?' urg':''}" data-t="${t.id}"><div class="row" style="gap:6px"><b style="font:800 20px Manrope,sans-serif;margin-right:auto">${esc(t.mesa)}</b>${t.urg?'<span class="tag bad">⚡ URGENTE</span>':''}${t.curso?`<span class="tag">${CURSOS[t.curso]}</span>`:''}${t.pers?`<span class="note">👥 ${t.pers}</span>`:''}<span class="kmin">${m} min</span></div>
-      <ul>${t.items.map(i=>`<li><b>${i.n}×</b> ${esc(i.nom)}${i.nota?`<br><span class="tag warn">${esc(i.nota)}</span>`:''}</li>`).join('')}</ul>
-      <div class="row" style="gap:6px"><button class="btn ${est==='listo'?'ok':''} s" type="button" data-sig="${sig}">${btn}</button>${est==='nuevo'&&!S.emp?'<button class="btn r s" type="button" data-an>Anular</button>':''}</div></div>`};
+  const tarjeta=(t,est,btn,sig)=>{const m=est==='listo'?mins(t.hl??t.h):mins(t.h),nv=nivel(t,est);
+    return`<article class="kt k${nv}${t.urg?' urg':''}${t.llevar?' llevar':''}" data-t="${t.id}"><header><b class="ktm">${t.llevar?'🥡 ':''}${esc(t.mesa)}</b><span class="kmin">${m} min</span></header>
+      ${t.urg||t.curso||t.pers?`<div class="ktags">${t.urg?'<span class="tag bad">⚡ URGENTE</span>':''}${t.curso?`<span class="tag">${CURSOS[t.curso]}</span>`:''}${t.pers?`<span class="tag">👥 ${t.pers}</span>`:''}</div>`:''}
+      <ul>${t.items.map(i=>`<li><b>${i.n}</b><span>${esc(i.nom)}${i.nota?`<em>${esc(i.nota)}</em>`:''}</span></li>`).join('')}</ul>${t.nota?`<p class="ktn">📝 ${esc(t.nota)}</p>`:''}
+      <div class="kbtns"><button class="btn kgo${est==='listo'?' ok':''}" type="button" data-sig="${sig}">${btn}</button>${est==='nuevo'&&!S.emp?'<button class="btn r s" type="button" data-an>Anular</button>':''}</div></article>`};
   const col=(est,tit,btn,sig)=>{const L=db.tickets.filter(t=>t.estado===est).sort(orden),E=est==='nuevo'?db.tickets.filter(t=>t.estado==='espera').sort((a,b)=>a.h-b.h):[];
-    return`<div class="kcol"><h3>${tit} <span class="tag">${L.length}</span></h3>${L.length?L.map(t=>tarjeta(t,est,btn,sig)).join(''):'<p class="note">Nada.</p>'}
-      ${E.length?`<p class="step" style="margin-top:12px">⏳ En espera (los marcha el camarero)</p>${E.map(t=>`<div class="kt kesp"><div class="row"><b style="margin-right:auto">${esc(t.mesa)}</b><span class="tag">${CURSOS[t.curso]||''}</span></div><ul>${t.items.map(i=>`<li><b>${i.n}×</b> ${esc(i.nom)}</li>`).join('')}</ul></div>`).join('')}`:''}</div>`};
-  $('#aBody').innerHTML=`${S.emp?'':`<div class="card" style="margin-bottom:16px"><div class="row"><p class="note" style="margin:0;margin-right:auto">Aquí llegan solas las comandas que envían los camareros, primero las urgentes. Pon esta pantalla en una tablet en la cocina. Se actualiza sola.</p><button class="btn g s" type="button" id="kR">Actualizar</button></div>
-    ${SEM&&!S.emp?`<div class="row ksem" style="margin-top:10px"><span class="note" style="font-weight:700">Colores por tiempo:</span><span class="kdot k0"></span><span class="note">hasta</span><input type="number" min="1" max="120" data-coc="am" value="${K.am}" aria-label="Minutos en verde"><span class="note">min</span><span class="kdot k1"></span><span class="note">hasta</span><input type="number" min="2" max="180" data-coc="ro" value="${K.ro}" aria-label="Minutos en amarillo"><span class="note">min, luego</span><span class="kdot k2"></span><span class="note">· «Para servir» en rojo a los</span><input type="number" min="1" max="60" data-coc="serv" value="${K.serv}" aria-label="Minutos para servir"><span class="note">min</span></div>`:''}</div>`}
-   <div class="kgrid">${col('nuevo','🆕 Nuevos','Empezar','prep')}${col('prep','👨‍🍳 Preparando','Listo','listo')}${col('listo','🔔 Para servir','Servido','servido')}</div>`;
-  if($('#kR'))$('#kR').onclick=()=>aCocina(db);
+    return`<section class="kcol kc-${est}"><h3><span>${tit}</span><i>${L.length}</i></h3>${L.length?L.map(t=>tarjeta(t,est,btn,sig)).join(''):'<p class="kvac">Sin comandas</p>'}
+      ${E.length?`<p class="step" style="margin-top:14px">⏳ En espera (los marcha el camarero)</p>${E.map(t=>`<div class="kt kesp"><header><b class="ktm">${esc(t.mesa)}</b><span class="tag">${CURSOS[t.curso]||''}</span></header><ul>${t.items.map(i=>`<li><b>${i.n}</b><span>${esc(i.nom)}</span></li>`).join('')}</ul></div>`).join('')}`:''}</section>`};
+  const cfg=!S.emp&&!SENC();
+  $('#aBody').innerHTML=`<div class="kbar"><span class="note">Las comandas llegan solas, primero las urgentes. Se actualiza sola.</span><button class="btn g s" type="button" id="kR">↻ Actualizar</button></div>
+   ${SEM&&cfg?`<details class="kcfg"><summary>⚙️ Colores por tiempo de espera</summary><div class="row ksem"><span class="kdot k0"></span><span class="note">hasta</span><input type="number" min="1" max="120" data-coc="am" value="${K.am}" aria-label="Minutos en verde"><span class="note">min</span><span class="kdot k1"></span><span class="note">hasta</span><input type="number" min="2" max="180" data-coc="ro" value="${K.ro}" aria-label="Minutos en amarillo"><span class="note">min, luego</span><span class="kdot k2"></span><span class="note">· «Para servir» en rojo a los</span><input type="number" min="1" max="60" data-coc="serv" value="${K.serv}" aria-label="Minutos para servir"><span class="note">min</span></div></details>`:''}
+   <div class="kgrid">${col('nuevo','Nuevos','Empezar','prep')}${col('prep','Preparando','✓ Listo','listo')}${col('listo','Para servir','Servido','servido')}</div>`;
+  $('#kR').onclick=()=>aCocina(db);
   const ks=$('#aBody').querySelector('.ksem');if(ks)ks.onchange=e=>{const i=e.target,k=i.dataset.coc;if(!k)return;const v=Math.round(+i.value),nk={...K,[k]:v};if(!(v>=1&&v<=180)||nk.am>=nk.ro){toast(nk.am>=nk.ro?'El amarillo tiene que empezar antes que el rojo':'Pon un número de minutos válido');i.value=K[k];return}K[k]=v;toast('Tiempos guardados');aCocina(db)};
   $('#aBody').querySelector('.kgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=db.tickets.find(x=>x.id===b.closest('[data-t]').dataset.t);if(!t)return;
     if(b.dataset.sig){t.estado=b.dataset.sig;if(t.estado==='listo')t.hl=ahoraMin();toast(t.mesa+': '+({prep:'en preparación',listo:'listo para servir',servido:'servido'})[t.estado])}
@@ -1169,6 +1263,29 @@ const I18N_RX=[
   [/\d (citas|cita|res\.|pers\.|platos|plato|plazas|horas|hora|días|día|semanas|meses|veces|vez|personas|reservas|reserva|comensales)(?=$|[ ·,.)])/,null,true]
 ].map(([re,f,gen])=>[re,gen?Object.assign(t=>trCant(trFecha(t)).replace(/: cerrado$/,': closed').replace(/ · deja el coche$/,' · leaves the car').replace(/ · espera en el taller$/,' · waits at the garage'),{full:true}):f]).filter(x=>x[1]);
 
+/* 1-dic: textos nuevos (Hoy, comandas y cocina nuevas, cobro dividido, QR, recoger, idiomas, modo sencillo) */
+Object.assign(I18N_EN,{"Sencillo":"Simple","Ver todo":"Show all","Todas":"All","Para recoger":"Pickup","Nuevo pedido":"New order","En marcha":"In progress","🔥 Enviar a cocina":"🔥 Send to kitchen","Toca los platos para añadirlos al pedido.":"Tap dishes to add them to the order.","👈 Elige una mesa para tomar nota.":"👈 Pick a table to take an order.","Pagada en parte":"Partly paid","🔔 Para servir":"🔔 Ready to serve","En cocina":"In the kitchen","Preparando":"Preparing","¡Listo!":"Ready!","Servido":"Served","En espera":"On hold","🍸 Barra":"🍸 Bar","Borrar comanda":"Delete order","Mesas":"Tables","Volver a las mesas":"Back to tables","Un comensal más":"One more diner","Un comensal menos":"One fewer diner","Comensales":"Diners","Categorías":"Categories","Nota para cocina":"Note for the kitchen",
+ "Nuevos":"New","✓ Listo":"✓ Ready","Empezar":"Start","Sin comandas":"No orders","↻ Actualizar":"↻ Refresh","Las comandas llegan solas, primero las urgentes. Se actualiza sola.":"Orders arrive on their own, urgent ones first. It refreshes by itself.","⚙️ Colores por tiempo de espera":"⚙️ Colours by waiting time","⏳ En espera (los marcha el camarero)":"⏳ On hold (the waiter fires them)","Para servir":"Ready to serve",
+ "¿Cómo pagan?":"How are they paying?","Cómo pagan":"How are they paying","A partes iguales":"Split equally","Cada uno lo suyo":"Each pays their own","Entre":"Between","Propina":"Tip","Sin propina":"No tip","Otra":"Other","Propina en euros":"Tip in euros","A cobrar":"To charge","Cobrar esta parte":"Charge this part","Cobrado: cerrar mesa":"Paid: close table","Seguir luego":"Continue later","Ya pagado":"Already paid","Falta":"Remaining","Marca lo que paga esta persona.":"Tick what this person is paying for.","Ya está todo pagado.":"Everything is paid.","Una persona más":"One more person","Una persona menos":"One fewer person","Uno más":"One more","Uno menos":"One fewer",
+ "¿Qué queda hoy?":"What's left today?","☀️ Nuevo día: todo disponible":"☀️ New day: everything available","Toca un plato para marcarlo":"Tap a dish to mark it as","agotado":"sold out",". Vuelve a tocarlo cuando haya otra vez. Cambia al momento en la web, la carta del QR y las comandas.":". Tap it again when it's back. It changes instantly on the website, the QR menu and the orders.","Disponible":"Available","Sin existencias en Inventario":"Out of stock in Inventory",
+ "Menú del día":"Set menu","Sale en la web":"Shown on the website","Precio (€)":"Price (€)","Incluye":"Includes","Días que hay menú":"Days with a set menu","Primeros":"Starters","Segundos":"Mains","Postres":"Desserts","Un plato por línea":"One dish per line","Primero":"Starter","Segundo":"Main","Postre":"Dessert","Añadir menú":"Add set menu","Toca lo que elige. Llega así a cocina.":"Tap what they choose. It reaches the kitchen like that.",
+ "Fuera de carta":"Off the menu","Sugerencias del día. Salen arriba de la carta, en un recuadro aparte. Enciende o apaga cada una con un toque.":"Today's specials. They appear above the menu in their own box. Turn each one on or off with one tap.","Nuevo plato":"New dish","Descripción":"Description","Aún no hay platos fuera de carta.":"No off-menu dishes yet.","¿Quitar?":"Remove?",
+ "Pedidos para recoger":"Pickup orders","Aceptar pedidos en la web":"Accept orders on the website","Tiempo mínimo para prepararlo (min)":"Minimum prep time (min)","Listo para recoger":"Ready for pickup","Recogido":"Collected","Cobrar":"Charge","Hoy aún no hay pedidos. Pruébalo desde la web: «Pide para recoger».":"No orders yet today. Try it from the website: “Order for pickup”.",
+ "QR de las mesas":"Table QR codes","🖨️ Imprimir todos":"🖨️ Print all","Pon un QR en cada mesa. El cliente lo escanea con la cámara del móvil y ve la carta en su idioma, con el menú del día y lo agotado al momento. Pruébalo con tu móvil.":"Put a QR code on each table. Customers scan it with their phone camera and see the menu in their language, with the set menu and what's sold out in real time. Try it with your phone.","Abrir":"Open","Carta (entrada, barra o escaparate)":"Menu (entrance, bar or window)","En tu web real, el QR lleva a tu dominio. Si cambias el nombre de una mesa, vuelve a imprimir su QR.":"On your real website the QR points to your domain. If you rename a table, print its QR again.",
+ "Idiomas de tu web":"Your website languages","Tus clientes ven la web y la carta en su idioma (el de su móvil) y lo pueden cambiar arriba. Los textos fijos ya están traducidos; aquí traduces lo tuyo: platos, menú del día, lema… Lo que dejes vacío sale en inglés y, si tampoco, en español.":"Customers see the website and menu in their language (their phone's) and can change it at the top. Fixed texts are already translated; here you translate your own: dishes, set menu, tagline… Anything left empty shows in English, or in Spanish if that's empty too.","Ver solo lo que falta por traducir":"Show only what's missing","Ver y editar las traducciones":"See and edit translations","Tu web":"Your website","Categorías de la carta":"Menu categories","Platos":"Dishes","Todo traducido.":"All translated.","Traducido al inglés:":"Translated into English:","textos.":"texts.","🌍 Traducciones (EN · DE · NL · NO)":"🌍 Translations (EN · DE · NL · NO)","Lo que dejes vacío sale en inglés y, si tampoco, en español.":"Anything left empty shows in English, or in Spanish if that's empty too.",
+ "✨ Estás en modo sencillo":"✨ You're in simple mode","Solo ves lo del día a día. Lo demás sigue funcionando, solo está escondido.":"You only see the day-to-day. Everything else still works, it's just hidden.","Ver todas las opciones":"Show all options","¿Demasiadas opciones?":"Too many options?","Activa el":"Turn on","modo sencillo":"simple mode",": deja solo lo del día a día (reservas, comandas, cocina, hoy y carta) y esconde los ajustes avanzados. Lo quitas cuando quieras.":": keeps only the day-to-day (bookings, orders, kitchen, today and menu) and hides advanced settings. Turn it off whenever you like.","✨ Activar modo sencillo":"✨ Turn on simple mode","Modo sencillo: solo lo del día a día":"Simple mode: day-to-day only","Ves todas las opciones":"You see all options",
+ "Pantalla «Hoy»: menú del día, fuera de carta y agotados en dos toques":"“Today” screen: set menu, off-menu dishes and sold-out in two taps","QR en cada mesa que abre la carta":"QR on each table that opens the menu","Cobro: dividir la cuenta, pagar cada uno lo suyo y propina":"Payment: split the bill, pay separately and tips","Pedidos para recoger desde la web":"Pickup orders from the website","Modo sencillo del panel (esconde lo avanzado)":"Simple dashboard mode (hides advanced options)","carta y web en inglés, alemán, neerlandés y noruego":"menu and website in English, German, Dutch and Norwegian","Marcar platos agotados (pantalla «Hoy»)":"Mark dishes as sold out (“Today” screen)","🍽️ Agotados":"🍽️ Sold out",
+ "Pantalla «Hoy»":"“Today” screen","Menú del día, platos fuera de carta y agotados en dos toques. Lo que cambies sale al momento en la web, en la carta del QR y en las comandas.":"Set menu, off-menu dishes and sold-out in two taps. Changes appear instantly on the website, the QR menu and the orders.",
+ "Todo disponible otra vez":"Everything available again","No había nada agotado":"Nothing was sold out","Menú guardado":"Menu saved","Precio del menú guardado":"Menu price saved","Días del menú guardados":"Menu days saved","El menú del día sale en la web":"The set menu is shown on the website","Menú del día oculto":"Set menu hidden","Plato quitado":"Dish removed","Guardado":"Saved","Traducción guardada":"Translation saved","Idioma encendido en tu web":"Language turned on","Idioma apagado en tu web":"Language turned off","La web acepta pedidos para recoger":"The website accepts pickup orders","Pedidos para recoger apagados en la web":"Pickup orders turned off on the website","Escribe el nombre del plato":"Type the dish name","Escribe el precio":"Type the price"});
+I18N_RX.unshift(
+  [/^personas · parte (\d+) de (\d+)$/,(a,b)=>'people · part '+a+' of '+b],[/^(\d+) pagado$/,n=>n+' paid'],[/^(.+) \+ (.+) de propina$/,(a,b)=>a+' + '+b+' tip'],
+  [/^Cobrado (.+)\. Falta (.+)$/,(a,b)=>'Charged '+a+'. Remaining '+b],[/^Cobrado: (.+)$/,x=>'Charged: '+x.replace(' de propina',' tip')],
+  [/^(🥡 )?Recoger (\d+:\d\d) · (.+)$/,(e,h,n)=>(e||'')+'Pickup '+h+' · '+n],[/^(.+) · elegir platos$/,x=>x+' · choose dishes'],[/^(Disponible|Agotado) · fuera de carta$/,x=>(x==='Agotado'?'Sold out':'Available')+' · off the menu'],
+  [/^Un plato por línea\. Se guarda solo\. En Comandas sale el botón «(.+)» para marcar qué elige cada uno\.$/,x=>'One dish per line. It saves by itself. In Orders you get the “'+x+'” button to mark what each person chooses.'],
+  [/^Se añade a «(.+)» para las comandas\. Alérgenos y traducciones, en Carta → Editar\.$/,x=>'It is added to “'+x+'” for orders. Allergens and translations in Menu → Edit.'],
+  [/^QR de (.+)$/,x=>'QR for '+x],[/^(\d+) de (\d+)$/,(a,b)=>a+' of '+b],[/^«(.+)» agotado$/,x=>'“'+x+'” sold out'],[/^«(.+)» disponible otra vez$/,x=>'“'+x+'” available again'],
+  [/^«(.+)» ya sale en la web como fuera de carta$/,x=>'“'+x+'” now shows on the website as off the menu'],[/^«(.+)» sale hoy$/,x=>'“'+x+'” on today'],[/^«(.+)» quitado de hoy$/,x=>'“'+x+'” off today'],
+  [/^Marchado: (.*) ya está en cocina$/,x=>'Fired: '+x+' is now in the kitchen']);
 /* ===================== RESTAURANTE: CARTA, MESAS Y RESERVAS =====================
    Carta: categorías y platos con precio, alérgenos (los 14 obligatorios), etiquetas,
    visible/oculto, «agotado hoy» y raciones disponibles.
@@ -1264,13 +1381,15 @@ function sembrarRest(db,R){const h=hoy();
 const agot=p=>p.agotado||p.stock===0||puedeHacer(getDB(),p)<1;
 function cartaWeb(db,cls){
   const C=db.cfg.carta,F=S.filtroAlg||[],leader=/carta/.test(cls)?'<i></i>':'';
-  const cats=C.cats.filter(c=>c.on).map(c=>({c,pl:C.platos.filter(p=>p.cat===c.id&&p.on&&p.n)})).filter(x=>x.pl.length);
-  if(!cats.length)return'<p class="note">Estamos actualizando la carta. Pregúntanos por teléfono.</p>';
+  const cats=C.cats.filter(c=>c.on).map(c=>({c,pl:C.platos.filter(p=>p.cat===c.id&&p.on&&p.n&&!p.fc)})).filter(x=>x.pl.length),FC=feat('hoy')?C.platos.filter(p=>p.fc&&p.on&&p.n&&!p.alg.some(a=>F.includes(a))):[];
+  const li=p=>`<li class="${agot(p)?'agot':''}"><strong>${esc(p.n)}${p.tags.map(t=>ETQ[t]?` <span class="ptag">${ETQ[t]}</span>`:'').join('')}</strong>${leader}<em>${agot(p)?'Agotado':euros(+p.p)}</em><span>${esc(p.t)}${!agot(p)&&p.stock!=null&&p.stock<=3?` <span class="tag warn">¡Quedan ${p.stock}!</span>`:''}${p.alg.length?`<span class="alg" aria-label="Alérgenos">${p.alg.map(a=>`<b>${ALG[a]||a}</b>`).join('')}</span>`:''}</span></li>`;
+  if(!cats.length&&!FC.length)return'<p class="note">Estamos actualizando la carta. Pregúntanos por teléfono.</p>';
   const usados=ALERG.filter(([k])=>C.platos.some(p=>p.on&&p.alg.includes(k)));
   return `<div class="cnav" role="navigation" aria-label="Categorías de la carta">${cats.map(x=>`<button type="button" class="chip" data-go="cat-${x.c.id}">${esc(x.c.n)}</button>`).join('')}</div>
    ${usados.length&&feat('w_alergenos')?`<details class="algf"${F.length?' open':''}><summary>⚠️ Filtrar por alérgenos${F.length?' · '+F.length+' marcado'+(F.length>1?'s':''):''}</summary><p class="note" style="margin:4px 0 8px">Marca lo que no puedes tomar y ocultamos los platos que lo llevan.</p><div class="chips">${usados.map(([k,n])=>`<button type="button" class="chip" data-alg="${k}" aria-pressed="${F.includes(k)}">${n}</button>`).join('')}</div></details>`:''}
+   ${menuDiaHTML(db)}${FC.length?`<div class="fcarta"><h3>Fuera de carta</h3><p class="note">Sugerencias de hoy</p><ul class="${cls}">${FC.map(li).join('')}</ul></div>`:''}
    ${cats.map(x=>{const vis=x.pl.filter(p=>!p.alg.some(a=>F.includes(a))),oc=x.pl.length-vis.length;
-     return`<div class="ccat" id="cat-${x.c.id}"><h3>${esc(x.c.n)}</h3>${vis.length?`<ul class="${cls}">${vis.map(p=>`<li class="${agot(p)?'agot':''}"><strong>${esc(p.n)}${p.tags.map(t=>ETQ[t]?` <span class="ptag">${ETQ[t]}</span>`:'').join('')}</strong>${leader}<em>${agot(p)?'Agotado':euros(+p.p)}</em><span>${esc(p.t)}${!agot(p)&&p.stock!=null&&p.stock<=3?` <span class="tag warn">¡Quedan ${p.stock}!</span>`:''}${p.alg.length?`<span class="alg" aria-label="Alérgenos">${p.alg.map(a=>`<b>${ALG[a]||a}</b>`).join('')}</span>`:''}</span></li>`).join('')}</ul>`:''}${oc?`<p class="note">${oc} plato${oc>1?'s':''} oculto${oc>1?'s':''} por tu filtro de alérgenos.</p>`:''}</div>`}).join('')}
+     return`<div class="ccat" id="cat-${x.c.id}"><h3>${esc(x.c.n)}</h3>${vis.length?`<ul class="${cls}">${vis.map(li).join('')}</ul>`:''}${oc?`<p class="note">${oc} plato${oc>1?'s':''} oculto${oc>1?'s':''} por tu filtro de alérgenos.</p>`:''}</div>`}).join('')}
    <p class="note" style="margin-top:18px">Alérgenos según el Reglamento (UE) 1169/2011. Si tienes alguna alergia o intolerancia, indícalo al reservar o pregunta a nuestro equipo. Precios con IVA incluido.</p>`;
 }
 function enlazarCarta(db){const cb=$('#cartaBox');if(!cb)return;
@@ -1480,18 +1599,19 @@ function aCarta(db){const C=db.cfg.carta;
   const costeTxt=(pv,rec)=>{const c=costeRacion(db,{receta:rec||[]});if(!(rec||[]).length)return'Sin receta: no descuenta nada del inventario.';const neto=(+pv||0)/1.1;return`Coste por ración: <strong>${euros(Math.round(c*100)/100)}</strong>${neto>0?` · margen <strong>${Math.round((1-c/neto)*100)} %</strong> (precio sin IVA)`:''}`};
   const leerRec=el=>[...el.querySelectorAll('.rrow')].map(r=>({s:r.querySelector('[data-rs]').value,q:Math.round(+String(r.querySelector('[data-rq]').value).replace(',','.')*1000)/1000})).filter(x=>x.s&&x.q>0);
   const catOpt=v=>C.cats.map(c=>`<option value="${c.id}"${c.id===v?' selected':''}>${esc(c.n)}</option>`).join('');
-  const kpis=()=>{const on=C.platos.filter(p=>p.on);$('#cK').innerHTML=`<div class="kpi"><span class="note">Platos en la carta</span><b>${on.length}</b></div><div class="kpi"><span class="note">Agotados ahora</span><b style="color:${on.some(agot)?'var(--warn)':'inherit'}">${on.filter(agot).length}</b></div><div class="kpi"><span class="note">Ocultos</span><b>${C.platos.length-on.length}</b></div>`};
+  const kpis=()=>{const on=C.platos.filter(p=>p.on&&!p.menu);$('#cK').innerHTML=`<div class="kpi"><span class="note">Platos en la carta</span><b>${on.length}</b></div><div class="kpi"><span class="note">Agotados ahora</span><b style="color:${on.some(agot)?'var(--warn)':'inherit'}">${on.filter(agot).length}</b></div><div class="kpi"><span class="note">Ocultos</span><b>${C.platos.filter(p=>!p.menu).length-on.length}</b></div>`};
   const editor=p=>`<div class="pe"><div class="row e"><div style="flex:2 1 200px"><label for="peN">Nombre del plato <i class="req">*</i></label><input id="peN" maxlength="60" value="${esc(p.n)}"></div><div style="flex:1 1 90px"><label for="peP">Precio (€) <i class="req">*</i></label><input id="peP" type="number" min="0" max="9999" step="0.1" inputmode="decimal" value="${p.p}"></div><div style="flex:1 1 150px"><label for="peC">Categoría</label><select id="peC">${catOpt(p.cat)}</select></div></div>
     <label for="peT">Descripción</label><textarea id="peT" rows="2" maxlength="160" placeholder="Ingredientes, cantidad, para cuántas personas…">${esc(p.t)}</textarea>
     <p class="step">Alérgenos que contiene</p><div class="agrid">${ALERG.map(([k,n])=>`<label class="ck"><input type="checkbox" data-a="${k}" ${p.alg.includes(k)?'checked':''}> ${n}</label>`).join('')}</div>
     <p class="step">Etiquetas</p><div class="agrid">${ETIQ.map(([k,n])=>`<label class="ck"><input type="checkbox" data-g="${k}" ${p.tags.includes(k)?'checked':''}> ${n}</label>`).join('')}</div>
     ${feat('stock')?`<p class="step">Receta: lo que gasta una ración</p><p class="note" style="margin:0 0 6px">Al enviar este plato a cocina se descuenta solo del Inventario. Si falta algo, el plato sale agotado.</p><div id="peR">${(p.receta||[]).map(recFila).join('')}</div><button class="btn g s" type="button" data-radd ${db.stock.length?'':'disabled'}>＋ Ingrediente</button><p class="note" id="peCo" style="margin:8px 0 0">${costeTxt(p.p,p.receta)}</p>`:''}
+    ${trPlatoHTML(db,p)}
     <div class="row" style="margin-top:12px"><button class="btn" type="button" data-sv>Guardar plato</button><button class="btn g" type="button" data-dup>Duplicar</button><button class="btn r" type="button" data-del>Quitar plato</button></div><p class="ferr" id="peE" role="alert"></p></div>`;
-  const fila=p=>`<div class="plato${p.on?'':' off'}" data-id="${p.id}"><div class="top"><div><strong>${esc(p.n)}</strong> <span class="pr">${euros(+p.p)}</span> ${!p.on?'<span class="tag">Oculto</span>':''} ${agot(p)?'<span class="tag bad">Agotado</span>':''} ${p.stock!=null&&!agot(p)?`<span class="tag ${p.stock<=3?'warn':'ok'}">${p.stock} raciones</span>`:''} ${(()=>{const n=puedeHacer(db,p);return n<Infinity&&n>0?`<span class="tag ${n<=5?'warn':''}" title="Según el inventario">Da para ${n}</span>`:''})()}<br><span class="note">${p.alg.length?'Alérgenos: '+p.alg.map(a=>ALG[a]).join(', '):'Sin alérgenos marcados'}</span></div><button class="btn g s" type="button" data-ed>${S.edP===p.id?'Cerrar':'Editar'}</button></div>
+  const fila=p=>`<div class="plato${p.on?'':' off'}" data-id="${p.id}"><div class="top"><div><strong>${esc(p.n)}</strong> <span class="pr">${euros(+p.p)}</span> ${!p.on?'<span class="tag">Oculto</span>':''} ${p.fc?'<span class="tag">Fuera de carta</span>':''} ${agot(p)?'<span class="tag bad">Agotado</span>':''} ${p.stock!=null&&!agot(p)?`<span class="tag ${p.stock<=3?'warn':'ok'}">${p.stock} raciones</span>`:''} ${(()=>{const n=puedeHacer(db,p);return n<Infinity&&n>0?`<span class="tag ${n<=5?'warn':''}" title="Según el inventario">Da para ${n}</span>`:''})()}<br><span class="note">${p.alg.length?'Alérgenos: '+p.alg.map(a=>ALG[a]).join(', '):'Sin alérgenos marcados'}</span></div><button class="btn g s" type="button" data-ed>${S.edP===p.id?'Cerrar':'Editar'}</button></div>
     <div class="row pq"><label class="ck"><input type="checkbox" data-on ${p.on?'checked':''}> Visible en la carta</label><label class="ck"><input type="checkbox" data-ag ${p.agotado?'checked':''}> Agotado hoy</label><span class="qty"><span class="note">Raciones</span><button class="btn g s" type="button" data-m="-1" aria-label="Una ración menos">−</button><input type="number" min="0" max="999" data-st value="${p.stock??''}" placeholder="∞" title="Vacío = sin límite" aria-label="Raciones disponibles de ${esc(p.n)}"><button class="btn g s" type="button" data-m="1" aria-label="Una ración más">+</button></span></div>
     ${S.edP===p.id?editor(p):''}</div>`;
   const lista=()=>{const q=(S.cq||'').toLowerCase().trim(),fc=S.cc||'';
-    const grupos=C.cats.filter(c=>!fc||c.id===fc).map(c=>({c,L:C.platos.filter(p=>p.cat===c.id&&(!q||(p.n+' '+p.t).toLowerCase().includes(q)))})).filter(g=>g.L.length||!q);
+    const grupos=C.cats.filter(c=>!fc||c.id===fc).map(c=>({c,L:C.platos.filter(p=>p.cat===c.id&&!p.menu&&(!q||(p.n+' '+p.t).toLowerCase().includes(q)))})).filter(g=>g.L.length||!q);
     const sin=C.platos.filter(p=>!C.cats.some(c=>c.id===p.cat));
     $('#pl').innerHTML=(grupos.length?grupos.map(g=>`<p class="step" style="margin-top:18px">${esc(g.c.n)}${g.c.on?'':' · <span style="color:var(--warn)">categoría oculta</span>'}</p>${g.L.length?g.L.map(fila).join(''):'<p class="note">Sin platos.</p>'}`).join(''):'<p class="note">No hay platos que coincidan.</p>')+(sin.length?'<p class="step">Sin categoría</p>'+sin.map(fila).join(''):'');
     kpis()};
@@ -1526,8 +1646,8 @@ function aCarta(db){const C=db.cfg.carta;
       if(!n){$('#peE').textContent='Escribe el nombre del plato.';$('#peN').setAttribute('aria-invalid','true');$('#peN').focus();return}
       if(!($('#peP').value!==''&&pr>=0&&pr<=9999)){$('#peE').textContent='Escribe el precio (0 si no tiene).';$('#peP').setAttribute('aria-invalid','true');$('#peP').focus();return}
       if(C.platos.some(x=>x!==p&&x.n.toLowerCase()===n.toLowerCase()&&x.cat===$('#peC').value)){$('#peE').textContent='Ya hay un plato con ese nombre en esa categoría.';return}
-      Object.assign(p,{n,p:Math.round(pr*100)/100,cat:$('#peC').value,t:$('#peT').value.trim(),alg:[...el.querySelectorAll('[data-a]:checked')].map(x=>x.dataset.a),tags:[...el.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g)});
-      if(feat('stock')&&$('#peR'))p.receta=leerRec(el);
+      const n0=p.n,t0=p.t;Object.assign(p,{n,p:Math.round(pr*100)/100,cat:$('#peC').value,t:$('#peT').value.trim(),alg:[...el.querySelectorAll('[data-a]:checked')].map(x=>x.dataset.a),tags:[...el.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g)});
+      if(feat('stock')&&$('#peR'))p.receta=leerRec(el);guardarTrPlato(db,el,n0,t0,n,p.t);
       if(p.nuevo){delete p.nuevo;p.on=true}S.edP=null;toast('«'+n+'» guardado: ya sale así en la web');cats();return lista()}
     if(b.dataset.dup!=null){if(p.nuevo){toast('Guarda primero el plato');return}const c={...p,id:nid(),n:p.n+' (copia)',alg:p.alg.slice(),tags:p.tags.slice(),receta:(p.receta||[]).map(r=>({...r})),on:false,nuevo:true};C.platos.splice(C.platos.indexOf(p)+1,0,c);S.edP=c.id;toast('Copia creada: cambia lo que quieras y guarda');return lista()}
     if(b.dataset.del!=null){if(b.dataset.conf!=='1'){b.dataset.conf='1';b.textContent='Pulsa otra vez para quitarlo';return}C.platos=C.platos.filter(x=>x!==p);S.edP=null;toast('Plato quitado');cats();return lista()}};
@@ -1868,11 +1988,11 @@ function editarCita(db,c){const RT=REC_TXT[S.neg],serv=db.cfg.servicios.filter(s
 /* El dueño crea usuarios para su equipo. Un empleado entra con su usuario y PIN y solo ve su trabajo:
    nunca ve facturación, estadísticas, precios, ajustes, clientes completos ni la web. */
 const PERM={
-  restaurante:[['sala','Sala: estado de las mesas y próximas reservas',1],['comandas','Tomar comandas y mandarlas a cocina',1],['cobrar','Cobrar mesas',1],['cocina','Pantalla de cocina',0],['agenda','Apuntar reservas por teléfono',1],['fichar','Fichar entrada y salida',1]],
+  restaurante:[['sala','Sala: estado de las mesas y próximas reservas',1],['comandas','Tomar comandas y mandarlas a cocina',1],['cobrar','Cobrar mesas',1],['cocina','Pantalla de cocina',0],['agenda','Apuntar reservas por teléfono',1],['agotados','Marcar platos agotados (pantalla «Hoy»)',0],['fichar','Fichar entrada y salida',1]],
   peluqueria:[['midia','Mi día: mis citas de hoy y mañana',1],['todas','Ver también las citas de los compañeros',0],['agenda','Apuntar citas por teléfono',1],['fichar','Fichar entrada y salida',1]],
   taller:[['midia','Mi día: coches de hoy y mañana',1],['estado','Cambiar el estado de cada coche',1],['agenda','Apuntar citas por teléfono',1],['fichar','Fichar entrada y salida',1]]};
 /* Perfiles: el dueño elige uno y se ponen solos los permisos (luego se pueden ajustar a mano) */
-const PERFILES={restaurante:[['camarero','Camarero/a',{sala:1,comandas:1,cobrar:1,cocina:0,agenda:1,fichar:1}],['cocina','Cocina',{sala:0,comandas:0,cobrar:0,cocina:1,agenda:0,fichar:1}],['encargado','Encargado/a de sala',{sala:1,comandas:1,cobrar:1,cocina:1,agenda:1,fichar:1}]],
+const PERFILES={restaurante:[['camarero','Camarero/a',{sala:1,comandas:1,cobrar:1,cocina:0,agenda:1,fichar:1}],['cocina','Cocina',{sala:0,comandas:0,cobrar:0,cocina:1,agenda:0,agotados:1,fichar:1}],['encargado','Encargado/a de sala',{sala:1,comandas:1,cobrar:1,cocina:1,agenda:1,agotados:1,fichar:1}]],
   peluqueria:[['peluquero','Peluquero/a',{midia:1,todas:0,agenda:1,fichar:1}],['recepcion','Recepción',{midia:1,todas:1,agenda:1,fichar:1}]],
   taller:[['mecanico','Mecánico/a',{midia:1,estado:1,agenda:0,fichar:1}],['recepcion','Recepción',{midia:1,estado:1,agenda:1,fichar:1}]]};
 const perfilDe=(neg,k)=>(PERFILES[neg].find(p=>p[0]===k)||PERFILES[neg][0]);
@@ -1886,7 +2006,7 @@ function usuariosDe(db){if(db.usuarios)return db.usuarios;const n=S.neg,R=db.cfg
 const empDe=db=>S.emp&&usuariosDe(db).find(u=>u.id===S.emp&&u.on);
 const puede=k=>{const db=getDB(),u=empDe(db);return!u||!!u.perm[k]};
 function empTabs(db,u){const r=esRest(),T=[],P=k=>u.perm[k],pro=tiene(S.plan,'pro');
-  if(r){const nl=db.tickets.filter(t=>t.estado==='listo').length;if(P('sala'))T.push(['sala','🪑 Sala'+(nl?' · 🔔 '+nl:'')]);if(P('comandas')&&feat('comandas'))T.push(['comandas','📝 Comandas']);if(P('cocina')&&feat('cocina'))T.push(['cocina','👨‍🍳 Cocina']);if(P('agenda')&&pro)T.push(['agenda','📅 Reservas'])}
+  if(r){const nl=db.tickets.filter(t=>t.estado==='listo').length;if(P('sala'))T.push(['sala','🪑 Sala'+(nl?' · 🔔 '+nl:'')]);if(P('comandas')&&feat('comandas'))T.push(['comandas','📝 Comandas']);if(P('cocina')&&feat('cocina'))T.push(['cocina','👨‍🍳 Cocina']);if(P('agotados')&&feat('hoy'))T.push(['hoy','🍽️ Agotados']);if(P('agenda')&&pro)T.push(['agenda','📅 Reservas'])}
   else{if(P('midia'))T.push(['midia','☀️ Mi día']);if(P('agenda')&&pro)T.push(['agenda','📅 Agenda'])}
   return T}
 function fichaDe(db,u){let e=db.equipo.find(x=>x.n===u.n);if(!e){e={id:nid(),n:u.n,dentro:false};db.equipo.push(e)}return e}
@@ -1908,7 +2028,7 @@ function pintarEmp(){const db=getDB(),u=empDe(db);if(!u){S.emp=null;S.adm=false;
   if($('#aLang'))$('#aLang').onclick=()=>{PANEL.lang=PANEL.lang==='en'?'es':'en';guardarPanel();pintarEmp()};
   const tb=$('#admin .tabs');if(tb)tb.onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;pintarEmp()}};
   if(!S.tab){$('#aBody').innerHTML='<div class="card"><p>Tu encargado todavía no te ha dado acceso a ninguna parte. Pídeselo.</p></div>';return trLuego()}
-  ({sala:aSala,midia:aMiDia,comandas:aComandas,cocina:aCocina,agenda:esRest()?aAgendaRest:aAgenda})[S.tab](db);trLuego()}
+  ({hoy:aHoy,sala:aSala,midia:aMiDia,comandas:aComandas,cocina:aCocina,agenda:esRest()?aAgendaRest:aAgenda})[S.tab](db);trLuego()}
 
 /* ---------- Camarero: la sala de un vistazo ---------- */
 function aSala(db){const now=ahoraMin(),h=hoy(),M=db.cfg.mesas.filter(m=>m.on),cm=db.comandas.filter(c=>c.abierta);
@@ -2036,17 +2156,17 @@ const TXT_SEC={inicio:'Portada',servicios:'Servicios y carta',reservar:'Reservar
 const txtDe=db=>db.cfg.txt=db.cfg.txt||{};
 S.txtVisto=S.txtVisto||{};
 function txtCandidato(db,t){if(!t||t.length<2||t.length>240||/\d/.test(t)||/^[·•|—–\-\s←→›‹✕×+＋]+$/.test(t))return false;const C=db.cfg;
-  for(const v of[C.nombre,C.lema,C.telefono,C.direccion,C.tituloServ])if(v&&t.includes(v))return false;return!JSON.stringify(C.servicios||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.carta||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.opiniones||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.porque||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.avisosR||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.llegar||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.fotos||'').includes(JSON.stringify(t).slice(1,-1))}
+  for(const v of[C.nombre,C.lema,C.telefono,C.direccion,C.tituloServ])if(v&&t.includes(v))return false;return!JSON.stringify(C.servicios||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.carta||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.opiniones||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.porque||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.avisosR||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.llegar||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.fotos||'').includes(JSON.stringify(t).slice(1,-1))&&!JSON.stringify(C.menu||'').includes(JSON.stringify(t).slice(1,-1))}
 function txtNodos(root,cb){root.querySelectorAll(TXT_SEL).forEach(el=>{if(el.closest('.pill,.demo-only,[data-notxt]'))return;el.childNodes.forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())cb(n,el)})})}
 function txtSeccion(el){const s=el.closest('section[id],footer,nav,header');const id=s?(s.id||(s.tagName==='FOOTER'?'contacto':s.tagName==='NAV'||s.tagName==='HEADER'?'inicio':'')):'';return TXT_SEC[id]?id:(el.closest('#modalRoot')?'reservar':'otros')}
 function txtVer(){if(S.adm||!S.neg)return;const db=getDB(),T=txtDe(db),V=S.txtVisto[S.neg]=S.txtVisto[S.neg]||{};
   const ocultar=(u,off)=>{if(off){if(!u.hidden){u.hidden=true;u._txh=1}}else if(u._txh){u.hidden=false;u._txh=0}
     if(u.tagName==='LABEL'&&u.htmlFor){const c=document.getElementById(u.htmlFor);if(c){const w=c.closest('.row:not(.e)')||c;if(off){if(!w.hidden){w.hidden=true;w._txh=1}}else if(w._txh){w.hidden=false;w._txh=0}}}};
   for(const root of[$('#site'),$('#modalRoot')]){if(!root||root.querySelector('#lf'))continue;
-    txtNodos(root,(n,el)=>{if(!n._o){const t=n.nodeValue.trim();if(!txtCandidato(db,t))return;n._o=t;if(!V[t])V[t]=txtSeccion(el)}
-      const o=T[n._o],want=o&&o.v?o.v:n._o,raw=n.nodeValue;if(raw.trim()!==want)n.nodeValue=raw.replace(raw.trim(),want);
+    txtNodos(root,(n,el)=>{if(!n._o){const t=(n._es||n.nodeValue).trim();if(!txtCandidato(db,t))return;n._o=t;if(!V[t])V[t]=txtSeccion(el)}
+      const o=T[n._o],raw=n.nodeValue;let want=o&&o.v?o.v:n._o;if(WLANG()!=='es'){const w2=trW1(WLANG(),want);if(w2!=null)want=w2}if(raw.trim()!==want)n.nodeValue=raw.replace(raw.trim(),want);
       const u=txtUnidad(el);if(u&&!txtObligatorio(u))ocultar(u,!!(o&&o.off))});
-    root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(i=>{if(!i.dataset.ph){const t=i.getAttribute('placeholder');if(!txtCandidato(db,t))return;i.dataset.ph=t;if(!V['ph:'+t])V['ph:'+t]=txtSeccion(i)}const o=T['ph:'+i.dataset.ph],w=o&&o.v?o.v:i.dataset.ph;if(i.getAttribute('placeholder')!==w)i.setAttribute('placeholder',w)})}}
+    root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(i=>{if(!i.dataset.ph){const t=(i._esA&&i._esA.placeholder)||i.getAttribute('placeholder');if(!txtCandidato(db,t))return;i.dataset.ph=t;if(!V['ph:'+t])V['ph:'+t]=txtSeccion(i)}const o=T['ph:'+i.dataset.ph],w=o&&o.v?o.v:i.dataset.ph;if(i.getAttribute('placeholder')!==w)i.setAttribute('placeholder',w)})}}
 /* Qué se esconde al ocultar un texto: el aviso entero, la pregunta con su casilla, la etiqueta con su campo… */
 function txtUnidad(el){const m=el.closest('.msg');if(m)return m;if(el.tagName==='LEGEND')return el.closest('fieldset');const ck=el.closest('label.ck');if(ck)return ck;
   if(el.tagName==='LABEL'&&el.htmlFor)return el;if(el.matches('.dinfo small'))return el.closest('li');if(el.matches('p.note,.kicker,figcaption,.gmasT'))return el;return null}
@@ -2105,10 +2225,11 @@ function login(){const db=S.neg?getDB():null,EM=db&&feat('empleados')?usuariosDe
 
 /* ===================== PANEL DE ADMINISTRACIÓN ===================== */
 function TABSF(){const r=esRest(),ap=getDB().cfg.apag||{},F=(k,n)=>[k,n,ap[k]?'off':planDe(k)];return[
-  ['resumen','Resumen','basico'],['agenda',r?'Reservas':'Agenda','pro'],...(r?[F('mesas','Mesas'),F('comandas','Comandas'),F('cocina','Cocina')]:[F('rec',REC_TXT[S.neg].tab)]),['web','Mi web','basico'],['servicios',r?'Carta':'Servicios y precios','basico'],['horario','Horario','basico'],F('cerrados','Días cerrados'),...(r?[]:[F('descuentos','Códigos de descuento')]),
+  ['resumen','Resumen','basico'],['agenda',r?'Reservas':'Agenda','pro'],...(r?[F('hoy','Hoy'),F('mesas','Mesas'),F('comandas','Comandas'),F('cocina','Cocina')]:[F('rec',REC_TXT[S.neg].tab)]),['web','Mi web','basico'],['servicios',r?'Carta':'Servicios y precios','basico'],['horario','Horario','basico'],F('cerrados','Días cerrados'),...(r?[]:[F('descuentos','Códigos de descuento')]),
   F('clientes','Clientes'),F('cancel','Cancelaciones'),F('stock',r?'Inventario':'Stock'),F('avisos','Emails automáticos'),F('fid','Puntos, bonos y vales'),F('espera','Lista de espera'),F('equipo','Equipo y fichaje'),F('empleados','Accesos de empleados'),F('stats','Estadísticas'),F('facturas','Facturas'),F('empresa','Datos de empresa'),F('excel','Exportar a Excel')
-].filter(t=>t[2]!=='off')}
+].filter(t=>t[2]!=='off'&&(!SENC()||SENC_TABS.includes(t[0])))}
 const LOCK={
+  hoy:['🍽️','Pantalla «Hoy»','Menú del día, platos fuera de carta y agotados en dos toques. Lo que cambies sale al momento en la web, en la carta del QR y en las comandas.'],
   comandas:['📝','Comandas del camarero','El camarero toma nota en el móvil o la tablet, mesa por mesa. Pulsa «Enviar a cocina» y llega al momento a la pantalla de cocina. Sin papel y sin errores.'],
   cocina:['👨‍🍳','Pantalla de cocina','Todas las comandas llegan aquí ordenadas por hora: nuevas, preparando y listas para servir. Avisa si un plato lleva más de 20 minutos.'],
   rec:['👥','Profesionales, elevadores y puestos','Cada profesional (o elevador del taller) con sus servicios y sus días. El cliente elige con quién y nunca se dan dos citas a la vez al mismo.'],
@@ -2133,7 +2254,7 @@ function etiquetarTablas(r){r.querySelectorAll('table').forEach(t=>{const h=[...
 new MutationObserver(()=>{etiquetarTablas($('#admin'));trLuego()}).observe($('#admin'),{childList:true,subtree:true});new MutationObserver(()=>trLuego()).observe($('#modalRoot'),{childList:true,subtree:true});
 function pintarAdmin(){if(S.emp)return pintarEmp();
   const db=getDB();if(!S.tab)S.tab=tiene(S.plan,'pro')?'agenda':'resumen';
-  $('#admin').innerHTML=`<div class="abar"><div class="in"><div class="row ahead"><h2 style="font-size:24px;margin-right:auto">Panel · ${esc(db.cfg.nombre)}</h2><span class="tag">Plan ${PLANES[S.plan].n}</span>${feat('tema')?`<button class="btn g s" id="aTema" type="button">${PANEL.tema==='claro'?'🌙<span class="lg"> Oscuro</span>':'☀️<span class="lg"> Claro</span>'}</button>`:''}${feat('idioma')?`<button class="btn g s" id="aLang" type="button" lang="${PANEL.lang==='en'?'es':'en'}">${PANEL.lang==='en'?'ES<span class="lg"> · Español</span>':'EN<span class="lg"> · English</span>'}</button>`:''}<button class="btn g s" id="aOut" type="button">Salir</button></div>
+  $('#admin').innerHTML=`<div class="abar"><div class="in"><div class="row ahead"><h2 style="font-size:24px;margin-right:auto">Panel · ${esc(db.cfg.nombre)}</h2><span class="tag">Plan ${PLANES[S.plan].n}</span>${feat('tema')?`<button class="btn g s" id="aTema" type="button">${PANEL.tema==='claro'?'🌙<span class="lg"> Oscuro</span>':'☀️<span class="lg"> Claro</span>'}</button>`:''}${feat('idioma')?`<button class="btn g s" id="aLang" type="button" lang="${PANEL.lang==='en'?'es':'en'}">${PANEL.lang==='en'?'ES<span class="lg"> · Español</span>':'EN<span class="lg"> · English</span>'}</button>`:''}${feat('sencillo')?`<button class="btn g s" id="aSen" type="button" aria-pressed="${!!PANEL.sencillo}" title="Modo sencillo: solo lo del día a día">✨<span class="lg"> ${PANEL.sencillo?'Ver todo':'Sencillo'}</span></button>`:''}<button class="btn g s" id="aOut" type="button">Salir</button></div>
    <div class="demo-warn"><strong>Modo demostración.</strong> Cambia lo que quieras<span class="lg"> y mira el resultado en la web. Al recargar la página o abrir el enlace, todo vuelve a estar como al principio</span>: no se guarda nada.</div>
    <div class="tabsw"><div class="tabs" role="tablist">${TABSF().map(([k,n,min])=>`<button type="button" role="tab" data-tab="${k}" class="${S.tab===k?'on':''} ${tiene(S.plan,min)?'':'lock'}" aria-selected="${S.tab===k}">${tiene(S.plan,min)?'':'🔒 '}${n}</button>`).join('')}</div></div></div></div>
    <section class="band" style="padding-top:24px"><div class="in" id="aBody"></div></section>`;
@@ -2141,6 +2262,7 @@ function pintarAdmin(){if(S.emp)return pintarEmp();
   $('#aOut').onclick=()=>{S.adm=false;S.emp=null;aplicarTema();document.documentElement.lang='es';pintar();scrollTo(0,0)};
   if($('#aTema'))$('#aTema').onclick=()=>{PANEL.tema=PANEL.tema==='claro'?'oscuro':'claro';guardarPanel();pintarAdmin()};
   if($('#aLang'))$('#aLang').onclick=()=>{PANEL.lang=PANEL.lang==='en'?'es':'en';guardarPanel();pintarAdmin()};
+  if($('#aSen'))$('#aSen').onclick=()=>{PANEL.sencillo=!PANEL.sencillo;guardarPanel();toast(PANEL.sencillo?'Modo sencillo: solo lo del día a día':'Ves todas las opciones');pintarAdmin()};
   {const tb=$('#admin .tabs'),on=tb.querySelector('.on');if(on)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2;
    const fade=()=>{tb.parentNode.classList.toggle('fin',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.parentNode.classList.toggle('ini',tb.scrollLeft<=4)};tb.onscroll=fade;fade()}
   $('#admin .tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;pintarAdmin()}};
@@ -2148,7 +2270,7 @@ function pintarAdmin(){if(S.emp)return pintarEmp();
   if(!tiene(S.plan,min)){const L=LOCK[S.tab],sig=min;
     $('#aBody').innerHTML=`<div class="card lockcard"><div class="ic">${L[0]}</div><h3 style="font-size:24px">${L[1]}</h3><p style="max-width:32em;margin:8px auto 18px;color:var(--mute)">${L[2]}</p><p>Incluido en el plan <strong>${PLANES[sig].n}</strong> (${PLANES[sig].precio}).</p><button class="btn" type="button" id="up">Ver la demo del plan ${PLANES[sig].n}</button></div>`;
     $('#up').onclick=()=>{const t=S.tab;irA(S.neg,sig);S.adm=true;S.tab=t;pintar()};return}
-  ({resumen:aResumen,agenda:esRest()?aAgendaRest:aAgenda,mesas:aMesas,comandas:aComandas,cocina:aCocina,rec:aRec,cancel:aCancel,stock:aStock,web:aWeb,servicios:esRest()?aCarta:aServicios,horario:aHorario,cerrados:aCerrados,descuentos:aDescuentos,clientes:aClientes,fid:aFid,avisos:aAvisos,espera:aEspera,equipo:aEquipo,empleados:aUsuarios,stats:aStats,facturas:aFacturas,empresa:aEmpresa,excel:aExcel})[S.tab](db);if(S.tab==='resumen')funcionesCard(db);if(S.tab==='web'){avisosCard(db);llegarCard(db);textosCard(db)}trLuego();
+  ({hoy:aHoy,resumen:aResumen,agenda:esRest()?aAgendaRest:aAgenda,mesas:aMesas,comandas:aComandas,cocina:aCocina,rec:aRec,cancel:aCancel,stock:aStock,web:aWeb,servicios:esRest()?aCarta:aServicios,horario:aHorario,cerrados:aCerrados,descuentos:aDescuentos,clientes:aClientes,fid:aFid,avisos:aAvisos,espera:aEspera,equipo:aEquipo,empleados:aUsuarios,stats:aStats,facturas:aFacturas,empresa:aEmpresa,excel:aExcel})[S.tab](db);if(S.tab==='resumen'){sencilloCard(db);if(!SENC())funcionesCard(db)}if(S.tab==='mesas')qrMesasCard(db);if(S.tab==='web'){avisosCard(db);llegarCard(db);textosCard(db);idiomasCard(db)}trLuego();
 }
 const citasDe=(db,f)=>db.citas.filter(c=>c.f===f&&c.estado!=='cancelada').sort((a,b)=>a.t-b.t);
 const nPend=db=>db.citas.filter(c=>c.estado==='pendiente'&&c.f>=hoy()).length;
@@ -2380,6 +2502,427 @@ function aExcel(db){
   $('#eF').onclick=()=>bajar('facturas.csv',[['Número','Fecha','Cliente','Concepto','Base (€)','IVA (€)','Total (€)']].concat(db.facturas.map(f=>[f.num,f.fecha,f.cli,f.con,f.base,f.iva,f.total].map(v=>typeof v==='number'?String(v).replace('.',','):v))));
 }
 
+/* ===================== RESTAURANTE: EXTRAS (1-dic) ===================== */
+/* ---------- Código QR de verdad (se escanea con cualquier móvil), sin librerías ---------- */
+/* Modo byte, corrección de errores M, versiones 1 a 10 (hasta ~210 letras). Devuelve la matriz de módulos. */
+function qrMatriz(txt){const D=[...new TextEncoder().encode(txt)],EC=[0,10,16,26,18,24,16,18,22,22,26],NB=[0,1,1,1,2,2,4,4,4,5,5];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+  let v=1;for(;v<=10;v++){if((raw(v)>>3)-EC[v]*NB[v]>=Math.ceil((4+(v<10?8:16)+D.length*8)/8))break}if(v>10)return null;
+  const cap=(raw(v)>>3)-EC[v]*NB[v],bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>>i&1)};
+  put(4,4);put(D.length,v<10?8:16);D.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+  const dat=[];for(let i=0;i<bits.length;i+=8)dat.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;dat.length<cap;p^=0xEC^0x11)dat.push(p);
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255};
+  const deg=EC[v],dv=new Array(deg).fill(0);dv[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){dv[j]=mul(dv[j],root);if(j+1<deg)dv[j]^=dv[j+1]}root=mul(root,2)}
+  const rem=d=>{const r=new Array(deg).fill(0);d.forEach(b=>{const f=b^r.shift();r.push(0);dv.forEach((c,i)=>r[i]^=mul(c,f))});return r};
+  const nb=NB[v],tot=raw(v)>>3,nShort=nb-tot%nb,sLen=Math.floor(tot/nb),blq=[];
+  for(let i=0,k=0;i<nb;i++){const d=dat.slice(k,k+=sLen-deg+(i<nShort?0:1)),e=rem(d);if(i<nShort)d.push(0);blq.push(d.concat(e))}
+  const cw=[];for(let i=0;i<blq[0].length;i++)blq.forEach((b,j)=>{if(i!==sLen-deg||j>=nShort)cw.push(b[i])});
+  const n=v*4+17,M=[...Array(n)].map(()=>new Array(n).fill(0)),F=[...Array(n)].map(()=>new Array(n).fill(false));
+  const set=(x,y,d)=>{M[y][x]=d?1:0;F[y][x]=true};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!==2&&d!==4)}};
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  if(v>1){const na=Math.floor(v/7)+2,st=Math.ceil((v*4+4)/(na*2-2))*2,P=[6];for(let p=n-7;P.length<na;p-=st)P.splice(1,0,p);
+    P.forEach((a,i)=>P.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+  const formato=mk=>{const d=mk;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>(b>>>i)&1;
+    for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+    for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,1)};
+  formato(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const bit=(b>>>i)&1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+  let k=0;for(let r=n-1;r>=1;r-=2){if(r===6)r=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=r-j,up=((r+1)&2)===0,y=up?n-1-vt:vt;if(!F[y][x]&&k<cw.length*8){M[y][x]=(cw[k>>>3]>>>(7-(k&7)))&1;k++}}}
+  const MK=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+  const flip=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MK[m](x,y))M[y][x]^=1};
+  const pen=()=>{let p=0,dk=0;for(let a=0;a<2;a++)for(let i=0;i<n;i++){let run=1;for(let j=1;j<=n;j++){const c=j<n&&(a?M[j][i]:M[i][j])===(a?M[j-1][i]:M[i][j-1]);if(c)run++;else{if(run>=5)p+=run-2;run=1}}}
+    for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+    M.forEach(f=>f.forEach(c=>dk+=c));return p+Math.floor(Math.abs(dk*20-n*n*10)/(n*n))*10};
+  let mej=0,min=Infinity;for(let m=0;m<8;m++){flip(m);formato(m);const p=pen();if(p<min){min=p;mej=m}flip(m)}
+  flip(mej);formato(mej);return M}
+function qrSVG(txt,px=180,etq='Código QR'){const M=qrMatriz(txt);if(!M)return'';const n=M.length;let d='';
+  M.forEach((f,y)=>f.forEach((c,x)=>{if(c)d+=`M${x} ${y}h1v1h-1z`}));
+  return`<svg viewBox="-4 -4 ${n+8} ${n+8}" width="${px}" height="${px}" style="background:#fff;border-radius:8px;display:block" role="img" aria-label="${esc(etq)}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`}
+
+/* ---------- Datos iniciales: menú del día, fuera de carta, pedidos para recoger ---------- */
+const MENU0=()=>({on:true,precio:14.5,titulo:'Menú del día',incluye:'Pan, bebida y postre o café',dias:[2,3,4,5],
+  primeros:['Ensalada de la casa','Crema de calabaza','Lentejas estofadas'],segundos:['Merluza a la plancha','Pollo al horno con patatas','Arroz del día'],postres:['Flan casero','Fruta de temporada','Café']});
+const REC0={on:true,prep:20};
+const r2c=n=>Math.round(n*100)/100;
+/* Categoría donde van los platos fuera de carta (la última de principales) */
+const catFuera=K=>K.cats.filter(c=>+c.curso===2).pop()||K.cats[0];
+/* El menú del día va a las comandas como un plato oculto (no sale en la carta, sale en su recuadro) */
+function menuPlato(db){const C=db.cfg.carta,M=db.cfg.menu;let p=C.platos.find(x=>x.menu);
+  if(!p){p={id:'menu',cat:'',n:'',t:'',p:0,alg:[],tags:[],on:false,agotado:false,stock:null,menu:true};C.platos.push(p)}
+  const k=C.cats.find(c=>+c.curso===1)||C.cats[0];Object.assign(p,{n:M.titulo||'Menú del día',p:+M.precio||0,cat:k?k.id:'',on:false});return p}
+const menuHoy=db=>{const M=db.cfg.menu;return!!(M&&M.on&&feat('hoy')&&M.dias.includes(parse(hoy()).getDay()))};
+function extrasRest(db,plan){const C=db.cfg;C.menu=MENU0();C.recoger={...REC0};db.pedidos=[];C.trx=JSON.parse(JSON.stringify(TRX0));
+  const k=catFuera(C.carta);
+  C.carta.platos.splice(7,0,{id:nid(),cat:k.id,n:'Lubina salvaje al horno',t:'Con patata panadera. Para 2 personas',p:42,alg:['pescado'],tags:[],on:true,agotado:false,stock:3,fc:true},
+    {id:nid(),cat:k.id,n:'Alcachofas confitadas',t:'Con jamón ibérico',p:12,alg:[],tags:[],on:false,agotado:false,stock:null,fc:true});
+  menuPlato(db);
+  if(tiene(plan,'completo')){const P=n=>C.carta.platos.find(p=>p.n===n),sl=rkSlots(db);
+    if(sl.length)crearPedido(db,{nombre:'Elena Torres',tel:'+34 612 345 678',t:sl[Math.min(1,sl.length-1)],nota:'',lineas:[['Croquetas caseras',1],['Secreto ibérico',2],['Tarta de queso',1]].map(([n,q])=>({plato:(P(n)||{}).id,n:q})).filter(l=>l.plato)})}}
+
+/* ---------- Pedidos para recoger (sin reparto) ---------- */
+function rkSlots(db){const R=db.cfg.recoger||REC0,now=ahoraMin(),ini=Math.ceil((now+(+R.prep||20))/15)*15,L=[];
+  for(const[a,b]of rangos(db,hoy()))for(let t=Math.max(a,ini);t<=b-15;t+=15)L.push(t);return L}
+function crearPedido(db,o){const C=db.cfg.carta,id=nid(),lugar='rec-'+id,et='Recoger '+hm(o.t)+' · '+o.nombre.split(' ')[0];
+  const lin=o.lineas.map(l=>({id:nid(),plato:l.plato,n:l.n,nota:'',env:null})),bar=x=>cursoDe(db,x.plato)===0;
+  const ped={id,nombre:o.nombre,tel:o.tel,t:o.t,f:hoy(),nota:o.nota||'',h:ahoraMin(),estado:'cocina',lugar,et};db.pedidos.push(ped);
+  const cm={id:nid(),mesa:lugar,abierta:true,lineas:lin,h0:hm(ahoraMin()),pers:null,salida:'junto',ped:id};
+  descontar(db,lin,1,et);const it=lin.filter(x=>!bar(x));
+  if(it.length){const t={id:nid(),cm:cm.id,mesa:et,llevar:true,pers:null,curso:0,urg:false,nota:ped.nota,items:it.map(x=>({plato:x.plato,n:x.n,nom:(C.platos.find(p=>p.id===x.plato)||{n:'?'}).n,nota:''})),h:ahoraMin(),estado:'nuevo'};db.tickets.push(t);it.forEach(x=>x.env=t.id)}
+  lin.filter(bar).forEach(x=>x.env='barra');db.comandas.push(cm);return ped}
+function estadoPedido(db,p){if(p.estado==='recogido')return['Recogido',''];const c=db.comandas.find(x=>x.ped===p.id&&x.abierta),T=c?db.tickets.filter(t=>t.cm===c.id):[];
+  return T.length&&T.every(t=>t.estado==='listo'||t.estado==='servido')?['Listo para recoger','ok']:['En cocina','warn']}
+function recogerHTML(db){if(!esRest()||!feat('recoger')||!db.cfg.recoger||!db.cfg.recoger.on)return'';
+  return`<section class="band" id="recoger"><div class="in"><h2>Pide para recoger</h2><p class="note" style="margin:6px 0 0">Elige tus platos y la hora, y pasa a recogerlos. Pagas al recoger.</p>
+   <div class="book"><div class="card" id="rkL"></div><div><form class="card" id="rkF" novalidate></form><div id="rkOk" aria-live="polite"></div></div></div></div></section>`}
+const CAMPOS_RK=['rkH','rkN','rkT','rkO','rkA'];
+function pintarRecoger(db){const L=$('#rkL');if(!L)return;const C=db.cfg.carta,CK=S.rk=S.rk||{},sl=rkSlots(db),tel=db.cfg.telefono;
+  Object.keys(CK).forEach(id=>{const p=C.platos.find(x=>x.id===id);if(!p||!p.on||agot(p))delete CK[id]});
+  const cats=C.cats.filter(c=>c.on).map(c=>({c,pl:C.platos.filter(p=>p.cat===c.id&&p.on&&p.n&&!p.menu)})).filter(x=>x.pl.length);
+  const items=Object.entries(CK).map(([id,n])=>[C.platos.find(p=>p.id===id),n]).filter(x=>x[0]&&x[1]>0),tot=r2c(items.reduce((s,[p,n])=>s+p.p*n,0));
+  const guard=$('#rkN')?leerForm(CAMPOS_RK):null;
+  L.innerHTML=sl.length?cats.map(x=>`<p class="step">${esc(x.c.n)}</p>${x.pl.map(p=>{const a=agot(p),n=CK[p.id]||0;
+    return`<div class="rkrow${a?' agot':''}" data-p="${p.id}"><span><strong>${esc(p.n)}</strong><small>${a?'Agotado':euros(+p.p)}</small></span>${a?'':`<span class="qty">${n?`<button type="button" class="btn g s" data-k="-1" aria-label="Uno menos de ${esc(p.n)}">−</button><b>${n}</b><button type="button" class="btn g s" data-k="1" aria-label="Uno más de ${esc(p.n)}">+</button>`:`<button type="button" class="btn g s" data-k="1">Añadir</button>`}</span>`}</div>`}).join('')}`).join('')
+    :`<p class="note" style="margin:0">Hoy ya no aceptamos pedidos para recoger. Llámanos al <a href="tel:${esc(tel.replace(/\s/g,''))}">${esc(tel)}</a>.</p>`;
+  $('#rkF').innerHTML=`<h3>Tu pedido</h3>${items.length?`<ul class="rkcart">${items.map(([p,n])=>`<li><span>${n}×</span><span>${esc(p.n)}</span><b>${euros(r2c(p.p*n))}</b></li>`).join('')}</ul><p class="rktot"><span>Total</span><b>${euros(tot)}</b></p>`:'<p class="note" style="margin:0">Añade platos de la lista.</p>'}
+   ${sl.length?`<label for="rkH">Hora de recogida <i class="req">*</i></label><select id="rkH">${sl.map(t=>`<option value="${t}">${hm(t)}</option>`).join('')}</select>
+   <label for="rkN">Nombre <i class="req">*</i></label><input id="rkN" maxlength="60" autocomplete="name" aria-describedby="rkEN"><p class="ferr" id="rkEN"></p>
+   <label for="rkT">Teléfono móvil <i class="req">*</i></label><input id="rkT" type="tel" inputmode="tel" maxlength="20" placeholder="600 000 000" autocomplete="tel" aria-describedby="rkET"><p class="ferr" id="rkET"></p>
+   <label for="rkO">Comentarios <span class="note">(opcional)</span></label><input id="rkO" maxlength="120" placeholder="Sin cebolla, alergias…">
+   <label class="ck" style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="rkA" aria-describedby="rkEA" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Acepto que ${esc(db.cfg.nombre)} guarde mis datos solo para gestionar este pedido. <i class="req">*</i></span></label><p class="ferr" id="rkEA"></p>
+   <button class="btn" type="submit" style="margin-top:10px;width:100%" ${items.length?'':'disabled'}><span>Hacer pedido</span>${items.length?' · '+euros(tot):''}</button><p class="ferr" id="rkErr" role="alert"></p>
+   <p class="note" style="margin:8px 0 0">Pagas al recoger: efectivo, tarjeta o Bizum.</p>`:''}`;
+  if(guard)ponerForm(guard);
+  L.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=b.closest('[data-p]').dataset.p;CK[id]=Math.max(0,Math.min(20,(CK[id]||0)+ +b.dataset.k));if(!CK[id])delete CK[id];pintarRecoger(db)};
+  $('#rkF').onsubmit=e=>{e.preventDefault();const v=leerForm(CAMPOS_RK),err=[];['rkEN','rkET','rkEA','rkErr'].forEach(i=>$('#'+i).textContent='');
+    const marca=(id,eid,m)=>{$('#'+id).setAttribute('aria-invalid','true');$('#'+eid).textContent=m;err.push(id)};
+    const nom=v.rkN.trim().replace(/\s+/g,' '),dig=v.rkT.replace(/\D/g,'');
+    if(nom.length<2)marca('rkN','rkEN','Escribe tu nombre.');if(dig.length<9||dig.length>14)marca('rkT','rkET','Revisa el teléfono: 9 cifras.');if(!v.rkA)marca('rkA','rkEA','Necesitamos tu permiso para guardar el pedido.');
+    if(err.length){$('#'+err[0]).focus();return}
+    const lineas=items.map(([p,n])=>({plato:p.id,n})),falta=faltaPara(db,lineas);if(falta){$('#rkErr').textContent='Lo sentimos, se acaba de agotar: '+falta+'.';return}
+    const t=+v.rkH;if(!rkSlots(db).includes(t)){$('#rkErr').textContent='Esa hora ya no está disponible. Elige otra.';pintarRecoger(db);return}
+    const p=crearPedido(db,{nombre:nom,tel:'+34 '+dig,t,nota:v.rkO.trim(),lineas});S.rk={};
+    $('#rkOk').innerHTML=`<div class="ticket"><strong>Pedido recibido</strong><div class="big">${hm(p.t)}</div><div>Recógelo a esa hora · <span>Total</span> ${euros(tot)}</div><div style="margin-top:6px;font-size:14px;opacity:.85">${esc(nom)} · ${esc(p.tel)}</div></div>
+     <p class="note">Ya está en la pantalla de cocina. Abre el <strong>panel de administración</strong> (usuario ${esc(U())}, contraseña ${esc(K())}) → <strong>Cocina</strong> o <strong>Comandas</strong> para verlo.</p>`;
+    ['rkN','rkT','rkO'].forEach(i=>$('#'+i).value='');$('#rkA').checked=false;pintarRecoger(db);$('#rkOk').scrollIntoView({block:'nearest'})};
+}
+
+/* ---------- Web: menú del día y QR de mesa ---------- */
+function menuDiaHTML(db){if(!feat('hoy'))return'';const M=db.cfg.menu;if(!M||!M.on)return'';const hs=M.dias.includes(parse(hoy()).getDay());
+  const col=(t,L)=>{L=(L||[]).filter(Boolean);return L.length?`<div><p class="step">${t}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''};
+  return`<div class="mdia"><div class="mdh"><h3>${esc(M.titulo)}</h3>${hs?'<span class="tag ok">Hoy</span>':''}<b>${euros(+M.precio)}</b></div>
+   <p class="note mdd">${[1,2,3,4,5,6,0].filter(d=>M.dias.includes(d)).map(d=>`<span>${DIAS[d]}</span>`).join('')}${M.incluye?`<span class="mdi">${esc(M.incluye)}</span>`:''}</p>
+   <div class="mdc">${col('Primeros',M.primeros)}${col('Segundos',M.segundos)}${col('Postres',M.postres)}</div></div>`}
+function qrUrl(q){return location.origin+location.pathname+'?negocio=restaurante&plan='+S.plan+'&qr='+encodeURIComponent(q)}
+function pintarMesaQR(db){const C=db.cfg,q=S.qr,e=estado(db),tel=C.telefono;
+  $('#site').className='site e-'+estiloOK();
+  $('#site').innerHTML=`<nav><b>${esc(C.nombre)}</b><span class="nl">${langSel()}</span></nav>
+   <section class="band qrp"><div class="in">${q&&q!=='carta'?`<p class="kicker qrmesa">${esc(q)}</p>`:''}<h2>Nuestra carta</h2>${feat('w_estado')?`<p style="margin:12px 0 0"><span class="pill ${e.on?'':'off'}"><i></i>${e.t}</span></p>`:''}
+    <div id="cartaBox" data-cls="menu">${cartaWeb(db,'menu')}</div>
+    <div class="row" style="margin-top:22px"><a class="btn g" href="?negocio=restaurante&plan=${S.plan}" id="qrFull">Ver nuestra web</a>${feat('w_llamar')?`<a class="btn g" href="tel:${esc(tel.replace(/\s/g,''))}">Llamar ${esc(tel)}</a>`:''}</div></div></section>`;
+  enlazarCarta(db);enlazarIdioma();
+  $('#qrFull').onclick=ev=>{ev.preventDefault();S.qr=null;try{history.replaceState(null,'',enlace(S.neg,S.plan))}catch(_){}pintarWeb();scrollTo(0,0)}}
+/* Se llama al final de pintarWeb (restaurante) */
+function extrasWeb(db){enlazarIdioma();pintarRecoger(db)}
+
+/* ---------- Panel → Mesas: QR de cada mesa ---------- */
+function qrMesasCard(db){if(!feat('qrmesa'))return;const L=[['carta','Carta (entrada, barra o escaparate)']].concat(db.cfg.mesas.filter(m=>m.on).map(m=>[m.n,m.n])),el=document.createElement('div');
+  el.className='card';el.style.marginTop='16px';
+  el.innerHTML=`<div class="row"><h3 style="margin:0;margin-right:auto">QR de las mesas</h3><button class="btn s" type="button" id="qrP">🖨️ Imprimir todos</button></div>
+   <p class="note" style="margin:6px 0 12px">Pon un QR en cada mesa. El cliente lo escanea con la cámara del móvil y ve la carta en su idioma, con el menú del día y lo agotado al momento. Pruébalo con tu móvil.</p>
+   <div class="qrgrid">${L.map(([q,n])=>`<figure class="qrc">${qrSVG(qrUrl(q),132,'QR de '+n)}<figcaption><b>${esc(n)}</b><a href="${esc(qrUrl(q))}" target="_blank" rel="noopener">Abrir</a></figcaption></figure>`).join('')}</div>
+   <p class="note" style="margin:10px 0 0">En tu web real, el QR lleva a tu dominio. Si cambias el nombre de una mesa, vuelve a imprimir su QR.</p>`;
+  $('#aBody').appendChild(el);el.querySelector('#qrP').onclick=()=>{
+    const html=`<!doctype html><html><head><meta charset="utf-8"><title>QR</title><style>@page{size:A4;margin:10mm}body{margin:0;font:14px Arial,sans-serif;color:#000}.g{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.c{border:1px dashed #999;border-radius:4mm;padding:6mm;text-align:center;break-inside:avoid}.c svg{width:55mm;height:55mm;margin:3mm auto}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 2mm;font-weight:600}p{margin:1mm 0;font-size:12px}</style></head><body><div class="g">${L.map(([q,n])=>`<div class="c"><h1>${esc(db.cfg.nombre)}</h1><h2>${esc(q==='carta'?'Carta':n)}</h2>${qrSVG(qrUrl(q),200,n)}<p><b>Escanea para ver la carta</b></p><p>Scan for the menu · Speisekarte · Menukaart · Meny</p></div>`).join('')}</div></body></html>`;
+    let f=document.getElementById('tqF');if(f)f.remove();f=document.createElement('iframe');f.id='tqF';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+    const d=f.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){toast('Tu navegador no permite imprimir aquí')}},200)}}
+
+/* ---------- Panel → Hoy: agotados en un toque, menú del día, fuera de carta y pedidos para recoger ---------- */
+function aHoy(db){const C=db.cfg.carta,M=db.cfg.menu,R=db.cfg.recoger,emp=!!S.emp,PL=C.platos.filter(p=>p.on&&p.n&&!p.menu),FC=C.platos.filter(p=>p.fc&&!p.menu);
+  const ag=`<div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">¿Qué queda hoy?</h3>${emp?'':'<button class="btn g s" type="button" id="hRes">☀️ Nuevo día: todo disponible</button>'}</div>
+   <p class="note" style="margin:6px 0 4px">Toca un plato para marcarlo <strong>agotado</strong>. Vuelve a tocarlo cuando haya otra vez. Cambia al momento en la web, la carta del QR y las comandas.</p>
+   ${C.cats.filter(c=>c.on).map(c=>{const L=PL.filter(p=>p.cat===c.id);return L.length?`<p class="step">${esc(c.n)}</p><div class="hgrid">${L.map(p=>{const a=agot(p),inv=a&&!p.agotado&&p.stock!==0;
+     return`<button type="button" class="hbtn${a?' no':''}" data-hag="${p.id}" aria-pressed="${a}" ${inv?'disabled':''}><b>${esc(p.n)}</b><small>${inv?'Sin existencias en Inventario':a?'Agotado':'Disponible'}${p.fc?' · fuera de carta':''}</small></button>`}).join('')}</div>`:''}).join('')}</div>`;
+  if(emp){$('#aBody').innerHTML=ag;return enlazarHoy(db)}
+  const cat2=catFuera(C);
+  const menu=`<div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">Menú del día</h3><label class="ck2 chip"><input type="checkbox" id="mOn" ${M.on?'checked':''}> Sale en la web</label></div>
+   <div class="row e"><div style="flex:2 1 170px"><label for="mT">Nombre</label><input id="mT" maxlength="40" value="${esc(M.titulo)}"></div><div style="flex:1 1 90px"><label for="mP">Precio (€)</label><input id="mP" type="number" min="0" max="999" step="0.1" inputmode="decimal" value="${M.precio}"></div></div>
+   <label for="mI">Incluye</label><input id="mI" maxlength="80" value="${esc(M.incluye)}" placeholder="Pan, bebida y postre o café">
+   <p class="step">Días que hay menú</p><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<label class="chip ck2"><input type="checkbox" data-md="${d}" ${M.dias.includes(d)?'checked':''}> ${DIAS[d].slice(0,3)}</label>`).join('')}</div>
+   <div class="mded">${[['m1','Primeros','primeros'],['m2','Segundos','segundos'],['m3','Postres','postres']].map(([id,n,k])=>`<div><label for="${id}">${n}</label><textarea id="${id}" data-mk="${k}" rows="4" placeholder="Un plato por línea">${esc(M[k].join('\n'))}</textarea></div>`).join('')}</div>
+   <p class="note" style="margin:6px 0 0">Un plato por línea. Se guarda solo. En Comandas sale el botón «${esc(M.titulo)}» para marcar qué elige cada uno.</p></div>`;
+  const fuera=`<div class="card"><h3>Fuera de carta</h3><p class="note" style="margin:0 0 8px">Sugerencias del día. Salen arriba de la carta, en un recuadro aparte. Enciende o apaga cada una con un toque.</p>
+   ${FC.length?FC.map(p=>`<div class="fcrow" data-fc="${p.id}"><span><strong>${esc(p.n)}</strong> <span class="note">${euros(+p.p)}</span></span><label class="ck2 chip"><input type="checkbox" data-fon ${p.on?'checked':''}> Hoy</label><button class="btn r s" type="button" data-fdel aria-label="Quitar ${esc(p.n)}">✕</button></div>`).join(''):'<p class="note">Aún no hay platos fuera de carta.</p>'}
+   <div class="row e" style="margin-top:8px"><div style="flex:2 1 160px"><label for="fN">Nuevo plato</label><input id="fN" maxlength="60" placeholder="Lubina al horno"></div><div style="flex:1 1 80px"><label for="fP">Precio (€)</label><input id="fP" type="number" min="0" max="999" step="0.1" inputmode="decimal"></div><button class="btn" type="button" id="fA">Añadir</button></div>
+   <label for="fD">Descripción <span class="note">(opcional)</span></label><input id="fD" maxlength="120" placeholder="Para 2 personas, con patata panadera">
+   <p class="note" style="margin:6px 0 0">Se añade a «${esc(cat2?cat2.n:'')}» para las comandas. Alérgenos y traducciones, en Carta → Editar.</p></div>`;
+  const PD=(db.pedidos||[]).filter(p=>p.f===hoy()).sort((a,b)=>a.t-b.t);
+  const rec=feat('recoger')&&R?`<div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">Pedidos para recoger</h3><label class="ck2 chip"><input type="checkbox" id="rkOn" ${R.on?'checked':''}> Aceptar pedidos en la web</label></div>
+   <div class="row e"><div style="flex:0 1 13em"><label for="rkP">Tiempo mínimo para prepararlo (min)</label><input id="rkP" type="number" min="5" max="180" step="5" value="${R.prep}"></div></div>
+   ${PD.length?`<ul class="tl">${PD.map(p=>{const[e,cl]=estadoPedido(db,p),c=db.comandas.find(x=>x.ped===p.id&&x.abierta);return`<li style="grid-template-columns:3.6em 1fr auto"><time>${hm(p.t)}</time><span><strong>${esc(p.nombre)}</strong> <span class="tag ${cl}">${e}</span><br><span class="note">${esc(p.tel)}${p.nota?' · '+esc(p.nota):''}</span></span>${c&&!S.emp?`<button class="btn ok s" type="button" data-rkc="${p.lugar}">Cobrar</button>`:'<span></span>'}</li>`}).join('')}</ul>`:'<p class="note">Hoy aún no hay pedidos. Pruébalo desde la web: «Pide para recoger».</p>'}</div>`:'';
+  $('#aBody').innerHTML=`<div class="two hoy2">${ag}<div class="hcol">${menu}${fuera}${rec}</div></div>`;enlazarHoy(db)}
+function enlazarHoy(db){const C=db.cfg.carta,M=db.cfg.menu,b=$('#aBody');
+  b.onclick=e=>{const h=e.target.closest('[data-hag]');if(h){const p=C.platos.find(x=>x.id===h.dataset.hag);if(!p)return;const a=agot(p);
+      if(a){p.agotado=false;if(p.stock===0)p.stock=null}else p.agotado=true;toast(a?'«'+p.n+'» disponible otra vez':'«'+p.n+'» agotado');return aHoy(db)}
+    const t=e.target.closest('button');if(!t)return;
+    if(t.id==='hRes'){let n=0;C.platos.forEach(p=>{if(p.agotado){p.agotado=false;n++}if(p.stock===0){p.stock=null;n++}});toast(n?'Todo disponible otra vez':'No había nada agotado');return aHoy(db)}
+    if(t.id==='fA'){const n=$('#fN').value.trim(),pr=+String($('#fP').value).replace(',','.');if(!n){toast('Escribe el nombre del plato');$('#fN').focus();return}if(!($('#fP').value!==''&&pr>=0)){toast('Escribe el precio');$('#fP').focus();return}
+      const k=catFuera(C);C.platos.push({id:nid(),cat:k?k.id:'',n,t:$('#fD').value.trim(),p:r2c(pr),alg:[],tags:[],on:true,agotado:false,stock:null,fc:true});toast('«'+n+'» ya sale en la web como fuera de carta');return aHoy(db)}
+    if(t.dataset.fdel!=null){if(t.dataset.conf!=='1'){t.dataset.conf='1';t.textContent='¿Quitar?';return}const id=t.closest('[data-fc]').dataset.fc;C.platos=C.platos.filter(p=>p.id!==id);toast('Plato quitado');return aHoy(db)}
+    if(t.dataset.rkc){S.cmM=t.dataset.rkc;S.tab='comandas';pintarAdmin();scrollTo(0,0)}};
+  b.onchange=e=>{const i=e.target;
+    if(i.id==='mOn'){M.on=i.checked;toast(M.on?'El menú del día sale en la web':'Menú del día oculto')}
+    else if(i.id==='mT'){M.titulo=i.value.trim()||'Menú del día';menuPlato(db);toast('Menú guardado')}
+    else if(i.id==='mP'){const v=+String(i.value).replace(',','.');if(!(v>=0&&v<=999)){i.value=M.precio;toast('Pon un precio válido');return}M.precio=r2c(v);menuPlato(db);toast('Precio del menú guardado')}
+    else if(i.id==='mI'){M.incluye=i.value.trim();toast('Menú guardado')}
+    else if(i.dataset.md!=null){const d=+i.dataset.md;M.dias=i.checked?[...new Set(M.dias.concat(d))]:M.dias.filter(x=>x!==d);toast('Días del menú guardados')}
+    else if(i.dataset.mk){M[i.dataset.mk]=i.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12);toast('Menú guardado')}
+    else if(i.matches('[data-fon]')){const p=C.platos.find(x=>x.id===i.closest('[data-fc]').dataset.fc);if(p){p.on=i.checked;toast(p.on?'«'+p.n+'» sale hoy':'«'+p.n+'» quitado de hoy')}return aHoy(db)}
+    else if(i.id==='rkOn'){db.cfg.recoger.on=i.checked;toast(i.checked?'La web acepta pedidos para recoger':'Pedidos para recoger apagados en la web')}
+    else if(i.id==='rkP'){const v=Math.round(+i.value);if(!(v>=5&&v<=180)){i.value=db.cfg.recoger.prep;toast('Entre 5 y 180 minutos');return}db.cfg.recoger.prep=v;toast('Guardado')}}}
+
+/* ---------- Comandas: elegir el menú del día ---------- */
+function elegirMenu(db,alAnadir){const M=db.cfg.menu,G=[['primeros','Primero'],['segundos','Segundo'],['postres','Postre']].filter(([k])=>M[k].length),sel={};
+  const md=modal(`<h3>${esc(M.titulo)} · ${euros(+M.precio)}</h3><p class="note" style="margin:0">Toca lo que elige. Llega así a cocina.</p>
+   ${G.map(([k,n])=>`<p class="step">${n}</p><div class="chips" data-g="${k}">${M[k].map((x,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(x)}</button>`).join('')}</div>`).join('')}
+   <div class="row" style="margin-top:16px"><button class="btn" type="button" id="emOk">Añadir menú</button><button class="btn g" type="button" data-close>Cancelar</button></div>`);
+  md.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){const g=b.closest('[data-g]').dataset.g;sel[g]=sel[g]===+b.dataset.i?null:+b.dataset.i;b.parentNode.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.i===sel[g])));return}
+    if(e.target.id==='emOk'){const nota=G.map(([k])=>sel[k]!=null?M[k][sel[k]]:null).filter(Boolean).join(' · ');cerrarModal();alAnadir(nota)}})}
+
+/* ---------- Cobrar: todo junto, a partes iguales o por platos, con propina ---------- */
+function cobrarMesa(db,c,nom,fin){const C=db.cfg.carta,P=id=>C.platos.find(x=>x.id===id)||{n:'?',p:0},DV=feat('dividir'),MET=metodosCobro(db);
+  c.pagos=c.pagos||[];c.pag=c.pag||{};
+  const st={modo:c.partes?'iguales':'todo',partes:c.partes||Math.max(2,c.pers||2),prop:'0',propOtra:'',sel:{},met:MET[0][0],tq:true};
+  const env=()=>c.lineas.filter(x=>x.env),tot=()=>r2c(env().reduce((s,x)=>s+(+P(x.plato).p)*x.n,0));
+  const pagado=()=>r2c(c.pagos.reduce((s,p)=>s+p.imp,0)),falta=()=>Math.max(0,r2c(tot()-pagado())),libres=x=>x.n-(c.pag[x.id]||0);
+  const hechas=()=>c.pagos.filter(p=>p.parte).length;
+  const importe=()=>{if(st.modo==='iguales'){const q=(c.partes||st.partes)-hechas();return q<=1?falta():Math.min(falta(),r2c(falta()/q))}
+    if(st.modo==='platos')return Math.min(falta(),r2c(Object.entries(st.sel).reduce((s,[id,n])=>{const x=c.lineas.find(l=>l.id===id);return s+(x?(+P(x.plato).p)*n:0)},0)));return falta()};
+  const propina=imp=>!DV?0:st.prop==='otra'?Math.max(0,r2c(+String(st.propOtra).replace(',','.')||0)):r2c(imp*(+st.prop||0)/100);
+  const md=modal('<div id="cbx"></div>'),box=md.querySelector('#cbx');
+  const pie=()=>{const imp=importe(),pr=propina(imp),ult=imp>0&&imp>=falta()-0.005;
+    box.querySelector('#cbPay').innerHTML=`<span>A cobrar</span><b>${euros(r2c(imp+pr))}</b>${pr?`<small>${euros(imp)} + ${euros(pr)} de propina</small>`:''}`;
+    box.querySelector('#pgInfo').innerHTML=infoCobro(db,st.met,r2c(imp+pr),nom);const ok=box.querySelector('#pgOk');ok.disabled=!(imp>0);ok.textContent=ult?'Cobrado: cerrar mesa':'Cobrar esta parte'};
+  const pintarC=()=>{const pc=c.lineas.some(x=>!x.env),n=c.partes||st.partes;
+    box.innerHTML=`<h3>Cobrar ${esc(nom)}</h3>${pc?'<p class="msg" style="background:#FFC26614;border-color:#FFC26647"><b style="color:var(--warn)">Ojo</b>Hay platos sin enviar a cocina. No se cobran ni se descuentan.</p>':''}
+     <table class="cbt"><tbody>${env().map(x=>{const p=P(x.plato),pg=c.pag[x.id]||0;return`<tr class="${pg>=x.n?'pg':''}"><td>${x.n}× ${esc(p.n)}${x.plato==='menu'&&x.nota?` <span class="note">· ${esc(x.nota)}</span>`:''}${pg?` <span class="tag ok">${pg} pagado</span>`:''}</td><td style="text-align:right">${euros(r2c(+p.p*x.n))}</td></tr>`}).join('')}
+      <tr class="t"><td>Total</td><td style="text-align:right">${euros(tot())}</td></tr>${pagado()?`<tr><td>Ya pagado</td><td style="text-align:right">− ${euros(pagado())}</td></tr><tr class="t"><td>Falta</td><td style="text-align:right">${euros(falta())}</td></tr>`:''}</tbody></table>
+     ${DV?`<p class="step">¿Cómo pagan?</p><div class="seg cbseg" role="group" aria-label="Cómo pagan">${[['todo','Todo junto'],['iguales','A partes iguales'],['platos','Cada uno lo suyo']].map(([k,t])=>`<button type="button" data-mo="${k}" aria-pressed="${st.modo===k}" ${c.partes&&k!=='iguales'?'disabled':''}>${t}</button>`).join('')}</div>`:''}
+     ${st.modo==='iguales'?`<div class="row cbpar"><span>Entre</span><span class="qty"><button class="btn g s" type="button" data-pt="-1" ${c.partes||n<=2?'disabled':''} aria-label="Una persona menos">−</button><b>${n}</b><button class="btn g s" type="button" data-pt="1" ${c.partes||n>=30?'disabled':''} aria-label="Una persona más">+</button></span><span>personas · parte ${hechas()+1} de ${n}</span></div>`:''}
+     ${st.modo==='platos'?`<p class="note" style="margin:8px 0 4px">Marca lo que paga esta persona.</p><div class="cbpl">${env().filter(x=>libres(x)>0).map(x=>{const p=P(x.plato),s=st.sel[x.id]||0;return`<div class="cbrow" data-x="${x.id}"><span>${esc(p.n)} <span class="note">${euros(+p.p)}</span></span><span class="qty"><button class="btn g s" type="button" data-sx="-1" ${s?'':'disabled'} aria-label="Uno menos">−</button><b>${s}/${libres(x)}</b><button class="btn g s" type="button" data-sx="1" ${s<libres(x)?'':'disabled'} aria-label="Uno más">+</button></span></div>`}).join('')||'<p class="note">Ya está todo pagado.</p>'}</div>`:''}
+     ${DV?`<p class="step">Propina <span class="note">(opcional)</span></p><div class="chips cbprop">${[['0','Sin propina'],['5','5 %'],['10','10 %'],['otra','Otra']].map(([k,t])=>`<button type="button" class="chip" data-pr="${k}" aria-pressed="${st.prop===k}">${t}</button>`).join('')}${st.prop==='otra'?`<input id="cbPo" type="number" min="0" max="999" step="0.5" inputmode="decimal" value="${esc(st.propOtra)}" placeholder="€" aria-label="Propina en euros">`:''}</div>`:''}
+     <p class="step">Forma de pago</p><div class="chips">${MET.map(m=>`<label class="chip ck2"><input type="radio" name="pg" value="${m[0]}"${st.met===m[0]?' checked':''}> ${m[1]}</label>`).join('')}</div><div id="pgInfo"></div>
+     ${feat('tiquet')?`<label class="ck" style="margin-top:12px"><input type="checkbox" id="pgT" ${st.tq?'checked':''}> Imprimir el tíquet al cobrar</label>`:''}
+     <div class="cbpay" id="cbPay"></div>
+     <div class="row"><button class="btn ok" type="button" id="pgOk">Cobrar</button>${feat('tiquet')?'<button class="btn g" type="button" id="pgC">🖨️ Imprimir la cuenta</button>':''}<button class="btn g" type="button" data-close>${c.pagos.length?'Seguir luego':'Cancelar'}</button></div>`;pie()};
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.mo){st.modo=b.dataset.mo;st.sel={};return pintarC()}
+    if(b.dataset.pt){st.partes=Math.max(2,Math.min(30,st.partes+ +b.dataset.pt));return pintarC()}
+    if(b.dataset.sx){const id=b.closest('[data-x]').dataset.x,x=c.lineas.find(l=>l.id===id);st.sel[id]=Math.max(0,Math.min(libres(x),(st.sel[id]||0)+ +b.dataset.sx));return pintarC()}
+    if(b.dataset.pr){st.prop=b.dataset.pr;pintarC();const po=box.querySelector('#cbPo');if(po)po.focus();return}
+    if(b.id==='pgC')return imprimirTiquet(db,{f:hoy(),h:hm(ahoraMin()),mesa:nom,total:tot(),metodo:'',cuenta:true,lineas:env().map(x=>{const p=P(x.plato);return{n:p.n,q:x.n,p:+p.p}})});
+    if(b.id!=='pgOk')return;
+    const imp=importe(),prop=propina(imp);if(!(imp>0))return;const pago={imp,prop,met:st.met,h:hm(ahoraMin())};let lt=null;
+    if(st.modo==='iguales'){c.partes=c.partes||st.partes;pago.parte=hechas()+1}
+    if(st.modo==='platos'){lt=Object.entries(st.sel).filter(([,n])=>n>0).map(([id,n])=>{const x=c.lineas.find(l=>l.id===id),p=P(x.plato);c.pag[id]=(c.pag[id]||0)+n;return{n:p.n,q:n,p:+p.p}});st.sel={}}
+    const primero=!c.pagos.length;c.pagos.push(pago);const cierra=falta()<=0.005,todas=env().map(x=>{const p=P(x.plato);return{n:p.n,q:x.n,p:+p.p}});
+    if(!lt)lt=cierra&&primero?todas:[{n:(pago.parte?'Parte '+pago.parte+' de '+c.partes:'Pago a cuenta')+' · '+nom,q:1,p:imp}];
+    if(feat('tiquet')&&st.tq)imprimirTiquet(db,{f:hoy(),h:pago.h,mesa:nom,total:imp,propina:prop,metodo:st.met,lineas:lt});
+    if(!cierra){toast('Cobrado '+euros(r2c(imp+prop))+'. Falta '+euros(falta()));return pintarC()}
+    c.abierta=false;c.lineas=env();const v={id:nid(),f:hoy(),h:hm(ahoraMin()),mesa:nom,total:tot(),propina:r2c(c.pagos.reduce((s,p)=>s+p.prop,0)),metodo:[...new Set(c.pagos.map(p=>p.met))].join(' + '),pagos:c.pagos.map(p=>({met:p.met,imp:p.imp})),lineas:todas};
+    db.ventas.push(v);db.tickets.filter(t=>t.cm===c.id&&t.estado!=='servido').forEach(t=>t.estado='servido');
+    if(c.ped){const pd=(db.pedidos||[]).find(x=>x.id===c.ped);if(pd)pd.estado='recogido'}cerrarModal();if(fin)fin(v)});
+  box.addEventListener('change',e=>{const i=e.target;if(i.name==='pg'){st.met=i.value;pie()}else if(i.id==='pgT')st.tq=i.checked});
+  box.addEventListener('input',e=>{if(e.target.id==='cbPo'){st.propOtra=e.target.value;pie()}});
+  pintarC()}
+
+/* ---------- Modo sencillo: menos pestañas y sin opciones avanzadas ---------- */
+const SENC_TABS=['resumen','agenda','comandas','cocina','hoy','servicios','horario','cerrados','web','rec'];
+const SENC=()=>!!(S.adm&&!S.emp&&feat('sencillo')&&PANEL.sencillo);
+function sencilloCard(db){if(!feat('sencillo'))return;const el=document.createElement('div');el.className='card senc';el.style.marginTop='16px';
+  el.innerHTML=SENC()?`<div class="row"><div style="flex:1 1 240px"><h3 style="margin:0">✨ Estás en modo sencillo</h3><p class="note" style="margin:4px 0 0">Solo ves lo del día a día. Lo demás sigue funcionando, solo está escondido.</p></div><button class="btn g s" type="button" data-sen>Ver todas las opciones</button></div>`
+    :`<div class="row"><div style="flex:1 1 240px"><h3 style="margin:0">¿Demasiadas opciones?</h3><p class="note" style="margin:4px 0 0">Activa el <strong>modo sencillo</strong>: deja solo lo del día a día (reservas, comandas, cocina, hoy y carta) y esconde los ajustes avanzados. Lo quitas cuando quieras.</p></div><button class="btn s" type="button" data-sen>✨ Activar modo sencillo</button></div>`;
+  $('#aBody').prepend(el);el.querySelector('[data-sen]').onclick=()=>{PANEL.sencillo=!PANEL.sencillo;guardarPanel();pintarAdmin()}}
+/* ===================== WEB EN VARIOS IDIOMAS (restaurante) =====================
+   Español = original. Inglés, alemán, neerlandés y noruego traducidos a mano (sin cupos de Google).
+   - Textos fijos de la web: WEB_TR (una fila por frase: en, de, nl, no) y WEB_RX (frases con números o fechas).
+   - Textos del cliente (platos, descripciones, categorías, menú del día, lema…): db.cfg.trx, editable en
+     el panel (Carta → Editar plato y Mi web → Idiomas de tu web). Vienen rellenos para la carta de ejemplo.
+   - Lo que no tiene traducción sale en inglés y, si tampoco, en español. */
+const WL=[['es','ES','Español'],['en','EN','English'],['de','DE','Deutsch'],['nl','NL','Nederlands'],['no','NO','Norsk']];
+const WI={en:0,de:1,nl:2,no:3};
+S.wl=(()=>{let v=null;try{v=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cw-wl')}catch(e){}
+  if(!v){const n=(navigator.language||'es').slice(0,2).toLowerCase();v=n==='nb'||n==='nn'?'no':n}return WL.some(l=>l[0]===v)?v:'es'})();
+const wlOn=db=>{const o=(db.cfg.wlangs=db.cfg.wlangs||{});return WL.filter(l=>l[0]==='es'||o[l[0]]!==false)};
+function WLANG(){if(S.adm||S.neg!=='restaurante'||!feat('w_idiomas'))return'es';const db=getDB();return wlOn(db).some(l=>l[0]===S.wl)?S.wl:'es'}
+function langSel(){if(!feat('w_idiomas'))return'';const L=wlOn(getDB()),a=WLANG();if(L.length<2)return'';
+  return`<span class="wlang" data-notxt role="group" aria-label="Idioma / Language">${L.map(([k,c,n])=>`<button type="button" data-wl="${k}" lang="${k}" aria-pressed="${a===k}" title="${n}">${c}</button>`).join('')}</span>`}
+function enlazarIdioma(){document.querySelectorAll('#site [data-wl]').forEach(b=>b.onclick=()=>{S.wl=b.dataset.wl;try{localStorage.setItem('cw-wl',S.wl)}catch(e){}pintarWeb()});
+  if(!$('#site').hidden)document.documentElement.lang=WLANG()==='no'?'nb':WLANG();trWeb($('#site'))}
+const WLOC={en:'en-GB',de:'de-DE',nl:'nl-NL',no:'nb-NO'};
+const fechaW=(L,s)=>parse(s).toLocaleDateString(WLOC[L],{weekday:'long',day:'numeric',month:'short'});
+/* Texto español → traducción (o null) */
+function trW1(L,t){const X=getDB().cfg.trx||{},x=X[t];if(x&&(x[L]||x.en))return x[L]||x.en;const d=WEB_TR[t];if(d)return d[WI[L]]||d[0];
+  for(const[re,f]of WEB_RX){const m=t.match(re);if(m){const o=f(L,...m.slice(1));if(o!=null)return o}}return null}
+function trWeb(root){if(!root||WLANG()==='es')return;const L=WLANG();
+  const tr=s=>{const t=s.trim();if(!t)return s;let o=trW1(L,t);if(o==null){const m=t.match(/^(\d+) · (.+)$/);if(m){const r=trW1(L,m[2]);if(r!=null)o=m[1]+' · '+r}}if(o==null){const m=t.match(/^([«“"]?)(.+?)([»”"]?)$/);if(m&&(m[1]||m[3])){const r=trW1(L,m[2]);if(r!=null)o=m[1]+r+m[3]}}return o==null?s:s.replace(t,o)};
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?2:1});let n;
+  while((n=w.nextNode())){const v=tr(n.nodeValue);if(v!==n.nodeValue){if(n._es==null)n._es=n.nodeValue;n.nodeValue=v}}
+  root.querySelectorAll('[placeholder],[aria-label],[title],img[alt]').forEach(e=>{for(const a of['placeholder','aria-label','title','alt']){const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v){e._esA=e._esA||{};if(e._esA[a]==null)e._esA[a]=v;e.setAttribute(a,t)}}}})}
+let trWPend=false;function trWebLuego(){if(trWPend||WLANG()==='es')return;trWPend=true;requestAnimationFrame(()=>{trWPend=false;if(!S.adm){trWeb($('#site'));trWeb($('#modalRoot'))}})}
+new MutationObserver(trWebLuego).observe($('#site'),{childList:true,subtree:true});new MutationObserver(trWebLuego).observe($('#modalRoot'),{childList:true,subtree:true});
+
+/* ---------- Panel: traducciones de un plato (Carta → Editar) y de todos los textos (Mi web) ---------- */
+const WLX=WL.slice(1);
+function trCampos(db,txt,cls){const x=(db.cfg.trx||{})[txt]||{};return WLX.map(([k,c,n])=>`<input data-${cls}="${k}" lang="${k}" value="${esc(x[k]||'')}" placeholder="${c} · ${n}" aria-label="${esc(n)}: ${esc(txt)}" maxlength="160">`).join('')}
+function trPlatoHTML(db,p){if(!feat('w_idiomas'))return'';return`<details class="trp"><summary>🌍 Traducciones (EN · DE · NL · NO)</summary><p class="note" style="margin:4px 0 6px">Lo que dejes vacío sale en inglés y, si tampoco, en español.</p>
+  <label>Nombre</label><div class="trg">${trCampos(db,p.n,'trn')}</div>${p.t?`<label>Descripción</label><div class="trg">${trCampos(db,p.t,'trt')}</div>`:''}</details>`}
+function guardarTr(db,txt,vals){if(!txt)return;const X=db.cfg.trx=db.cfg.trx||{},o={};WLX.forEach(([k])=>{const v=(vals[k]||'').trim();if(v)o[k]=v});if(Object.keys(o).length)X[txt]=o;else delete X[txt]}
+/* Al guardar un plato: si cambió el nombre en español, la traducción se mueve con él */
+function guardarTrPlato(db,el,n0,t0,n,t){if(!feat('w_idiomas'))return;const lee=a=>{const o={};el.querySelectorAll(`[data-${a}]`).forEach(i=>o[i.dataset[a]]=i.value);return o};
+  if(!el.querySelector('.trp')){const X=db.cfg.trx||{};if(n0!==n&&X[n0]){X[n]=X[n0];delete X[n0]}if(t0!==t&&X[t0]){X[t]=X[t0];delete X[t0]}return}
+  guardarTr(db,n,lee('trn'));if(el.querySelector('[data-trt]'))guardarTr(db,t,lee('trt'))}
+function textosTraducibles(db){const C=db.cfg,K=C.carta,M=C.menu,G=[];
+  G.push(['Tu web',[C.lema,...(C.porque||[]),...(C.opiniones||[]).map(o=>o.t)].filter(Boolean)]);
+  G.push(['Categorías de la carta',K.cats.map(c=>c.n)]);
+  G.push(['Platos',K.platos.filter(p=>!p.menu&&p.n).flatMap(p=>[p.n,p.t]).filter(Boolean)]);
+  if(M&&feat('hoy'))G.push(['Menú del día',[M.titulo,M.incluye,...M.primeros,...M.segundos,...M.postres].filter(Boolean)]);
+  return G.map(([g,L])=>[g,[...new Set(L)]])}
+function idiomasCard(db){if(!esRest()||!feat('w_idiomas'))return;const o=db.cfg.wlangs=db.cfg.wlangs||{},X=db.cfg.trx=db.cfg.trx||{},G=textosTraducibles(db),el=document.createElement('div');
+  const tot=G.reduce((s,g)=>s+g[1].length,0),hechos=G.reduce((s,g)=>s+g[1].filter(t=>X[t]&&X[t].en).length,0);el.className='card';el.style.marginTop='16px';
+  const pinta=()=>{const solo=!!S.trSolo;el.innerHTML=`<h3>Idiomas de tu web</h3><p class="note" style="margin:0 0 8px">Tus clientes ven la web y la carta en su idioma (el de su móvil) y lo pueden cambiar arriba. Los textos fijos ya están traducidos; aquí traduces lo tuyo: platos, menú del día, lema… Lo que dejes vacío sale en inglés y, si tampoco, en español.</p>
+    <div class="fsw">${WLX.map(([k,c,n])=>`<label class="ck2 chip"><input type="checkbox" data-wlo="${k}" ${o[k]===false?'':'checked'}> ${c} · ${n}</label>`).join('')}</div>
+    <p class="note" style="margin:10px 0 0">Traducido al inglés: <strong>${hechos} de ${tot}</strong> textos.</p><label class="ck"><input type="checkbox" id="trSolo" ${solo?'checked':''}> Ver solo lo que falta por traducir</label>
+    <details class="trall"${S.trOpen?' open':''}><summary>Ver y editar las traducciones</summary>${G.map(([g,L])=>{L=L.filter(t=>!solo||!(X[t]&&X[t].en));return L.length?`<p class="step">${esc(g)}</p>${L.map(t=>`<div class="trrow" data-tx="${esc(t)}"><span>${esc(t)}</span><div class="trg">${trCampos(db,t,'tw')}</div></div>`).join('')}`:''}).join('')||'<p class="note">Todo traducido.</p>'}</details>`};
+  pinta();$('#aBody').appendChild(el);
+  el.addEventListener('toggle',e=>{if(e.target.matches('.trall'))S.trOpen=e.target.open},true);
+  el.onchange=e=>{const i=e.target;if(i.dataset.wlo){if(i.checked)delete o[i.dataset.wlo];else o[i.dataset.wlo]=false;toast(i.checked?'Idioma encendido en tu web':'Idioma apagado en tu web');return}
+    if(i.id==='trSolo'){S.trSolo=i.checked;S.trOpen=true;return pinta()}
+    if(i.dataset.tw){const r=i.closest('[data-tx]'),v={};r.querySelectorAll('[data-tw]').forEach(x=>v[x.dataset.tw]=x.value);guardarTr(db,r.dataset.tx,v);toast('Traducción guardada')}}}
+
+/* ---------- Textos fijos de la web: [inglés, alemán, neerlandés, noruego] ---------- */
+const WEB_TR={
+'Nuestra carta':['Our menu','Unsere Speisekarte','Onze menukaart','Vår meny'],'La carta':['The menu','Die Speisekarte','De menukaart','Menyen'],
+'Fotos':['Photos','Fotos','Foto’s','Bilder'],'Horario':['Opening hours','Öffnungszeiten','Openingstijden','Åpningstider'],'Contacto':['Contact','Kontakt','Contact','Kontakt'],
+'Reservar':['Book','Reservieren','Reserveren','Bestill bord'],'Reserva tu mesa':['Book your table','Tisch reservieren','Reserveer je tafel','Bestill bord'],'Para llevar':['Takeaway','Zum Mitnehmen','Afhalen','Takeaway'],
+'Escríbenos por WhatsApp':['Message us on WhatsApp','Schreib uns auf WhatsApp','Stuur ons een WhatsApp','Skriv til oss på WhatsApp'],'WhatsApp':['WhatsApp','WhatsApp','WhatsApp','WhatsApp'],
+'Cerrado':['Closed','Geschlossen','Gesloten','Stengt'],'Hoy':['Today','Heute','Vandaag','I dag'],
+'⚠️ Filtrar por alérgenos':['⚠️ Filter by allergens','⚠️ Nach Allergenen filtern','⚠️ Filter op allergenen','⚠️ Filtrer etter allergener'],
+'Marca lo que no puedes tomar y ocultamos los platos que lo llevan.':['Tick what you can’t eat and we’ll hide the dishes that contain it.','Markiere, was du nicht essen darfst, und wir blenden die Gerichte damit aus.','Vink aan wat je niet mag eten en we verbergen de gerechten waarin het zit.','Kryss av det du ikke tåler, så skjuler vi rettene som inneholder det.'],
+'Gluten':['Gluten','Gluten','Gluten','Gluten'],'Crustáceos':['Crustaceans','Krebstiere','Schaaldieren','Skalldyr'],'Huevo':['Egg','Ei','Ei','Egg'],'Pescado':['Fish','Fisch','Vis','Fisk'],'Cacahuetes':['Peanuts','Erdnüsse','Pinda’s','Peanøtter'],'Soja':['Soy','Soja','Soja','Soya'],'Lácteos':['Dairy','Milch','Melk','Melk'],'Frutos de cáscara':['Tree nuts','Schalenfrüchte','Noten','Nøtter'],'Apio':['Celery','Sellerie','Selderij','Selleri'],'Mostaza':['Mustard','Senf','Mosterd','Sennep'],'Sésamo':['Sesame','Sesam','Sesam','Sesam'],'Sulfitos':['Sulphites','Sulfite','Sulfiet','Sulfitt'],'Altramuces':['Lupin','Lupinen','Lupine','Lupin'],'Moluscos':['Molluscs','Weichtiere','Weekdieren','Bløtdyr'],'Alérgenos':['Allergens','Allergene','Allergenen','Allergener'],
+'⭐ Recomendado':['⭐ Recommended','⭐ Empfehlung','⭐ Aanrader','⭐ Anbefalt'],'🌱 Vegetariano':['🌱 Vegetarian','🌱 Vegetarisch','🌱 Vegetarisch','🌱 Vegetar'],'🌿 Vegano':['🌿 Vegan','🌿 Vegan','🌿 Veganistisch','🌿 Vegansk'],'🌶️ Picante':['🌶️ Spicy','🌶️ Scharf','🌶️ Pittig','🌶️ Sterk'],'✨ Nuevo':['✨ New','✨ Neu','✨ Nieuw','✨ Nyhet'],
+'Agotado':['Sold out','Ausverkauft','Uitverkocht','Utsolgt'],'Primeros':['Starters','Vorspeisen','Voorgerechten','Forretter'],'Segundos':['Mains','Hauptgerichte','Hoofdgerechten','Hovedretter'],'Postres':['Desserts','Desserts','Desserts','Desserter'],
+'Fuera de carta':['Off the menu','Außerhalb der Karte','Buiten de kaart','Utenom menyen'],'Sugerencias de hoy':['Today’s specials','Heutige Empfehlungen','Suggesties van vandaag','Dagens forslag'],
+'Alérgenos según el Reglamento (UE) 1169/2011. Si tienes alguna alergia o intolerancia, indícalo al reservar o pregunta a nuestro equipo. Precios con IVA incluido.':['Allergens according to Regulation (EU) 1169/2011. If you have an allergy or intolerance, tell us when booking or ask our team. Prices include VAT.','Allergene gemäß Verordnung (EU) 1169/2011. Bei Allergien oder Unverträglichkeiten gib es bei der Reservierung an oder frag unser Team. Preise inkl. MwSt.','Allergenen volgens Verordening (EU) 1169/2011. Heb je een allergie of intolerantie, meld het bij het reserveren of vraag het ons team. Prijzen inclusief btw.','Allergener i henhold til forordning (EU) 1169/2011. Har du allergi eller intoleranse, si fra når du bestiller eller spør personalet. Prisene inkluderer mva.'],
+'Estamos actualizando la carta. Pregúntanos por teléfono.':['We’re updating the menu. Give us a call.','Wir aktualisieren gerade die Karte. Ruf uns an.','We werken de kaart bij. Bel ons gerust.','Vi oppdaterer menyen. Ring oss.'],
+'lunes':['Monday','Montag','maandag','mandag'],'martes':['Tuesday','Dienstag','dinsdag','tirsdag'],'miércoles':['Wednesday','Mittwoch','woensdag','onsdag'],'jueves':['Thursday','Donnerstag','donderdag','torsdag'],'viernes':['Friday','Freitag','vrijdag','fredag'],'sábado':['Saturday','Samstag','zaterdag','lørdag'],'domingo':['Sunday','Sonntag','zondag','søndag'],
+'lun':['Mon','Mo','ma','man'],'mar':['Tue','Di','di','tir'],'mié':['Wed','Mi','wo','ons'],'jue':['Thu','Do','do','tor'],'vie':['Fri','Fr','vr','fre'],'sáb':['Sat','Sa','za','lør'],'dom':['Sun','So','zo','søn'],
+'hoy':['today','heute','vandaag','i dag'],'mañana':['tomorrow','morgen','morgen','i morgen'],'libre':['free','frei','vrij','ledig'],'completo':['full','voll','vol','fullt'],'cerrado':['closed','geschlossen','gesloten','stengt'],
+'¿Por qué elegirnos?':['Why choose us?','Warum wir?','Waarom wij?','Hvorfor velge oss?'],'¿Por qué nosotros?':['Why us?','Warum wir?','Waarom wij?','Hvorfor oss?'],'Opiniones':['Reviews','Bewertungen','Beoordelingen','Anmeldelser'],'Lo que dicen nuestros clientes':['What our customers say','Was unsere Gäste sagen','Wat onze gasten zeggen','Hva gjestene sier'],
+'Así somos':['This is us','So sind wir','Zo zijn wij','Slik er vi'],'Galería':['Gallery','Galerie','Galerij','Galleri'],'Nuestro espacio':['Our place','Unser Lokal','Onze zaak','Vårt lokale'],'Te esperamos':['See you soon','Wir freuen uns auf dich','Tot snel','Velkommen'],
+'Dónde estamos':['Find us','So findest du uns','Waar we zijn','Her finner du oss'],'Cómo encontrarnos':['How to find us','Wegbeschreibung','Hoe vind je ons','Slik finner du oss'],'Aparcamiento':['Parking','Parken','Parkeren','Parkering'],'Transporte público':['Public transport','Öffentliche Verkehrsmittel','Openbaar vervoer','Kollektivtransport'],'Accesibilidad':['Accessibility','Barrierefreiheit','Toegankelijkheid','Tilgjengelighet'],
+'Terraza en la misma plaza':['Terrace on the same square','Terrasse am selben Platz','Terras op hetzelfde plein','Terrasse på samme plass'],'Parking gratuito a 100 m':['Free parking 100 m away','Kostenloser Parkplatz in 100 m','Gratis parkeren op 100 m','Gratis parkering 100 m unna'],'Bus L2 · parada Plaza del Olivo':['Bus L2 · Plaza del Olivo stop','Bus L2 · Haltestelle Plaza del Olivo','Bus L2 · halte Plaza del Olivo','Buss L2 · holdeplass Plaza del Olivo'],'Local adaptado y aseo accesible':['Step-free venue and accessible toilet','Barrierefreies Lokal und behindertengerechtes WC','Toegankelijke zaak en aangepast toilet','Tilrettelagt lokale og HC-toalett'],
+'Cómo llegar':['Directions','Route','Route','Veibeskrivelse'],'Acceso administración':['Admin login','Verwaltung','Beheer','Administrasjon'],'Esta es una web de demostración de':['This is a demo website by','Dies ist eine Demo-Website von','Dit is een demowebsite van','Dette er en demonettside fra'],
+'🎨 Estilo':['🎨 Style','🎨 Stil','🎨 Stijl','🎨 Stil'],'Moderno':['Modern','Modern','Modern','Moderne'],'Luminoso':['Bright','Hell','Licht','Lys'],'Elegante':['Elegant','Elegant','Elegant','Elegant'],'Atrevido':['Bold','Mutig','Gedurfd','Dristig'],
+'Oscuro y tecnológico':['Dark and techy','Dunkel und technisch','Donker en technisch','Mørk og teknisk'],'Blanco, limpio y cercano':['White, clean and friendly','Weiß, klar und nahbar','Wit, strak en vriendelijk','Hvit, ren og vennlig'],'Crema y letra clásica':['Cream with classic type','Creme und klassische Schrift','Crème met klassieke letter','Krem og klassisk skrift'],'Colores fuertes y bloques':['Strong colours and blocks','Kräftige Farben und Blöcke','Felle kleuren en blokken','Sterke farger og blokker'],
+'Categorías de la carta':['Menu categories','Kategorien der Karte','Categorieën van de kaart','Menykategorier'],'Fotos anteriores':['Previous photos','Vorherige Fotos','Vorige foto’s','Forrige bilder'],'Más fotos':['More photos','Mehr Fotos','Meer foto’s','Flere bilder'],'5 de 5':['5 out of 5','5 von 5','5 van 5','5 av 5'],
+'Restaurante / bar · Villanueva':['Restaurant / bar · Villanueva','Restaurant / Bar · Villanueva','Restaurant / bar · Villanueva','Restaurant / bar · Villanueva'],
+'Comedor del restaurante':['The dining room','Speiseraum','De eetzaal','Spisesalen'],'Plato de la casa':['House speciality','Spezialität des Hauses','Specialiteit van het huis','Husets spesialitet'],'Sala con las mesas puestas':['Dining room with tables set','Gedeckte Tische im Saal','Gedekte tafels in de zaal','Dekkede bord i salen'],'Comida recién servida':['Freshly served food','Frisch serviertes Essen','Vers opgediend eten','Nyservert mat'],
+'Elige cuántos sois, el día y la hora. Te asignamos la mejor mesa libre.':['Choose how many you are, the day and the time. We’ll give you the best free table.','Wähle Personenzahl, Tag und Uhrzeit. Wir geben dir den besten freien Tisch.','Kies met hoeveel jullie zijn, de dag en het tijdstip. Wij geven je de beste vrije tafel.','Velg antall personer, dag og klokkeslett. Vi gir dere det beste ledige bordet.'],
+'Te enviamos la confirmación y un recordatorio por email.':['We’ll email you a confirmation and a reminder.','Wir schicken dir eine Bestätigung und eine Erinnerung per E-Mail.','We sturen je een bevestiging en een herinnering per e-mail.','Vi sender bekreftelse og påminnelse på e-post.'],
+'¿Cuántos sois?':['How many of you?','Wie viele Personen?','Met hoeveel personen?','Hvor mange er dere?'],'¿Sois más? Llámanos y os preparamos la mesa.':['More of you? Call us and we’ll set up a table.','Mehr Personen? Ruf uns an, wir bereiten einen Tisch vor.','Met meer? Bel ons en we dekken een tafel.','Flere? Ring oss, så ordner vi bord.'],
+'¿Dónde preferís?':['Where would you like to sit?','Wo möchtet ihr sitzen?','Waar zitten jullie het liefst?','Hvor vil dere sitte?'],'Me da igual':['No preference','Egal','Maakt niet uit','Spiller ingen rolle'],'Sala':['Indoors','Innen','Binnen','Inne'],'Terraza':['Terrace','Terrasse','Terras','Terrasse'],
+'Elige día':['Choose a day','Tag wählen','Kies een dag','Velg dag'],'Elige hora':['Choose a time','Uhrzeit wählen','Kies een tijd','Velg tid'],'Comida':['Lunch','Mittagessen','Lunch','Lunsj'],'Cena':['Dinner','Abendessen','Diner','Middag'],
+'Tus datos':['Your details','Deine Daten','Jouw gegevens','Dine opplysninger'],'Elige primero cuántos sois, el día y la hora.':['First choose how many you are, the day and the time.','Wähle zuerst Personenzahl, Tag und Uhrzeit.','Kies eerst het aantal personen, de dag en het tijdstip.','Velg først antall, dag og tid.'],
+'Los campos con':['Fields marked with','Felder mit','Velden met','Felt merket med'],'son obligatorios.':['are required.','sind Pflichtfelder.','zijn verplicht.','er obligatoriske.'],'Nombre y apellidos':['Full name','Vor- und Nachname','Voor- en achternaam','Fullt navn'],'Teléfono móvil':['Mobile phone','Handynummer','Mobiel nummer','Mobilnummer'],'Email':['Email','E-Mail','E-mail','E-post'],'(opcional)':['(optional)','(optional)','(optioneel)','(valgfritt)'],
+'Email (te llega la confirmación y el recordatorio)':['Email (for your confirmation and reminder)','E-Mail (für Bestätigung und Erinnerung)','E-mail (voor bevestiging en herinnering)','E-post (for bekreftelse og påminnelse)'],
+'Alergias o intolerancias':['Allergies or intolerances','Allergien oder Unverträglichkeiten','Allergieën of intoleranties','Allergier eller intoleranser'],'Alergias e intolerancias':['Allergies and intolerances','Allergien und Unverträglichkeiten','Allergieën en intoleranties','Allergier og intoleranser'],
+'Indícalas al reservar y la cocina lo tendrá en cuenta. La carta tiene marcados los alérgenos de cada plato.':['Tell us when booking and the kitchen will take care of it. The menu shows the allergens in each dish.','Gib sie bei der Reservierung an, die Küche berücksichtigt das. Die Karte zeigt die Allergene jedes Gerichts.','Geef het aan bij het reserveren, de keuken houdt er rekening mee. Op de kaart staan de allergenen per gerecht.','Si fra når du bestiller, så tar kjøkkenet hensyn. Menyen viser allergenene i hver rett.'],
+'¿Necesitáis algo?':['Need anything?','Braucht ihr etwas?','Hebben jullie iets nodig?','Trenger dere noe?'],'Trona para bebé':['High chair','Kinderhochstuhl','Kinderstoel','Barnestol'],'Sitio para carrito':['Space for a pram','Platz für Kinderwagen','Ruimte voor kinderwagen','Plass til barnevogn'],'Acceso con silla de ruedas':['Wheelchair access','Rollstuhlzugang','Rolstoeltoegang','Rullestoltilgang'],
+'Comentarios':['Comments','Anmerkungen','Opmerkingen','Kommentarer'],'Confirmar reserva':['Confirm booking','Reservierung bestätigen','Reservering bevestigen','Bekreft bestilling'],
+'¿Está todo lleno? Apúntate a la lista de espera':['Fully booked? Join the waiting list','Alles voll? Trag dich in die Warteliste ein','Alles vol? Zet je op de wachtlijst','Fullt? Sett deg på venteliste'],'¿Ya tienes reserva? Cancélala aquí':['Already booked? Cancel here','Schon reserviert? Hier stornieren','Al gereserveerd? Annuleer hier','Har du bestilt? Avbestill her'],
+'Prefijo del país':['Country code','Ländervorwahl','Landcode','Landskode'],'Ej.: celiaquía, frutos secos…':['E.g. coeliac, nuts…','Z. B. Zöliakie, Nüsse…','Bijv. coeliakie, noten…','F.eks. cøliaki, nøtter…'],'Celebración, cumpleaños…':['Celebration, birthday…','Feier, Geburtstag…','Feest, verjaardag…','Feiring, bursdag…'],'tu@email.com':['you@email.com','du@email.com','jij@email.com','du@epost.no'],
+'Escribe tu nombre.':['Please enter your name.','Bitte gib deinen Namen ein.','Vul je naam in.','Skriv navnet ditt.'],'Escribe un teléfono español de 9 cifras (empieza por 6, 7, 8 o 9).':['Enter a 9-digit Spanish number (starting with 6, 7, 8 or 9).','Gib eine 9-stellige spanische Nummer ein (beginnt mit 6, 7, 8 oder 9).','Vul een Spaans nummer van 9 cijfers in (begint met 6, 7, 8 of 9).','Skriv et spansk nummer med 9 sifre (starter med 6, 7, 8 eller 9).'],
+'Revisa el teléfono: entre 6 y 14 cifras, sin el prefijo.':['Check the phone number: 6 to 14 digits, without the country code.','Prüfe die Nummer: 6 bis 14 Ziffern, ohne Vorwahl.','Controleer het nummer: 6 tot 14 cijfers, zonder landcode.','Sjekk nummeret: 6 til 14 sifre, uten landskode.'],'Revisa el email (ejemplo: nombre@gmail.com).':['Check the email (e.g. name@gmail.com).','Prüfe die E-Mail (z. B. name@gmail.com).','Controleer het e-mailadres (bijv. naam@gmail.com).','Sjekk e-posten (f.eks. navn@gmail.com).'],
+'Necesitamos tu permiso para guardar la reserva.':['We need your permission to store the booking.','Wir brauchen deine Zustimmung, um die Reservierung zu speichern.','We hebben je toestemming nodig om de reservering op te slaan.','Vi trenger ditt samtykke for å lagre bestillingen.'],'Elige día y hora.':['Choose a day and time.','Wähle Tag und Uhrzeit.','Kies een dag en tijd.','Velg dag og tid.'],
+'Esa hora se acaba de llenar. Elige otra, por favor.':['That time has just filled up. Please choose another.','Diese Uhrzeit ist gerade voll geworden. Bitte wähle eine andere.','Dat tijdstip is net vol. Kies een ander.','Den tiden ble akkurat full. Velg en annen.'],
+'Reserva confirmada':['Booking confirmed','Reservierung bestätigt','Reservering bevestigd','Bestilling bekreftet'],'Reserva apartada':['Booking on hold','Reservierung vorgemerkt','Reservering vastgehouden','Bestilling holdt av'],
+'Pide para recoger':['Order for pickup','Zum Abholen bestellen','Bestel om af te halen','Bestill for henting'],'Elige tus platos y la hora, y pasa a recogerlos. Pagas al recoger.':['Choose your dishes and a time, then come and collect them. Pay on pickup.','Wähle deine Gerichte und die Uhrzeit und hol sie ab. Bezahlt wird bei Abholung.','Kies je gerechten en het tijdstip en haal ze op. Je betaalt bij het ophalen.','Velg retter og tid, og hent dem. Du betaler ved henting.'],
+'Añadir':['Add','Hinzufügen','Toevoegen','Legg til'],'Tu pedido':['Your order','Deine Bestellung','Je bestelling','Din bestilling'],'Añade platos de la lista.':['Add dishes from the list.','Füge Gerichte aus der Liste hinzu.','Voeg gerechten uit de lijst toe.','Legg til retter fra listen.'],'Total':['Total','Gesamt','Totaal','Totalt'],
+'Hora de recogida':['Pickup time','Abholzeit','Ophaaltijd','Hentetid'],'Nombre':['Name','Name','Naam','Navn'],'Hacer pedido':['Place order','Bestellen','Bestellen','Bestill'],'Pagas al recoger: efectivo, tarjeta o Bizum.':['Pay on pickup: cash, card or Bizum.','Bezahlung bei Abholung: bar, Karte oder Bizum.','Betalen bij ophalen: contant, pin of Bizum.','Betal ved henting: kontant, kort eller Bizum.'],
+'Sin cebolla, alergias…':['No onion, allergies…','Ohne Zwiebeln, Allergien…','Zonder ui, allergieën…','Uten løk, allergier…'],'Revisa el teléfono: 9 cifras.':['Check the phone number: 9 digits.','Prüfe die Nummer: 9 Ziffern.','Controleer het nummer: 9 cijfers.','Sjekk nummeret: 9 sifre.'],
+'Necesitamos tu permiso para guardar el pedido.':['We need your permission to store the order.','Wir brauchen deine Zustimmung, um die Bestellung zu speichern.','We hebben je toestemming nodig om de bestelling op te slaan.','Vi trenger ditt samtykke for å lagre bestillingen.'],'Esa hora ya no está disponible. Elige otra.':['That time is no longer available. Choose another.','Diese Uhrzeit ist nicht mehr frei. Wähle eine andere.','Dat tijdstip is niet meer beschikbaar. Kies een ander.','Den tiden er ikke lenger ledig. Velg en annen.'],
+'Hoy ya no aceptamos pedidos para recoger. Llámanos al':['We’re not taking pickup orders any more today. Call us on','Heute nehmen wir keine Abholbestellungen mehr an. Ruf uns an:','Vandaag nemen we geen afhaalbestellingen meer aan. Bel ons op','Vi tar ikke imot flere hentebestillinger i dag. Ring oss på'],
+'Pedido recibido':['Order received','Bestellung erhalten','Bestelling ontvangen','Bestilling mottatt'],'Recógelo a esa hora ·':['Collect it at that time ·','Hol sie zu dieser Uhrzeit ab ·','Haal het op dat tijdstip op ·','Hent den til den tiden ·'],
+'Club de clientes:':['Customer club:','Kundenclub:','Klantenclub:','Kundeklubb:'],'Bonos:':['Vouchers:','Gutscheine:','Bonnen:','Klippekort:'],
+'10 % en tu primera visita y, cada 5 visitas, un postre gratis. Además sumas 1 punto por cada euro: con 150 puntos, una cena para dos.':['10% off your first visit and a free dessert every 5 visits. You also earn 1 point per euro: 150 points get you dinner for two.','10 % beim ersten Besuch und alle 5 Besuche ein Dessert gratis. Dazu 1 Punkt pro Euro: mit 150 Punkten ein Abendessen für zwei.','10% korting bij je eerste bezoek en elke 5 bezoeken een gratis dessert. Je spaart ook 1 punt per euro: met 150 punten een diner voor twee.','10 % på første besøk og gratis dessert hvert 5. besøk. Du får også 1 poeng per euro: 150 poeng gir middag for to.'],
+'Nuestra carta · Mesa':['Our menu · Table','Speisekarte · Tisch','Menukaart · Tafel','Meny · Bord'],'Ver nuestra web':['See our website','Unsere Website','Bekijk onze website','Se nettsiden vår'],
+'Lista de espera':['Waiting list','Warteliste','Wachtlijst','Venteliste'],'Apuntarme':['Sign me up','Eintragen','Inschrijven','Meld meg på'],'Cancelar':['Cancel','Abbrechen','Annuleren','Avbryt'],'Día que te interesa':['Day you’re interested in','Gewünschter Tag','Gewenste dag','Ønsket dag'],
+'Si alguien cancela ese día, te llega un email al momento para que reserves el hueco.':['If someone cancels that day, you’ll get an email straight away so you can book the spot.','Wenn jemand an dem Tag storniert, bekommst du sofort eine E-Mail.','Als iemand die dag annuleert, krijg je meteen een e-mail om de plek te boeken.','Hvis noen avbestiller den dagen, får du e-post med en gang.'],
+'Cancelar una reserva':['Cancel a booking','Reservierung stornieren','Reservering annuleren','Avbestill en bestilling'],'Teléfono de la reserva':['Phone number used to book','Telefonnummer der Reservierung','Telefoonnummer van de reservering','Telefonnummer brukt ved bestilling'],'Buscar mi reserva':['Find my booking','Reservierung suchen','Mijn reservering zoeken','Finn bestillingen'],'Cancelar esta reserva':['Cancel this booking','Diese Reservierung stornieren','Deze reservering annuleren','Avbestill denne'],'Cerrar':['Close','Schließen','Sluiten','Lukk'],'Reserva cancelada':['Booking cancelled','Reservierung storniert','Reservering geannuleerd','Bestilling avbestilt'],'Motivo (opcional)':['Reason (optional)','Grund (optional)','Reden (optioneel)','Grunn (valgfritt)']
+};
+const DIA_RX='(lunes|martes|miércoles|jueves|viernes|sábado|domingo)',W4=(L,a)=>a[WI[L]];
+const fechaDe=t=>{for(let i=-7;i<120;i++){const f=addD(hoy(),i);if(largo(f)===t)return f}return null};
+const fW=(L,t)=>{const f=fechaDe(t);return f?fechaW(L,f):null};
+const diaW=(L,d)=>(WEB_TR[d]||[d])[WI[L]];
+const WEB_RX=[
+  [/^Abierto ahora · hasta las (.+)$/,(L,h)=>W4(L,['Open now · until '+h,'Jetzt geöffnet · bis '+h+' Uhr','Nu open · tot '+h,'Åpent nå · til '+h])],
+  [/^Cerrado · abrimos hoy a las (.+)$/,(L,h)=>W4(L,['Closed · opens today at '+h,'Geschlossen · öffnet heute um '+h+' Uhr','Gesloten · vandaag open om '+h,'Stengt · åpner i dag kl. '+h])],
+  [/^Cerrado · abrimos mañana a las (.+)$/,(L,h)=>W4(L,['Closed · opens tomorrow at '+h,'Geschlossen · öffnet morgen um '+h+' Uhr','Gesloten · morgen open om '+h,'Stengt · åpner i morgen kl. '+h])],
+  [/^Cerrado · abrimos el (.+) a las (.+)$/,(L,d,h)=>{const f=fW(L,d)||d;return W4(L,['Closed · opens '+f+' at '+h,'Geschlossen · öffnet '+f+' um '+h+' Uhr','Gesloten · open op '+f+' om '+h,'Stengt · åpner '+f+' kl. '+h])}],
+  [new RegExp('^((?:'+DIA_RX.slice(1,-1)+') \\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic))$'),(L,t)=>fW(L,t)],
+  [/^Elige hora · (.+)$/,(L,d)=>W4(L,['Choose a time','Uhrzeit wählen','Kies een tijd','Velg tid'])+' · '+(fW(L,d)||d)],
+  [/^(\d{1,2}:\d\d) · (.+)$/,(L,h,d)=>{const f=fW(L,d);return f?h+' · '+f:null}],
+  [new RegExp('^'+DIA_RX+' (a|y) '+DIA_RX+'$'),(L,a,y,b)=>diaW(L,a)+' '+W4(L,y==='a'?['to','bis','t/m','til']:['and','und','en','og'])+' '+diaW(L,b)],
+  [/^(\d+) (personas|persona)$/,(L,n)=>n+' '+W4(L,n==1?['person','Person','persoon','person']:['people','Personen','personen','personer'])],
+  [/^Mesa para (\d+) (personas|persona)(?: · (.+))?$/,(L,n,_,z)=>W4(L,['Table for ','Tisch für ','Tafel voor ','Bord for '])+n+(z?' · '+(trW1(L,z)||z):'')],
+  [/^Llamar (.+)$/,(L,t)=>W4(L,['Call ','Anrufen ','Bellen ','Ring '])+t],
+  [/^¡Quedan (\d+)!$/,(L,n)=>W4(L,['Only '+n+' left!','Nur noch '+n+'!','Nog '+n+' over!','Bare '+n+' igjen!'])],
+  [/^Ver foto (\d+) de (\d+)$/,(L,a,b)=>W4(L,['See photo '+a+' of '+b,'Foto '+a+' von '+b,'Foto '+a+' van '+b,'Bilde '+a+' av '+b])],
+  [/^Mapa: (.+)$/,(L,x)=>W4(L,['Map: ','Karte: ','Kaart: ','Kart: '])+x],
+  [/^(.+) · Web hecha por códigoweb\.com$/,(L,x)=>x+W4(L,[' · Website by códigoweb.com',' · Website von códigoweb.com',' · Website door códigoweb.com',' · Nettside av códigoweb.com'])],
+  [/^\. (.+) es un negocio inventado y las fotos son de Unsplash\.$/,(L,x)=>W4(L,['. '+x+' is a made-up business and the photos are from Unsplash.','. '+x+' ist ein erfundenes Lokal, die Fotos sind von Unsplash.','. '+x+' is een verzonnen zaak en de foto’s komen van Unsplash.','. '+x+' er et oppdiktet sted, og bildene er fra Unsplash.'])],
+  [/^Acepto que (.+) guarde mis datos solo para gestionar (esta reserva|este pedido)\.$/,(L,x,q)=>{const r=q==='esta reserva';return W4(L,['I agree that '+x+' may store my data only to manage this '+(r?'booking':'order')+'.','Ich bin einverstanden, dass '+x+' meine Daten nur für diese '+(r?'Reservierung':'Bestellung')+' speichert.','Ik ga ermee akkoord dat '+x+' mijn gegevens alleen bewaart voor deze '+(r?'reservering':'bestelling')+'.','Jeg godtar at '+x+' lagrer dataene mine kun for denne bestillingen.'])}],
+  [/^Te guardamos la mesa (\d+) minutos\. Si no podéis venir, avisadnos para dejarla a otros\.$/,(L,n)=>W4(L,['We’ll hold your table for '+n+' minutes. If you can’t make it, let us know so others can have it.','Wir halten den Tisch '+n+' Minuten frei. Wenn ihr nicht kommen könnt, sagt bitte Bescheid.','We houden de tafel '+n+' minuten vrij. Kunnen jullie niet komen, laat het ons weten.','Vi holder bordet i '+n+' minutter. Gi beskjed om dere ikke kommer.'])],
+  [/^No quedan mesas para (\d+) (personas|persona)(?: en (.+))? en los próximos días\. Prueba con otra zona o llámanos\.$/,(L,n)=>W4(L,['No tables left for '+n+' in the coming days. Try another area or call us.','Keine Tische für '+n+' in den nächsten Tagen. Versuch einen anderen Bereich oder ruf uns an.','Geen tafels meer voor '+n+' de komende dagen. Probeer een andere zone of bel ons.','Ingen ledige bord for '+n+' de neste dagene. Prøv et annet område eller ring oss.'])],
+  [/^Lo sentimos, se acaba de agotar: (.+)\.$/,(L,x)=>W4(L,['Sorry, just sold out: ','Leider gerade ausverkauft: ','Sorry, net uitverkocht: ','Beklager, nettopp utsolgt: '])+x+'.'],
+  [/^Mesa (\d+)$/,(L,n)=>W4(L,['Table ','Tisch ','Tafel ','Bord '])+n],
+  [/^Bono (\d+) menús del día por (.+)\.$/,(L,n,p)=>W4(L,[n+' set-menu voucher for '+p+'.','Gutschein für '+n+' Tagesmenüs: '+p+'.','Bon voor '+n+' dagmenu’s: '+p+'.','Klippekort '+n+' dagens meny: '+p+'.'])]
+];
+
+/* ---------- Traducciones de ejemplo de los textos del restaurante (se copian a db.cfg.trx y se editan en el panel) ---------- */
+const TRX0=(()=>{const o={},T=(es,en,de,nl,no)=>{o[es]={en,de,nl,no}};
+  T('Cocina mediterránea de mercado. Reserva tu mesa online y te la guardamos.','Mediterranean market cuisine. Book your table online and we’ll keep it for you.','Mediterrane Marktküche. Reserviere deinen Tisch online, wir halten ihn für dich frei.','Mediterrane marktkeuken. Reserveer je tafel online en wij houden hem voor je vrij.','Middelhavskjøkken med ferske råvarer. Bestill bord på nett, så holder vi det til deg.');
+  T('Producto de mercado cada mañana','Fresh market produce every morning','Jeden Morgen frische Marktware','Elke ochtend verse marktproducten','Ferske råvarer fra markedet hver morgen');
+  T('Terraza y comedor interior','Terrace and indoor dining room','Terrasse und Speiseraum','Terras en binnenzaal','Terrasse og spisesal inne');
+  T('Opciones sin gluten y vegetarianas','Gluten-free and vegetarian options','Glutenfreie und vegetarische Gerichte','Glutenvrije en vegetarische opties','Glutenfrie og vegetariske alternativer');
+  T('El arroz del señoret, espectacular. Reservamos online y la mesa estaba lista.','The arroz del señoret was spectacular. We booked online and the table was ready.','Der Arroz del Señoret war spektakulär. Online reserviert, der Tisch war bereit.','De arroz del señoret was geweldig. Online gereserveerd en de tafel stond klaar.','Arroz del señoret var fantastisk. Vi bestilte på nett, og bordet var klart.');
+  T('Producto de mercado de verdad y un trato muy cercano.','Genuine market produce and really friendly service.','Echte Marktprodukte und sehr herzlicher Service.','Echte marktproducten en heel persoonlijke service.','Ekte råvarer og veldig hyggelig service.');
+  T('Fuimos a cenar con niños y todo perfecto. Repetiremos.','We went for dinner with kids and it was perfect. We’ll be back.','Wir waren mit Kindern essen, alles perfekt. Wir kommen wieder.','We gingen met kinderen eten en alles was perfect. We komen terug.','Vi spiste middag med barna, og alt var perfekt. Vi kommer igjen.');
+  T('Para picar','Starters & sharing','Zum Teilen','Om te delen','Småretter');T('Arroces','Rice dishes','Reisgerichte','Rijstgerechten','Risretter');T('Carnes y pescados','Meat & fish','Fleisch & Fisch','Vlees & vis','Kjøtt og fisk');T('Postres','Desserts','Desserts','Desserts','Desserter');T('Bebidas','Drinks','Getränke','Dranken','Drikke');
+  T('Croquetas caseras','Homemade croquettes','Hausgemachte Kroketten','Huisgemaakte kroketten','Hjemmelagde krokketter');T('De jamón ibérico o de bacalao, 6 unidades','Ibérico ham or salt cod, 6 pieces','Mit Ibérico-Schinken oder Stockfisch, 6 Stück','Met ibéricoham of bakkeljauw, 6 stuks','Med ibéricoskinke eller bacalao, 6 stk.');
+  T('Ensalada de tomate de la huerta','Garden tomato salad','Tomatensalat aus dem Garten','Salade van tuintomaten','Tomatsalat fra hagen');T('Con ventresca, cebolla tierna y aceite de oliva virgen extra','With tuna belly, spring onion and extra virgin olive oil','Mit Thunfischbauch, Frühlingszwiebel und nativem Olivenöl extra','Met tonijnbuik, lente-ui en extra vierge olijfolie','Med tunfiskbuk, vårløk og extra virgin olivenolje');
+  T('Patatas bravas','Patatas bravas','Patatas bravas (scharfe Kartoffeln)','Patatas bravas','Patatas bravas');T('Con nuestra salsa brava y alioli','With our spicy brava sauce and aioli','Mit unserer scharfen Brava-Sauce und Aioli','Met onze pittige bravasaus en aioli','Med vår sterke bravasaus og aioli');
+  T('Pulpo a la brasa','Chargrilled octopus','Gegrillter Oktopus','Gegrilde octopus','Grillet blekksprut');T('Sobre parmentier de patata y pimentón de la Vera','On potato purée with smoked La Vera paprika','Auf Kartoffelpüree mit geräuchertem Paprika aus La Vera','Op aardappelpuree met gerookte paprika uit La Vera','På potetpuré med røkt paprika fra La Vera');
+  T('Arroz del señoret','Arroz del señoret (peeled seafood rice)','Arroz del Señoret (Meeresfrüchtereis, geschält)','Arroz del señoret (gepelde zeevruchtenrijst)','Arroz del señoret (skalldyrris uten skall)');T('Todo pelado. Mínimo 2 personas, precio por persona','All peeled. Minimum 2 people, price per person','Alles geschält. Ab 2 Personen, Preis pro Person','Alles gepeld. Minimaal 2 personen, prijs per persoon','Alt skrelt. Minst 2 personer, pris per person');
+  T('Arroz negro','Black rice','Schwarzer Reis','Zwarte rijst','Svart ris');T('Con sepia y alioli. Mínimo 2 personas, precio por persona','With cuttlefish and aioli. Minimum 2 people, price per person','Mit Sepia und Aioli. Ab 2 Personen, Preis pro Person','Met inktvis en aioli. Minimaal 2 personen, prijs per persoon','Med sepia og aioli. Minst 2 personer, pris per person');
+  T('Arroz de verduras de temporada','Seasonal vegetable rice','Reis mit Saisongemüse','Rijst met seizoensgroenten','Ris med sesongens grønnsaker');T('Mínimo 2 personas, precio por persona','Minimum 2 people, price per person','Ab 2 Personen, Preis pro Person','Minimaal 2 personen, prijs per persoon','Minst 2 personer, pris per person');
+  T('Pescado del día a la brasa','Chargrilled catch of the day','Gegrillter Fisch des Tages','Gegrilde vis van de dag','Dagens fisk, grillet');T('Según lonja, con verduras salteadas','Depending on the market, with sautéed vegetables','Je nach Fang, mit gebratenem Gemüse','Afhankelijk van de vangst, met gebakken groenten','Etter dagens fangst, med stekte grønnsaker');
+  T('Entrecot de vaca madurada','Dry-aged beef entrecôte','Entrecôte vom gereiften Rind','Entrecote van gerijpt rundvlees','Entrecôte av modnet storfe');T('300 g, con patatas y pimientos de padrón','300 g, with chips and padrón peppers','300 g, mit Kartoffeln und Padrón-Paprika','300 g, met friet en padrónpepers','300 g, med poteter og padrónpepper');
+  T('Secreto ibérico','Ibérico pork “secreto”','Secreto vom Ibérico-Schwein','Secreto van ibéricovarken','Secreto av ibéricogris');T('Con puré de boniato','With sweet potato purée','Mit Süßkartoffelpüree','Met zoete-aardappelpuree','Med søtpotetpuré');
+  T('Tarta de queso','Cheesecake','Käsekuchen','Kwarktaart','Ostekake');T('Horneada al momento, con frutos rojos','Freshly baked, with red berries','Frisch gebacken, mit roten Beeren','Vers gebakken, met rood fruit','Nybakt, med røde bær');
+  T('Coulant de chocolate','Chocolate lava cake','Schokoladen-Coulant','Chocoladefondant','Sjokoladefondant');T('Con helado de vainilla','With vanilla ice cream','Mit Vanilleeis','Met vanille-ijs','Med vaniljeis');
+  T('Fruta de temporada','Seasonal fruit','Obst der Saison','Seizoensfruit','Sesongens frukt');T('Agua mineral','Mineral water','Mineralwasser','Mineraalwater','Mineralvann');
+  T('Copa de vino de la casa','Glass of house wine','Glas Hauswein','Glas huiswijn','Glass husets vin');T('Tinto, blanco o rosado D.O. Alicante','Red, white or rosé, D.O. Alicante','Rot, weiß oder rosé, D.O. Alicante','Rood, wit of rosé, D.O. Alicante','Rød, hvit eller rosé, D.O. Alicante');
+  T('Caña','Small draught beer','Kleines Bier vom Fass','Biertje van de tap','Liten fatøl');T('Cerveza de barril','Draught beer','Fassbier','Tapbier','Fatøl');
+  T('Lubina salvaje al horno','Oven-baked wild sea bass','Wilder Wolfsbarsch aus dem Ofen','Wilde zeebaars uit de oven','Ovnsbakt villfanget havabbor');T('Con patata panadera. Para 2 personas','With baker’s potatoes. For 2 people','Mit Ofenkartoffeln. Für 2 Personen','Met ovenaardappelen. Voor 2 personen','Med ovnspoteter. For 2 personer');
+  T('Alcachofas confitadas','Confit artichokes','Confierte Artischocken','Gekonfijte artisjokken','Konfiterte artisjokker');T('Con jamón ibérico','With Ibérico ham','Mit Ibérico-Schinken','Met ibéricoham','Med ibéricoskinke');
+  T('Menú del día','Set menu of the day','Tagesmenü','Dagmenu','Dagens meny');T('Pan, bebida y postre o café','Bread, a drink and dessert or coffee','Brot, ein Getränk und Dessert oder Kaffee','Brood, een drankje en dessert of koffie','Brød, drikke og dessert eller kaffe');
+  T('Ensalada de la casa','House salad','Salat des Hauses','Huissalade','Husets salat');T('Crema de calabaza','Pumpkin soup','Kürbiscremesuppe','Pompoensoep','Gresskarsuppe');T('Lentejas estofadas','Lentil stew','Linseneintopf','Linzenstoof','Linsegryte');
+  T('Merluza a la plancha','Grilled hake','Seehecht vom Grill','Gegrilde heek','Grillet lysing');T('Pollo al horno con patatas','Roast chicken with potatoes','Ofenhähnchen mit Kartoffeln','Kip uit de oven met aardappelen','Ovnsbakt kylling med poteter');T('Arroz del día','Rice of the day','Reisgericht des Tages','Rijst van de dag','Dagens risrett');
+  T('Flan casero','Homemade crème caramel','Hausgemachter Flan','Huisgemaakte flan','Hjemmelaget karamellpudding');T('Café','Coffee','Kaffee','Koffie','Kaffe');
+  return o})();
 /* ===================== «LO QUIERO»: SOLICITUD A TU HOJA ===================== */
 // Es lo único que se escribe en tu hoja: una fila en «Solicitudes» (Origen = Demo).
 const SECTOR={taller:'Talleres',peluqueria:'Peluquerías y estética',restaurante:'Restaurantes y bares'};
