@@ -502,6 +502,20 @@ section{scroll-margin-top:72px}
 .pn-more[open] > summary{margin-bottom:12px}
 .pn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media (max-width:700px){.admin .tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;scrollbar-width:none;padding-bottom:2px}.admin .tabs::-webkit-scrollbar{display:none}.admin .tab{flex:none}}
+/* Editar en la web (5-dic) */
+.editw{padding-bottom:84px}
+.editw [data-ep]{cursor:text;outline:1px dashed rgba(79,139,255,.35);outline-offset:2px;border-radius:3px}
+.editw [data-ep]:hover{outline:2px solid #4F8BFF;background:rgba(79,139,255,.08)}
+.editw .ep-on,.editw [data-ep].ep-on{outline:2px solid #22D3EE;background:rgba(34,211,238,.1)}
+.ep-ed{position:absolute;z-index:10000;background:#0F1218;border:1px solid #4F8BFF;border-radius:12px;padding:8px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.ep-ed textarea{width:100%;min-height:42px;resize:vertical;font:500 1rem/1.4 Inter,system-ui,sans-serif;color:#fff;background:#0A0B0E;border:1px solid #2A3040;border-radius:8px;padding:8px 10px}
+.ep-ed small{display:block;margin-top:6px;color:#9AA3B2;font-size:.78rem}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(10,11,14,.97);border-top:1px solid #4F8BFF;padding:10px 0;backdrop-filter:blur(8px)}
+.ebar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ebar-t{flex:1;min-width:220px;font-size:.88rem;color:#CBD5E1}
+.ebar-msg{display:block;margin-top:4px;color:#22D3EE}.ebar-msg.err{color:#F87171}
+.ehid{position:fixed;right:12px;bottom:74px;z-index:9001;width:min(460px,94vw);max-height:70vh;overflow:auto;background:#0F1218;border:1px solid #2A3040;border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.ehid h3{margin:0}.ehid-add{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 <div id="app"></div>
 <script id="p-data" type="application/json">{"settings":{"sheetUrl":"https://script.google.com/macros/s/AKfycbza5uArHCmq9YKlQsPwIeP3hAcaxIMrMEvBzgnDZjywYtH6d1Ymsl20GAmTCM6HHxfaIQ/exec","brand":"Javier Moreno","owner":"Javier","city":"","phone":"664 057 782","whatsapp":"664 057 782","email":"javierdesarrollomoga@gmail.com","domain":"códigoweb.com","publicUrl":"https://xn--cdigoweb-v3a.com/","demoUrl":"","headline":"Tu negocio, organizado y siempre abierto","headline_en":"Your business, organised and always open","sub":"Reservas online, web profesional y gestión en una sola app, para cualquier negocio que trabaje con citas, reservas o equipos: tus clientes reservan solos a cualquier hora y tú controlas agenda, caja, empleados y fidelización desde el móvil.","sub_en":"Online bookings, a professional website and management in one app, for any business that runs on appointments, bookings or staff: clients book on their own any time, and you manage your diary, takings, team and loyalty from your phone.","available":"Plazas de socio fundador abiertas","available_en":"Founding member spots open","spotsTotal":12,"spotsTaken":3,"sectors":["Peluquerías y estética","Clínicas y fisioterapia","Gimnasios y academias","Talleres","Alquiler de vehículos","Restaurantes","Alojamientos turísticos","Tiendas y comercios","Empresas con empleados","Profesionales y consultas"],"sectors_en":["Salons and beauty","Clinics and physio","Gyms and schools","Garages","Vehicle rental","Restaurants","Holiday lets","Shops and retail","Businesses with staff","Professionals and consultancies"],"plansH":"","plansH_en":"","plansL":"","plansL_en":"","extrasNote":"El primer mes es gratis; la puesta en marcha es un pago único al contratar. Dominio, servicios externos y cambios a medida se presupuestan aparte.","extrasNote_en":"The first month is free; setup is a one-off payment when you sign up. Domain, third-party services and custom changes are quoted separately.","setupPrice":"99 €","setupPrice_en":"€99","included":["Alojamiento de tu app en servidores seguros","Mantenimiento y actualizaciones","Nuevas funciones según se lanzan","Corrección de errores","Seguridad y copias de seguridad","Tu panel de control para gestionarlo todo","Soporte técnico si algo no funciona"],"included_en":["Hosting on secure servers","Maintenance and updates","New features as they are released","Bug fixes","Security and backups","Your own admin panel to manage everything","Technical support if something stops working"],"notIncluded":["Cambios de diseño o funciones a medida","Dominio y servicios de terceros","Cargar o cambiar tus datos por ti (lo haces tú desde tu panel)","WhatsApp o SMS automáticos y pagos con tarjeta (tienen coste del proveedor)"],"notIncluded_en":["Custom design changes or bespoke features","Domain and third-party services","Entering or changing your data for you (you do it from your panel)","Automatic WhatsApp or SMS and card payments (provider costs apply)"],"sections":{"strip":true,"offers":true,"pains":false,"features":true,"sectors":false,"launch":true,"plans":true,"cuota":true,"cases":true,"steps":true,"faq":true,"contact":true,"rotator":true,"progress":true},"tagline":"Reservas · Gestión · Web","tagline_en":"Bookings · Management · Web","logoUrl":"","vatNote":"IVA no incluido","vatNote_en":"VAT not included","extrasOpt":[],"extrasOpt_en":[],"extrasOptH":"Extras opcionales, a medida de tu negocio:","extrasOptH_en":"Optional extras, tailored to your business:","emailNote":"Los avisos automáticos (confirmaciones, recordatorios, reseñas, campañas…) se envían gratis por email, con un límite de unos 100 emails al día. Si un día se supera, los que falten salen al día siguiente. WhatsApp o SMS automáticos y el cobro con tarjeta tienen coste del proveedor y se presupuestan aparte.","emailNote_en":"Automatic messages (confirmations, reminders, review requests, campaigns…) are sent free by email, with a limit of about 100 emails a day. If a day goes over, the rest go out the next day. Automatic WhatsApp or SMS and card payments have provider costs and are quoted separately."},"plans":[{"id":"pl1","name":"Web","name_en":"Website","price":"35 €/mes","price_en":"€35/month","note":"+ {s} de puesta en marcha al contratar · sin permanencia","note_en":"+ {s} one-off setup when you sign up · no lock-in","highlight":false,"visible":true,"features":["Web profesional con tu logo y colores","Adaptada al móvil","Cambios de textos y fotos desde tu panel","Alojamiento, seguridad y soporte"],"features_en":["Professional website with your logo and colours","Mobile-friendly","Change text and photos from your panel","Hosting, security and support"],"details":["Diseño profesional con tu logo y tus colores","Adaptada a móvil, tablet y ordenador","Botones de WhatsApp y llamada","Horarios, ubicación y servicios","Cambias textos, fotos y precios desde tu panel","Alojamiento y certificado de seguridad (https)","Copias de seguridad","Actualizaciones y corrección de errores","Soporte técnico si algo deja de funcionar"],"details_en":["Professional design with your logo and colours","Works on phone, tablet and computer","WhatsApp and call buttons","Opening hours, location and services","Change text, photos and prices from your panel","Hosting and security certificate (https)","Backups","Updates and bug fixes","Technical support if something stops working"]},{"id":"pl2","name":"Reservas","name_en":"Bookings","price":"55 €/mes","price_en":"€55/month","note":"+ {s} de puesta en marcha al contratar · sin permanencia","note_en":"+ {s} one-off setup when you sign up · no lock-in","highlight":true,"visible":true,"features":["Todo lo del plan Web","Reservas online 24 h, sin llamadas","Agenda inteligente y aviso de cada reserva","Códigos de descuento","Panel de Caja: ingresos, gastos y beneficio"],"features_en":["Everything in Website","24/7 online bookings, no phone calls","Smart diary with a notice for every booking","Discount codes","Till panel: income, expenses and profit"],"details":["Todo lo del plan Web","Reserva online paso a paso: servicio, profesional, día y hora","Funciona en móvil y ordenador, sin descargar nada","Catálogo de servicios con precio y duración","Agenda por día y por semana","Huecos inteligentes para no dejar tiempos muertos","Margen de retraso configurable","Cierres, vacaciones y festivos","Aviso por email de cada reserva nueva","Códigos de descuento: creas los tuyos (% o €, con caducidad y número de usos) y tus clientes los usan al reservar","Panel de Caja: ingresos del día, la semana y el mes","Gastos puntuales y gastos fijos recurrentes","Métodos de pago","Lo que ganas de verdad: ingresos menos gastos","Exportación a CSV para tu gestoría"],"details_en":["Everything in Website","Step-by-step online booking: service, staff, day and time","Works on phone and computer, nothing to download","Service list with price and duration","Daily and weekly diary","Smart gaps so no time is wasted","Adjustable late margin","Closures, holidays and bank holidays","Email notice for every new booking","Discount codes: create your own (% or €, with expiry date and usage limit) and clients use them when booking","Till panel: daily, weekly and monthly income","One-off and recurring fixed expenses","Payment methods","What you really earn: income minus expenses","CSV export for your accountant"],"hook":"Por solo {d} más que {prev}: reservas, agenda, caja y códigos de descuento","hook_en":"Just {d} more than {prev}: bookings, diary, till and discount codes"},{"id":"pl3","name":"Completo","name_en":"Complete","price":"90 €/mes","price_en":"€90/month","note":"+ {s} de puesta en marcha al contratar · sin permanencia","note_en":"+ {s} one-off setup when you sign up · no lock-in","highlight":false,"visible":true,"features":["Todo lo del plan Reservas","Emails automáticos: confirmación, recordatorio 24 h y reseñas en Google","Señal por Bizum y lista de espera","Puntos, bonos, vales y campañas","Equipo, fichaje e informe mensual"],"features_en":["Everything in Bookings","Automatic emails: confirmation, 24 h reminder and Google reviews","Bizum deposit and waiting list","Points, bundles, vouchers and campaigns","Team, clock-in and monthly report"],"details":["Todo lo del plan Reservas","Email de confirmación al reservar","Recordatorio por email 24 h antes de la cita (menos clientes que no se presentan)","Petición automática de reseña en Google después de la cita","Señal por adelantado por Bizum, sin comisiones (la marcas como recibida en la agenda)","Lista de espera: si alguien cancela, se avisa por email al primero","Campaña «te echamos de menos» para clientes que no vuelven, con descuento","Felicitación de cumpleaños con regalo","Tarjeta de puntos digital","Bonos de varias sesiones","Vales regalo y vales por visitas","Varios empleados, cada uno con sus citas","Fichaje de entrada y salida desde el móvil y registro de horas","Informe mensual por email: ingresos, mejores clientes y servicios estrella","Soporte prioritario"],"details_en":["Everything in Bookings","Confirmation email when booking","Email reminder 24 h before the appointment (fewer no-shows)","Automatic Google review request after the appointment","Bizum deposit up front, no commission (you mark it as received in the diary)","Waiting list: if someone cancels, the first in line gets an email","«We miss you» campaign with a discount for clients who don't come back","Birthday greeting with a gift","Digital points card","Multi-session bundles","Gift vouchers and visit rewards","Several staff members, each with their own appointments","Mobile clock-in and clock-out with hours record","Monthly email report: income, best clients and top services","Priority support"],"hook":"Todo automático: recordatorios, reseñas, señal, fidelización y equipo","hook_en":"All automatic: reminders, reviews, deposits, loyalty and team"}],"projects":[{"id":"pr1","name":"Peluquería Bonoso","category":"Peluquería · App de reservas y gestión","category_en":"Hair salon · Booking & management app","description":"El origen de la app. Los clientes reservan online paso a paso y el negocio gestiona agenda, caja y vales desde su cuenta.","description_en":"Where the app was born. Clients book online step by step and the business runs its diary, till and vouchers from its account.","features":["Reserva online","Agenda","Caja","Vales"],"features_en":["Online booking","Diary","Till","Vouchers"],"url":"","image":"","status":"Publicado","visible":true},{"id":"pr2","name":"Sistema de fichaje","category":"Herramienta a medida · Control horario","category_en":"Custom tool · Time tracking","description":"Los empleados fichan entrada y salida desde el móvil, con registro de horas para el negocio.","description_en":"Staff clock in and out from their phones, with an hours record for the business.","features":["Fichaje móvil","Registro de horas"],"features_en":["Mobile clock-in","Hours record"],"url":"","image":"","status":"Publicado","visible":true},{"id":"pr3","name":"Reserva de coches","category":"Herramienta a medida · Reservas","category_en":"Custom tool · Bookings","description":"Reserva de vehículos por fechas con disponibilidad al momento y sin dobles reservas.","description_en":"Vehicle booking by date with live availability and no double bookings.","features":["Calendario","Disponibilidad en tiempo real"],"features_en":["Calendar","Live availability"],"url":"","image":"","status":"Publicado","visible":true}],"offers":[{"id":"of1","badge":"Oferta","badge_en":"Offer","title":"Primer mes gratis","title_en":"First month free","text":"Te monto la app con tus servicios y horarios y la usas un mes entero sin pagar nada. Si te convence, contratas.","text_en":"I set the app up with your services and hours and you use it for a whole month for free. If you like it, you sign up.","cta":"La quiero probar","cta_en":"I want to try it","active":true},{"id":"of2","badge":"Solo este mes","badge_en":"This month only","title":"Puesta en marcha a mitad de precio","title_en":"Half-price setup","text":"Para los negocios que contraten antes de fin de mes.","text_en":"For businesses that sign up before the end of the month.","cta":"Me interesa","cta_en":"I'm interested","active":false}],"_upd":1795889486353}</script>
@@ -887,8 +901,8 @@ function renderAdmin(){
       + '<div class="wrap adm-main"><div class="edit"><h3>Zona solo para el propietario</h3><p class="note">El panel se abre automáticamente cuando entras con la cuenta de Claude del propietario de esta web. Si eres tú, abre esta página habiendo iniciado sesión en claude.ai.</p></div></div></div>';
   }
   var d = D(), h = '<div class="admin" role="dialog" aria-label="Panel de control"><div class="adm-top"><div class="wrap"><h2>Panel de control</h2><div class="tabs" role="tablist">'
-    + (WEB ? [['home','Inicio'],['sections','Secciones'],['offers','Ofertas'],['plans','Precios'],['projects','Proyectos'],['texts','Textos'],['langs','Idiomas'],['settings','Mis datos'],['card','Tarjeta y QR'],['account','Mi cuenta']] : [['sections','Secciones'],['offers','Ofertas'],['projects','Proyectos'],['plans','Precios'],['texts','Textos'],['langs','Idiomas'],['settings','Mis datos'],['leads','Solicitudes y GitHub'],['card','Tarjeta y QR']]).map(function(x){ return '<button class="tab" role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (tab===x[0]) + '">' + x[1] + '</button>'; }).join('')
-    + '<button class="tab" data-act="close" type="button">Ver web</button></div></div></div><div class="wrap adm-main">';
+    + (WEB ? [['home','Inicio'],['sections','Secciones'],['offers','Ofertas'],['plans','Precios'],['projects','Proyectos'],['langs','Idiomas'],['settings','Mis datos'],['card','Tarjeta y QR'],['account','Mi cuenta']] : [['sections','Secciones'],['offers','Ofertas'],['projects','Proyectos'],['plans','Precios'],['langs','Idiomas'],['settings','Mis datos'],['leads','Solicitudes y GitHub'],['card','Tarjeta y QR']]).map(function(x){ return '<button class="tab" role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (tab===x[0]) + '">' + x[1] + '</button>'; }).join('')
+    + '<button class="tab" data-act="editweb" type="button">✎ Editar en la web</button><button class="tab" data-act="close" type="button">Ver web</button></div></div></div><div class="wrap adm-main">';
   if (flash) h += '<div class="msg' + (flash.err ? ' err' : '') + '">' + esc(flash.text) + '</div>';
   if (tab === 'projects') h += editing && editing.kind === 'project' ? projectForm() : projectList(d);
   if (tab === 'plans') h += editing && editing.kind === 'plan' ? planForm() : planList(d);
@@ -897,7 +911,6 @@ function renderAdmin(){
   if (tab === 'leads') h += leadsTab(d);
   if (tab === 'home' && WEB) h += homeTab();
   if (tab === 'account' && WEB) h += accountTab();
-  if (tab === 'texts') h += textsTab();
   if (tab === 'langs') h += langsTab(D());
   if (tab === 'sections') h += sectionsTab(d);
   if (tab === 'offers') h += editing && editing.kind === 'offer' ? offerForm() : offerList(d);
@@ -1024,23 +1037,7 @@ function cardTab(d){
       : '<div class="empty">Falta la dirección pública de la web.</div>') + '</div>';
 }
 
-/* ---------- texts editor ---------- */
-var TGROUPS = [
- ["Cabecera y portada",["nav","cta","ctaWa","ctaForm","seeDemo","seeFeat","forW","ticks","scene"]],
- ["El día a día",["painsE","painsH","pains"]],
- ["Funciones",["featE","featH","featL","feats"]],
- ["Sectores (la lista se edita en «Mis datos»)",["secE","secH","secL"]],
- ["Socios fundadores",["launchE","launchH","launchP","launchL","spotsLeft","of","spotsBtn"]],
- ["Ofertas (título de la sección)",["offE","offH"]],
- ["Precios",["plansE","plansH","plansL","want","popular","cmpBtn","cmpHide","cmpFirst","cmpAdd","demoSee"]],
- ["Demos",["demoE","demoH","demoL","demoOpen","demoAll"]],
- ["Qué cubre la cuota",["cuotaBtn","cuotaE","cuotaH","cuotaL","inc","notInc"]],
- ["Casos reales",["projE","projH","projL","soon","seeProj","prev","next","swipe"]],
- ["Así empezamos",["stepsE","stepsH","steps"]],
- ["Preguntas frecuentes",["faqE","faqH","faq","faqMore"]],
- ["Contacto y formulario",["cE","cH","cL","wa","email","pending","copy","copied","fH","fName","fBiz","fBizPh","fPlan","fUnsure","fMsg","fMsgPh","fContact","fContactPh","fNeedContact","fSendWa","fSendMail","fOrMail","fSend","fNoteWa","fNoteMail","fNote","fNeedName","fOk","fOkSheet","fCopy","fSector","fOther","waHello","lead"]],
- ["Pie de página",["foot","access","panel"]]
-];
+/* ---------- textos: etiquetas (para «Textos que no se ven» del modo Editar en la web) ---------- */
 var TLABEL = {nav:"Menú (uno por línea: Funciones, Sectores, Precios, Preguntas, Demos)",cta:"Botón de la cabecera",ctaWa:"Botón principal (con WhatsApp)",ctaForm:"Botón principal (sin WhatsApp)",seeDemo:"Botón demo en vivo",seeFeat:"Botón secundario",ticks:"Ventajas bajo los botones (una por línea)",scene:"Textos de la imagen de la app",
  painsE:"Etiqueta",painsH:"Título",pains:"Tarjetas",featE:"Etiqueta",featH:"Título",featL:"Subtítulo",feats:"Funciones",secE:"Etiqueta",secH:"Título",secL:"Subtítulo",
  launchE:"Etiqueta",launchH:"Título ({n} = total de plazas)",forW:"Texto antes de la frase rotativa",cuotaBtn:"Botón desplegable en Precios",faqMore:"Botón ver todas",swipe:"Aviso «desliza» en el móvil",prev:"Flecha anterior",next:"Flecha siguiente",launchP:"Texto",launchL:"Ventajas (una por línea)",spotsLeft:"«plazas libres»",of:"«de»",spotsBtn:"Botón",
@@ -1060,37 +1057,11 @@ function tField(path, label, v){
   return '<label>' + esc(label) + (v.length > 70 ? '<textarea data-tpath="' + path + '">' + esc(v) + '</textarea>' : '<input data-tpath="' + path + '" value="' + esc(v) + '">') + '</label>';
 }
 function tLines(path, label, arr){ return '<label>' + esc(label) + '<textarea data-tlines="' + path + '" style="min-height:90px">' + esc((arr||[]).join("\n")) + '</textarea></label>'; }
-function textsTab(){
-  var X = curTexts(), h = '<div class="edit"><h3>Textos de la web</h3><p class="note">Todos los textos fijos de la página. Elige el idioma, cambia lo que quieras y pulsa «Publicar cambios».</p>'
-    + '<div class="tabs" style="margin:0"><button class="tab" type="button" data-elang="es" aria-selected="' + (editLang==="es") + '">Español</button><button class="tab" type="button" data-elang="en" aria-selected="' + (editLang==="en") + '">English</button></div></div>';
-  TGROUPS.forEach(function(g){
-    h += '<details class="edit tgroup"><summary><h3 style="display:inline">' + esc(g[0]) + '</h3></summary><div style="display:grid;gap:14px;margin-top:14px">';
-    g[1].forEach(function(k){
-      var v = X[k], lab = TLABEL[k] || k;
-      if (typeof v === "string") h += tField(k, lab, v);
-      else if (Array.isArray(v) && (!v.length || typeof v[0] === "string")) h += tLines(k, lab, v);
-      else if (Array.isArray(v)) {
-        h += '<div style="display:grid;gap:10px"><b>' + esc(lab) + '</b>';
-        v.forEach(function(item, i){
-          h += '<fieldset><legend>' + (i+1) + '</legend>';
-          item.forEach(function(part, j){ var pl = (TITEM[k]||[])[j] || ("Campo " + (j+1)); h += Array.isArray(part) ? tLines(k + "." + i + "." + j, pl, part) : tField(k + "." + i + "." + j, pl, part); });
-          h += '<div><button class="btn btn-ghost btn-sm" type="button" data-act="titem-del" data-key="' + k + '" data-i="' + i + '">Quitar</button></div></fieldset>';
-        });
-        h += '<div><button class="btn btn-ghost btn-sm" type="button" data-act="titem-add" data-key="' + k + '">+ Añadir</button></div></div>';
-      } else if (v && typeof v === "object") {
-        h += '<fieldset><legend>' + esc(lab) + '</legend><div class="grid2">' + Object.keys(v).map(function(sk){ return tField(k + "." + sk, SCENE_L[sk] || sk, v[sk]); }).join('') + '</div></fieldset>';
-      }
-    });
-    h += '</div></details>';
-  });
-  h += '<div class="edit"><button class="btn btn-ghost btn-sm" type="button" data-act="treset">Restaurar los textos de fábrica en ' + (editLang==="es" ? 'español' : 'inglés') + '</button></div>';
-  return h;
-}
 function langsTab(d){
   var on = langsOn(d.settings), lg = trLang, nm = (LANGS.find(function(l){ return l[0] === lg; }) || [])[1];
   var h = '<div class="edit"><h3>Idiomas de tu web</h3><p class="note">Tú escribes en español. Al pulsar «Guardar cambios», Google traduce sola cada frase nueva o cambiada a los idiomas encendidos. Cada visitante ve la web en el idioma de su móvil u ordenador y puede cambiarlo arriba. Solo se descarga su idioma, así que la web no pesa más.</p>'
     + '<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0">' + LANGS.slice(1).map(function(l){ return '<label class="check"><input type="checkbox" data-langon="' + l[0] + '"' + (on.indexOf(l[0]) > -1 ? ' checked' : '') + '> ' + l[1] + '</label>'; }).join('') + '</div>'
-    + '<p class="note">Ten en cuenta: es traducción automática, suele estar bien pero alguna frase puede quedar rara (corrígela abajo). Google limita las traducciones por día: la primera vez, con la web entera, tarda un rato y lo hace sola en segundo plano. Mientras falte un idioma, se ve en inglés. El inglés se corrige donde siempre: en los campos «EN» de cada pestaña y en Textos → English (si lo dejas vacío, se traduce solo).</p></div>';
+    + '<p class="note">Ten en cuenta: es traducción automática, suele estar bien pero alguna frase puede quedar rara (corrígela abajo). Google limita las traducciones por día: la primera vez, con la web entera, tarda un rato y lo hace sola en segundo plano. Mientras falte un idioma, se ve en inglés. El inglés se corrige en los campos «EN» de cada pestaña (si lo dejas vacío, se traduce solo).</p></div>';
   TR_LIST = collectStrings(d);
   var man = (d.tr && d.tr[lg]) || {}, au = AUTO[lg], st = '';
   if (!WEB) st = 'Aquí, dentro de Claude, no se ven las traducciones de Google: solo en tu web publicada. Sí puedes escribir correcciones.';
@@ -1108,6 +1079,176 @@ function langsTab(d){
 function setPath(obj, path, value){ var ks = path.split("."), o = obj; for (var i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length-1]] = value; }
 
 
+/* ---------- Editar en la web (5-dic): doble clic sobre un texto de la web y se cambia ahí mismo ----------
+   En este modo la web se pinta con el borrador (D()) en español. t() y L() marcan cada texto con caracteres
+   invisibles; markDom() los quita y deja cada texto con data-ep (número en EP). Al guardar: texts.es o el
+   dato original (planes, ofertas, Mis datos…). Precios: el mismo plan.price de siempre (web, tabla y demos). */
+var EDITW = false, EHID = false, MARK = false, EP = [], EPVIS = {}, EP_B = "", EP_E = "", EP_RX = /[-]/g;
+var t0 = t, L0 = L;
+t = function(k){ var v = t0(k); return MARK ? epMk(v, {path:k}) : v; };
+L = function(o, k){ var v = L0(o, k); return MARK && epOwn(o) ? epMk(v, {o:o, k:k, sub:[]}) : v; };
+function epOwn(o){ var d = D(); return o && (o === d.settings || [d.plans, d.offers, d.projects].some(function(a){ return (a||[]).indexOf(o) > -1; })); }
+function epMk(v, info){
+  if (typeof v === "string") { if (!v.trim() || EP.length > 6000) return v; info.raw = v; EP.push(info); return EP_B + String.fromCharCode(0xE100 + EP.length - 1) + v + EP_E; }
+  if (info.o && (info.sub.length || (v && typeof v === "object" && !Array.isArray(v)))) return v;
+  if (Array.isArray(v)) return v.map(function(x, i){ return epMk(x, info.o ? {o:info.o, k:info.k, sub:info.sub.concat(i)} : {path:info.path + "." + i}); });
+  if (v && typeof v === "object") { var r = {}; Object.keys(v).forEach(function(x){ r[x] = epMk(v[x], {path:info.path + "." + x}); }); return r; }
+  return v;
+}
+function editPublic(){
+  var k = DATA, kt = T, kl = lang;
+  DATA = D(); T = mkT(); lang = "es"; MARK = true; EP = [];
+  try { return renderPublic(); } finally { MARK = false; DATA = k; T = kt; lang = kl; }
+}
+function draftT(){ var k = DATA; DATA = D(); var r = mkT(); DATA = k; return r.es; }
+/* quita las marcas y deja cada texto con data-ep */
+function markDom(root){
+  EPVIS = {};
+  var one = /[-]/;
+  root.querySelectorAll("*").forEach(function(el){ for (var i = 0; i < el.attributes.length; i++) { var at = el.attributes[i]; if (one.test(at.value)) el.setAttribute(at.name, at.value.replace(EP_RX, "")); } });
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, nodes = [];
+  while ((n = tw.nextNode())) if (one.test(n.data)) nodes.push(n);
+  var stack = [], marks = [];
+  nodes.forEach(function(nd){
+    var s = nd.data, out = "", skip = !!(nd.parentNode && nd.parentNode.closest && nd.parentNode.closest("select,option,textarea,script,style,svg"));
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c === EP_B) { stack.push({id:s.charCodeAt(i+1) - 0xE100, sn:nd, so:out.length, skip:skip}); i++; }
+      else if (c === EP_E) { var m = stack.pop(); if (m) { m.en = nd; m.eo = out.length; m.skip = m.skip || skip; marks.push(m); } }
+      else if (!one.test(c)) out += c;
+    }
+    nd.data = out;
+  });
+  var same = [];
+  marks.forEach(function(m){
+    if (m.skip || m.so === m.eo && m.sn === m.en) return;
+    if (m.sn === m.en) { same.push(m); return; }
+    var r = document.createRange(); r.setStart(m.sn, m.so); r.setEnd(m.en, m.eo);
+    var anc = r.commonAncestorContainer; if (anc.nodeType === 3) anc = anc.parentNode;
+    var nm = function(x){ return String(x).replace(/\s+/g, " ").trim(); };
+    if (anc !== root && nm(anc.textContent) === nm(r.toString()) && !anc.hasAttribute("data-ep")) { anc.setAttribute("data-ep", m.id); epSeen(m.id); }
+  });
+  /* mismo trozo de texto: se envuelve en <span data-ep>, de atrás hacia delante; si uno va dentro de otro, manda el de fuera */
+  same = same.filter(function(m){ return !same.some(function(o){ return o !== m && o.sn === m.sn && o.so <= m.so && o.eo >= m.eo && (o.so < m.so || o.eo > m.eo); }); });
+  same.sort(function(a, b){ return b.so - a.so; }).forEach(function(m){
+    var mid = m.sn.splitText(m.so); mid.splitText(m.eo - m.so);
+    var sp = document.createElement("span"); sp.setAttribute("data-ep", m.id); mid.parentNode.replaceChild(sp, mid); sp.appendChild(mid); epSeen(m.id);
+  });
+}
+function epSeen(id){ var f = EP[id]; if (f && f.path) EPVIS[f.path] = 1; }
+/* {n}, {s}, {p}… : si el texto tenía huecos, se vuelven a poner donde estaba el valor */
+function epUnfill(raw, shown, nv){
+  var ph = String(raw).match(/\{\w+\}/g); if (!ph) return nv;
+  var parts = String(raw).split(/(\{\w+\})/), names = [];
+  var re = new RegExp("^" + parts.map(function(p){ if (/^\{\w+\}$/.test(p)) { names.push(p); return "([\\s\\S]*?)"; } return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("") + "$");
+  var m = String(shown).replace(/\s+/g, " ").trim().match(re); if (!m) m = String(shown).match(re);
+  if (!m) return nv;
+  names.map(function(nm, i){ return [nm, m[i+1]]; }).filter(function(x){ return x[1] && x[1].trim(); }).sort(function(a, b){ return b[1].length - a[1].length; })
+    .forEach(function(x){ var at = nv.indexOf(x[1]); if (at > -1) nv = nv.slice(0, at) + x[0] + nv.slice(at + x[1].length); });
+  return nv;
+}
+function epGet(o, path){ return path.split(".").reduce(function(a, k){ return a == null ? a : a[k]; }, o); }
+function epTexts(top){ editLang = "es"; var X = ensureTexts(); if (X[top] === undefined) X[top] = JSON.parse(JSON.stringify(draftT()[top])); return X; }
+function epApply(f, v, tidy){
+  if (f.path) {
+    var ks = f.path.split("."), X = epTexts(ks[0]);
+    setPath(X, f.path, v);
+    if (tidy && v === "" && ks.length > 1) {
+      var par = epGet(X, ks.slice(0, -1).join("."));
+      if (ks.length !== 3 && Array.isArray(par) && par.every(function(x){ return typeof x === "string"; })) par.splice(+ks[ks.length-1], 1);
+      else if (ks.length === 3) { var it = X[ks[0]][+ks[1]]; if (Array.isArray(it) && it.every(function(x, i){ return (ks[0] === "feats" && i === 0) || (Array.isArray(x) ? !x.join("").trim() : !String(x||"").trim()); })) X[ks[0]].splice(+ks[1], 1); }
+    }
+    return;
+  }
+  if (!f.sub.length) {
+    f.o[f.k] = v;
+    if (f.k === "price") { var nn = priceNum(v); if (nn != null) f.o.price_en = "€" + nn + "/month"; }
+    return;
+  }
+  var arr = f.o[f.k]; if (!Array.isArray(arr)) return;
+  if (v === "" && tidy && f.sub.length === 1) arr.splice(f.sub[0], 1); else arr[f.sub[0]] = v;
+}
+/* editor flotante */
+var EPED = null;
+function epOpen(el){
+  epClose(true);
+  var f = EP[+el.dataset.ep]; if (!f) return;
+  var cl = el.cloneNode(true); cl.querySelectorAll("br").forEach(function(b){ b.replaceWith(" "); });
+  var old = cl.textContent, oldH = el.innerHTML, r = el.getBoundingClientRect(), box = document.createElement("div");
+  box.className = "ep-ed";
+  box.innerHTML = '<textarea rows="1" aria-label="Texto"></textarea><small>Enter = guardar · Esc = cancelar' + (/\{\w+\}/.test(f.raw) ? ' · Los números que se ponen solos (plazas, precios…) se mantienen' : '') + '</small>';
+  document.body.appendChild(box);
+  var w = Math.min(560, window.innerWidth - 16), left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + window.innerWidth - w - 8));
+  box.style.width = w + "px"; box.style.left = left + "px"; box.style.top = (r.bottom + window.scrollY + 8) + "px";
+  var ta = box.querySelector("textarea"); ta.value = old.replace(/\s+/g, " ").trim();
+  var fit = function(){ ta.style.height = "auto"; ta.style.height = Math.min(260, ta.scrollHeight + 2) + "px"; }; fit();
+  el.classList.add("ep-on");
+  EPED = {el:el, f:f, old:old, oldH:oldH, box:box, ta:ta};
+  ta.addEventListener("input", function(){ el.textContent = ta.value; fit(); });
+  ta.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); epClose(true); } else if (e.key === "Escape") { e.preventDefault(); epClose(false); } });
+  ta.addEventListener("blur", function(){ setTimeout(function(){ if (EPED && EPED.ta === ta) epClose(true); }, 120); });
+  ta.focus(); ta.select();
+}
+function epClose(save){
+  var e = EPED; if (!e) return; EPED = null;
+  e.box.remove(); e.el.classList.remove("ep-on");
+  var nv = e.ta.value.replace(/[<>]/g, "").replace(/\s+/g, " ").trim(), was = e.old.replace(/\s+/g, " ").trim();
+  if (!save || nv === was) { e.el.innerHTML = e.oldH; return; }
+  epApply(e.f, epUnfill(e.f.raw, e.old, nv), true);
+  render();
+}
+function editBar(){
+  var st = busy ? "Guardando…" : dirty() ? "Tienes cambios sin guardar" : "Todo guardado";
+  var h = '<div class="ebar" role="region" aria-label="Editar en la web"><div class="wrap"><span class="ebar-t"><b class="ebar-st">' + esc(st) + '</b> · Doble clic en un texto para cambiarlo. Para quitar algo de una lista, déjalo vacío.'
+    + (flash ? '<span class="ebar-msg' + (flash.err ? ' err' : '') + '">' + esc(flash.text) + '</span>' : '') + '</span>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-act="ehid">' + (EHID ? 'Cerrar' : 'Textos que no se ven') + '</button>'
+    + (dirty() && !busy ? '<button class="btn btn-ghost btn-sm" data-act="discard" type="button">Descartar</button>' : '')
+    + '<button class="btn btn-primary btn-sm" data-act="publish" type="button"' + (!dirty() || busy ? ' disabled' : '') + '>' + (WEB ? 'Guardar cambios' : 'Publicar cambios') + '</button>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-act="eexit">Volver al panel</button></div></div>';
+  return h + (EHID ? ehidPanel() : '');
+}
+var EADD = {faq:["Preguntas frecuentes",["¿Nueva pregunta?","Escribe aquí la respuesta."]], steps:["Así empezamos",["Nuevo paso","Escribe aquí el texto."]], pains:["El día a día",["Antes","Nuevo título","Escribe aquí el texto."]], feats:["Funciones",["spark","Nueva función","Escribe aquí el texto.",["Etiqueta"]]], ticks:["Ventajas de la portada","Nueva ventaja"], launchL:["Ventajas de socios fundadores","Nueva ventaja"]};
+var EGRP = [[/^pains/,"El día a día"],[/^feat/,"Funciones"],[/^sec[EHL]$/,"Sectores"],[/^(launch|spots)/,"Socios fundadores"],[/^off[EH]$/,"Ofertas"],[/^(plans|cmp|planMore|popular|want)/,"Precios"],[/^demo/,"Demos"],[/^(cuota|inc$|notInc)/,"Qué cubre la cuota"],[/^(proj|soon$|seeProj)/,"Casos reales"],[/^steps/,"Así empezamos"],[/^faq/,"Preguntas"],[/^(c[EHL]|wa|email)$/,"Contacto"]];
+function epLabel(path){
+  var ks = path.split("."), k = ks[0], g = EGRP.filter(function(x){ return x[0].test(k); })[0], b = (g ? g[1] + " · " : "") + (TLABEL[k] || k);
+  if (ks.length === 1) return b;
+  if (k === "scene") return b + " · " + (SCENE_L[ks[1]] || ks[1]);
+  return b + " " + (+ks[1] + 1) + (ks.length > 2 && TITEM[k] ? " · " + (TITEM[k][+ks[2]] || "") + (ks.length > 3 ? " " + (+ks[3] + 1) : "") : "");
+}
+function ehidPanel(){
+  var Tm = draftT(), form = [], rest = [];
+  function walk(v, p){ if (typeof v === "string") { if (!EPVIS[p]) (/^(f[A-Z]|waHello|lead|copied|copy|pending)/.test(p) ? form : rest).push([p, v]); } else if (Array.isArray(v)) v.forEach(function(x, i){ walk(x, p + "." + i); }); else if (v && typeof v === "object") Object.keys(v).forEach(function(x){ walk(v[x], p + "." + x); }); }
+  Object.keys(Tm).forEach(function(k){ walk(Tm[k], k); });
+  function fld(x){ return '<label>' + esc(epLabel(x[0])) + (x[1].length > 70 ? '<textarea data-ehp="' + x[0] + '">' + esc(x[1]) + '</textarea>' : '<input data-ehp="' + x[0] + '" value="' + esc(x[1]) + '">') + '</label>'; }
+  return '<div class="ehid" role="dialog" aria-label="Textos que no se ven"><h3>Textos que no se ven</h3><p class="note">Avisos, mensajes y textos que solo salen en ciertos casos (o de secciones apagadas). Lo que sí se ve se cambia con doble clic sobre la web.</p>'
+    + '<b>Añadir a una lista</b><div class="ehid-add">' + Object.keys(EADD).map(function(k){ return '<button class="btn btn-ghost btn-sm" type="button" data-act="eadd" data-key="' + k + '">+ ' + esc(EADD[k][0]) + '</button>'; }).join('') + '</div>'
+    + (form.length ? '<b>Formulario y mensajes</b>' + form.map(fld).join('') : '') + (rest.length ? '<b>Otros</b>' + rest.map(fld).join('') : '') + '</div>';
+}
+function ebarStatus(){ var b = document.querySelector(".ebar"); if (!b) return; var tmp = document.createElement("div"); tmp.innerHTML = editBar(); b.replaceWith(tmp.querySelector(".ebar")); }
+document.addEventListener("click", function(ev){
+  var el = ev.target.closest && ev.target.closest("[data-act],a[href],#open-admin");
+  if (!el) return;
+  var a = el.dataset.act;
+  if (a === "editweb" && isAdmin) { ev.stopPropagation(); EDITW = true; EHID = false; adminOpen = false; editing = null; flash = null; render(); window.scrollTo(0, 0); return; }
+  if (!EDITW) return;
+  if (a === "eexit" || el.id === "open-admin") { ev.preventDefault(); ev.stopPropagation(); epClose(true); EDITW = false; EHID = false; adminOpen = true; flash = null; render(); return; }
+  if (a === "ehid") { ev.stopPropagation(); EHID = !EHID; render(); return; }
+  if (a === "eadd") { ev.stopPropagation(); var k = el.dataset.key, X = epTexts(k); X[k].push(JSON.parse(JSON.stringify(EADD[k][1]))); EHID = false; render(); toast("Añadido al final de «" + EADD[k][0] + "». Haz doble clic para escribirlo."); return; }
+  if (el.tagName === "A" && !/^#/.test(el.getAttribute("href") || "")) ev.preventDefault();
+}, true);
+document.addEventListener("dblclick", function(ev){
+  if (!EDITW || !isAdmin) return;
+  var el = ev.target.closest && ev.target.closest("[data-ep]");
+  if (!el || !app.contains(el)) return;
+  ev.preventDefault(); try { window.getSelection().removeAllRanges(); } catch(e){}
+  epOpen(el);
+});
+document.addEventListener("input", function(ev){
+  var p = ev.target.dataset && ev.target.dataset.ehp; if (!p || !EDITW) return;
+  epApply({path:p}, ev.target.value.replace(/[<>]/g, ""), false);
+  var s = document.querySelector(".ebar-st"); if (s) s.textContent = dirty() ? "Tienes cambios sin guardar" : "Todo guardado";
+});
+document.addEventListener("change", function(ev){ var p = ev.target.dataset && ev.target.dataset.ehp; if (p && EDITW) { epApply({path:p}, ev.target.value.replace(/[<>]/g, "").trim(), true); var y = (document.querySelector(".ehid")||{}).scrollTop; render(); var hz = document.querySelector(".ehid"); if (hz && y) hz.scrollTop = y; } });
 /* ---------- sections & offers admin ---------- */
 var SEC_LIST = [["progress","Barra de progreso al bajar"],["rotator","Frase rotativa de sectores en la portada"],["strip","Cinta de sectores bajo la portada"],["offers","Ofertas"],["features","Funciones (pestañas)"],["pains","«El día a día» como sección aparte (apagado: se integra en Funciones)"],["sectors","Cuadrícula de sectores"],["launch","Socios fundadores"],["plans","Precios"],["cuota","Qué cubre la cuota (desplegable en Precios)"],["cases","Casos reales"],["steps","Así empezamos"],["faq","Preguntas frecuentes"],["contact","Contacto"]];
 function sectionsTab(d){
@@ -1220,7 +1361,7 @@ function setupDyn(){
 }
 var rotI = 0;
 setInterval(function(){
-  var w = document.getElementById("rotw"), list = sectors(); if (!w || list.length < 2 || adminOpen) return;
+  var w = document.getElementById("rotw"), list = sectors(); if (!w || list.length < 2 || adminOpen || EDITW) return;
   w.classList.add("out"); setTimeout(function(){ rotI = (rotI + 1) % list.length; w.textContent = list[rotI]; w.classList.remove("out"); }, 350);
 }, 2400);
 function onScroll(){ var b = document.getElementById("sbar"); if (!b) return; var hh = document.documentElement, m = hh.scrollHeight - hh.clientHeight; b.style.transform = "scaleX(" + (m > 0 ? Math.min(1, hh.scrollTop / m) : 0) + ")"; }
@@ -1431,7 +1572,8 @@ function render(){
   var y = adminOpen ? (document.querySelector(".admin")||{}).scrollTop : null;
   document.documentElement.lang = lang;
   try { var TS = (draft && adminOpen ? draft : DATA).settings; document.title = tabTitle(TS); setIcon(TS); } catch(e){}
-  app.innerHTML = renderPublic() + (adminOpen ? renderAdmin() : '');
+  app.innerHTML = (EDITW ? editPublic() : renderPublic()) + (adminOpen ? renderAdmin() : '') + (EDITW ? editBar() : '');
+  app.classList.toggle("editw", EDITW); if (EDITW) markDom(app);
   document.body.style.overflow = adminOpen ? 'hidden' : '';
   if (adminOpen && y) document.querySelector(".admin").scrollTop = y;
   if (adminOpen && tab === 'card') drawQR();
@@ -1468,7 +1610,7 @@ app.addEventListener("click", function(ev){
   if (el.dataset.elang) { editLang = el.dataset.elang; render(); return; }
   if (el.dataset.trlang) { trLang = el.dataset.trlang; render(); return; }
   if (el.dataset.tab) { tab = el.dataset.tab; editing = null; confirmDel = null; flash = null; render(); if (tab === "home" && WEB && !LEADS) loadLeads(); return; }
-  var a = el.dataset.act, d = adminOpen && isAdmin ? D() : null;
+  var a = el.dataset.act, d = (adminOpen || EDITW) && isAdmin ? D() : null;
   if (a === "close") { adminOpen = false; editing = null; render(); try { if (/^#(panel|admin|acceso)$/i.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch(e){} return; }
   if (!d) return;
   flash = null;
